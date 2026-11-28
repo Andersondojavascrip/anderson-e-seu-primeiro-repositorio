@@ -2,7 +2,7 @@
 
 - **Slug:** 2026-11-28-advogado-do-diabo-ideias
 - **Pedido original:** "Usa a skill pra julgar isso que vc falou... pensa o que já existe. Não dê ideia ruim, explique por que a ideia é boa e, se já existe, o que somos de diferente."
-- **Status:** em execução
+- **Status:** entregue
 
 ## Objetivo final
 Ao final teremos: um veredito honesto, baseado em concorrentes reais, sobre qual das 6 ideias o fundador deve atacar primeiro e qual é o diferencial defensável dele em cada uma.
