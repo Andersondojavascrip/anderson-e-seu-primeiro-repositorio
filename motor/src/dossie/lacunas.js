@@ -30,7 +30,7 @@ const RE_DOF = /\bDOF\b|sinaflor|AUTEX|autoriza[cç][aã]o de explora/i;
 const RE_USO = /matr[ií]cula|arrendamento|contrato|escritura|t[ií]tulo/i;
 const RE_LICENCA = /licen[cç]a|\bLAO\b|\bLO\b/i;
 const RE_SOCIAL = /\bCND|certid[aã]o|trabalho escravo|lista suja/i;
-const RE_A_INFORMAR = /^(a informar|pendente|n[aã]o informado|-|—|\?)/i;
+export const RE_A_INFORMAR = /^(a informar|pendente|n[aã]o informado|-|—|\?)/i;
 
 /**
  * @param {import('../contratos.js').Dados} dados
