@@ -6,7 +6,7 @@
 // Regra: nada aqui promete conformidade EUDR, certificação ou serviço que a
 // planilha não informe.
 
-import { AVISO_LIMITE_EN, MARCA } from '../contratos.js';
+import { AVISO_LIMITE_EN } from '../contratos.js';
 
 /** @type {Record<'en'|'de'|'es', Record<string, any>>} */
 export const T = {
@@ -330,5 +330,3 @@ export const T = {
     themeLabel: 'Tema de color',
   },
 };
-
-export { MARCA };
