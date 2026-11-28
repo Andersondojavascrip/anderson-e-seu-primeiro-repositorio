@@ -1,0 +1,21 @@
+{
+  "name": "motor-europa-ready",
+  "version": "0.1.0",
+  "description": "Motor de entrega do Pacote Europa-Ready (Sem Filtro Export): catálogo trilíngue, ficha de contêiner/cotação e dossiê EUDR a partir da planilha da fábrica.",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "motor": "./cli.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "gerar": "node cli.js gerar"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "zod": "^4.6.7"
+  }
+}

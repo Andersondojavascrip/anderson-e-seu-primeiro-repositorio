@@ -1,0 +1,26 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "ProducerName": "Florestal Exemplo Beta Ltda. (fictícia)",
+        "ProducerCountry": "BR",
+        "ProductionPlace": "Sítio Exemplo Beta – talhão T-12 (fictício)",
+        "Area": 42.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-49.436134, -26.310281],
+          [-49.431963, -26.309447],
+          [-49.428626, -26.311115],
+          [-49.429460, -26.315287],
+          [-49.433631, -26.316121],
+          [-49.435856, -26.313896],
+          [-49.436134, -26.310281]
+        ]]
+      }
+    }
+  ]
+}

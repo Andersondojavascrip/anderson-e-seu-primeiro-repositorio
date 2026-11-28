@@ -1,0 +1,3 @@
+id;razao_social;cnpj;endereco;municipio;uf;email;telefone;tipo_floresta;documentos
+FORN-01;Reflorestadora Exemplo Alfa Ltda. (fictícia);11.111.111/0001-11;Estrada Geral Exemplo, s/n, Localidade Fictícia;Rio Negrinho;SC;florestal@reflorestadora-alfa.invalid;+55 47 0000-0001;plantada;Licença ambiental de operação: LAO-FICT-0001/2025 | Cadastro de plantio IMA-SC: FICT-PL-0001
+FORN-02;Florestal Exemplo Beta Ltda. (fictícia);22.222.222/0001-22;Rodovia Exemplo, km 0, Zona Rural;São Bento do Sul;SC;origem@florestal-beta.invalid;+55 47 0000-0002;plantada;Licença ambiental de operação: LAO-FICT-0002/2024 | Certificado FSC: a informar pela empresa

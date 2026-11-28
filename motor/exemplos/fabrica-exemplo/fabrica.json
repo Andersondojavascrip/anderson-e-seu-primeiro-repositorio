@@ -1,0 +1,28 @@
+{
+  "nome": "Fábrica Exemplo",
+  "razaoSocial": "Fábrica Exemplo Móveis Ltda. (empresa fictícia)",
+  "cnpj": "33.333.333/0001-33",
+  "linha": "Linha Serra",
+  "descricaoLinha": "Seis peças para sala de jantar e quarto, em pinus de reflorestamento seco em estufa, fabricadas no polo moveleiro de São Bento do Sul, no sul do Brasil. Embalagem desmontada, contêineres 40' HC mistos e dossiê de rastreabilidade em cada embarque.",
+  "endereco": "Rodovia Exemplo, km 0, Distrito Industrial",
+  "cidade": "São Bento do Sul",
+  "uf": "SC",
+  "pais": "BR",
+  "contato": {
+    "nome": "Contato Exemplo",
+    "cargo": "Gerente de exportação",
+    "email": "exportacao@fabrica-exemplo.invalid",
+    "telefone": "+55 47 0000-0000",
+    "whatsapp": "+55 47 90000-0000"
+  },
+  "certificacoes": [],
+  "incoterms": ["FOB", "CFR", "CIF"],
+  "portosEmbarque": ["Itajaí", "São Francisco do Sul"],
+  "portosDestino": ["Rotterdam", "Antwerp", "Hamburg", "Le Havre", "Valencia", "Barcelona"],
+  "moeda": "USD",
+  "leadTimeDias": { "min": 60, "max": 75 },
+  "amostraDias": 30,
+  "umidadeMadeira": "8–12 %",
+  "pedidoMinimo": { "containers": 1, "tipo": "40HC", "mistoPermitido": true },
+  "anoCatalogo": 2027
+}
