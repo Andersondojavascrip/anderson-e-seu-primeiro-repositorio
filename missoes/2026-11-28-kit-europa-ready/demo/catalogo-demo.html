@@ -112,7 +112,8 @@ tr:last-child td{border-bottom:0}
 /* traceability */
 .trace{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
 .steps{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:16px 0 0;padding:0;list-style:none;counter-reset:s}
-@media (min-width:760px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:700px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1040px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .steps li{counter-increment:s;background:var(--surface-2);border-radius:12px;padding:14px 14px 14px 52px;position:relative;font-size:.88rem}
 .steps li::before{content:counter(s);position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:600;font-size:.8rem}
 .steps li b{display:block;margin-bottom:2px}
@@ -157,7 +158,7 @@ footer p{margin:.2rem 0}
   <div class="wrap hero">
     <div class="eyebrow" data-i18n="heroEyebrow">Technical catalogue 2027</div>
     <h1 data-i18n="heroTitle">Solid pine furniture, ready to ship to Europe</h1>
-    <p class="lead" data-i18n="heroLead">Six pieces for dining room and bedroom, made of kiln-dried plantation pine in Brazil's largest solid-wood furniture cluster. Knock-down packing, mixed 40' HC containers and a traceability file for every shipment.</p>
+    <p class="lead" data-i18n="heroLead">Six pieces for dining room and bedroom, made of kiln-dried plantation pine in the São Bento do Sul furniture cluster, southern Brazil. Knock-down packing, mixed 40' HC containers and a traceability file for every shipment.</p>
     <div class="facts">
       <div class="fact"><b data-i18n="f1b">Plantation pine</b><span data-i18n="f1s">Pinus taeda / P. elliottii</span></div>
       <div class="fact"><b data-i18n="f2b">8–12 %</b><span data-i18n="f2s">moisture content, kiln-dried</span></div>
@@ -217,6 +218,7 @@ footer p{margin:.2rem 0}
           <li><b data-i18n="s1b">Origin</b><span data-i18n="s1t">Geolocation (coordinates / polygons) of the forest plots, harvest period and forest owner or supplier.</span></li>
           <li><b data-i18n="s2b">Chain of custody</b><span data-i18n="s2t">Transport and timber documents from forest to sawmill to factory, linked to each production batch.</span></li>
           <li><b data-i18n="s3b">Shipment</b><span data-i18n="s3t">Product description, HS code, quantity (kg / m³ / units) and batch numbers matched to the commercial invoice.</span></li>
+          <li><b data-i18n="s4b">Deforestation-free &amp; legality evidence</b><span data-i18n="s4t">Evidence that the plots were not deforested after 31 December 2020 (e.g. satellite imagery, planting records) and that harvesting complied with Brazilian law (land and environmental registrations, harvest permits).</span></li>
         </ul>
         <div class="dossier" id="dossier">
           <div>
@@ -261,7 +263,7 @@ footer p{margin:.2rem 0}
 <footer>
   <div class="wrap">
     <p data-i18n="fFict">Linha Serra and Fábrica Exemplo are fictional. All figures are illustrative.</p>
-    <p>Demo — produzido por Sem Filtro Studios</p>
+    <p data-i18n="fBy">Demo catalogue — prepared by [YOUR BRAND]</p>
   </div>
 </footer>
 
@@ -293,7 +295,7 @@ footer p{margin:.2rem 0}
       demoBar:"Demo catalogue — fictional brand, products and figures.",
       heroEyebrow:"Technical catalogue 2027",
       heroTitle:"Solid pine furniture, ready to ship to Europe",
-      heroLead:"Six pieces for dining room and bedroom, made of kiln-dried plantation pine in Brazil's largest solid-wood furniture cluster. Knock-down packing, mixed 40' HC containers and a traceability file for every shipment.",
+      heroLead:"Six pieces for dining room and bedroom, made of kiln-dried plantation pine in the São Bento do Sul furniture cluster, southern Brazil. Knock-down packing, mixed 40' HC containers and a traceability file for every shipment.",
       f1b:"Plantation pine", f1s:"Pinus taeda / P. elliottii",
       f2b:"8–12 %", f2s:"moisture content, kiln-dried",
       f3b:"Mixed 40' HC", f3s:"1 container per order",
@@ -332,14 +334,16 @@ footer p{margin:.2rem 0}
       t5h:"Prices & payment", t5p:"FOB price list on request. Payment terms agreed per customer.",
       t6h:"Quality", t6p:"Kiln-dried timber, moisture check per batch, pre-shipment inspection by the buyer's agent welcome.",
       cTitle:"Request a quote", cText:"Tell us the items, quantities and destination port. We reply within 24 hours in English, German or Spanish.",
-      fFict:"Linha Serra and Fábrica Exemplo are fictional. All figures are illustrative."
+      s4b:"Deforestation-free & legality evidence", s4t:"Evidence that the plots were not deforested after 31 December 2020 (e.g. satellite imagery, planting records) and that harvesting complied with Brazilian law (land and environmental registrations, harvest permits).",
+      fFict:"Linha Serra and Fábrica Exemplo are fictional. All figures are illustrative.",
+      fBy:"Demo catalogue — prepared by [YOUR BRAND]"
     },
     de:{
       locale:"de-DE",
       demoBar:"Demo-Katalog – fiktive Marke, Produkte und Zahlen.",
       heroEyebrow:"Technischer Katalog 2027",
       heroTitle:"Massivholzmöbel aus Kiefer – exportfertig für Europa",
-      heroLead:"Sechs Modelle für Ess- und Schlafzimmer aus technisch getrockneter Plantagenkiefer, gefertigt im größten Massivholzmöbel-Cluster Brasiliens. Zerlegt verpackt, gemischte 40'-HC-Container und eine Rückverfolgbarkeitsakte zu jeder Lieferung.",
+      heroLead:"Sechs Modelle für Ess- und Schlafzimmer aus technisch getrockneter Plantagenkiefer, gefertigt im Möbelcluster São Bento do Sul in Südbrasilien. Zerlegt verpackt, gemischte 40'-HC-Container und eine Rückverfolgbarkeitsakte zu jeder Lieferung.",
       f1b:"Plantagenkiefer", f1s:"Pinus taeda / P. elliottii",
       f2b:"8–12 %", f2s:"Holzfeuchte, technisch getrocknet",
       f3b:"Gemischter 40' HC", f3s:"1 Container pro Auftrag",
@@ -378,14 +382,16 @@ footer p{margin:.2rem 0}
       t5h:"Preise & Zahlung", t5p:"FOB-Preisliste auf Anfrage. Zahlungsbedingungen nach Vereinbarung.",
       t6h:"Qualität", t6p:"Technisch getrocknetes Holz, Feuchtemessung pro Charge; Vorversandinspektion durch Ihren Prüfer willkommen.",
       cTitle:"Angebot anfordern", cText:"Nennen Sie uns Artikel, Mengen und Bestimmungshafen. Wir antworten innerhalb von 24 Stunden auf Deutsch, Englisch oder Spanisch.",
-      fFict:"Linha Serra und Fábrica Exemplo sind fiktiv. Alle Zahlen dienen nur der Veranschaulichung."
+      s4b:"Nachweise: entwaldungsfrei & legal", s4t:"Nachweise, dass auf den Flächen nach dem 31. Dezember 2020 keine Entwaldung stattfand (z. B. Satellitenbilder, Pflanzungsunterlagen), und dass die Ernte nach brasilianischem Recht erfolgte (Grundbuch- und Umweltregister, Einschlagsgenehmigungen).",
+      fFict:"Linha Serra und Fábrica Exemplo sind fiktiv. Alle Zahlen dienen nur der Veranschaulichung.",
+      fBy:"Demo-Katalog — erstellt von [IHRE MARKE]"
     },
     es:{
       locale:"es-ES",
       demoBar:"Catálogo demo – marca, productos y cifras ficticios.",
       heroEyebrow:"Catálogo técnico 2027",
       heroTitle:"Muebles de pino macizo, listos para exportar a Europa",
-      heroLead:"Seis piezas para comedor y dormitorio en pino de plantación secado en cámara, fabricadas en el mayor polo de muebles de madera maciza de Brasil. Embalaje desmontado, contenedores 40' HC mixtos y un dossier de trazabilidad en cada envío.",
+      heroLead:"Seis piezas para comedor y dormitorio en pino de plantación secado en cámara, fabricadas en el polo mueblero de São Bento do Sul, en el sur de Brasil. Embalaje desmontado, contenedores 40' HC mixtos y un dossier de trazabilidad en cada envío.",
       f1b:"Pino de plantación", f1s:"Pinus taeda / P. elliottii",
       f2b:"8–12 %", f2s:"humedad, secado en cámara",
       f3b:"40' HC mixto", f3s:"1 contenedor por pedido",
@@ -424,7 +430,9 @@ footer p{margin:.2rem 0}
       t5h:"Precios y pago", t5p:"Lista de precios FOB bajo petición. Condiciones de pago a convenir con cada cliente.",
       t6h:"Calidad", t6p:"Madera secada en cámara, control de humedad por lote; se admite inspección previa al embarque por su agente.",
       cTitle:"Solicite una cotización", cText:"Indíquenos artículos, cantidades y puerto de destino. Respondemos en 24 horas en español, inglés o alemán.",
-      fFict:"Linha Serra y Fábrica Exemplo son ficticias. Todas las cifras son ilustrativas."
+      s4b:"Pruebas de deforestación cero y legalidad", s4t:"Pruebas de que en las parcelas no hubo deforestación después del 31 de diciembre de 2020 (p. ej., imágenes satelitales, registros de plantación) y de que la cosecha cumplió la legislación brasileña (registros catastrales y ambientales, permisos de corta).",
+      fFict:"Linha Serra y Fábrica Exemplo son ficticias. Todas las cifras son ilustrativas.",
+      fBy:"Catálogo de demostración — preparado por [SU MARCA]"
     }
   };
 
