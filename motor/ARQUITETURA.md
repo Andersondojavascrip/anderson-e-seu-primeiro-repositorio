@@ -240,7 +240,7 @@ export async function gerarCotacao(dados, { saida })     // → { arquivos, avis
   | SR-N50 | 0,157136 | 432 | 7.344 kg |
   | SR-BN140 | 0,083804 | 811 | 11.759,5 kg |
 
-- `gerarCotacao` grava `saida/cotacao.html` e `saida/cotacao.csv`, em inglês, voltados ao comprador. O CSV segue o RFC 4180: separador `,`, ponto decimal, UTF-8 com BOM, 1 linha por produto × tipo de contêiner. As colunas mínimas são: `code,name_pt,container,units,cartons,cbm_per_unit,cbm_used,gross_kg_total,limited_by,moq,hs_indicative,fob_price,currency`. A ficha mostra os Incoterms e portos de `fabrica`, o preço "on request" quando null e a nota "theoretical figures; final quantities depend on the stuffing plan".
+- `gerarCotacao` grava `saida/cotacao.html`, `saida/cotacao.csv` (comprador internacional) e `saida/cotacao-br.csv` (mesmas colunas, para o fundador/fábrica abrirem no Excel PT-BR: separador `;`, vírgula decimal, UTF-8 com BOM). O HTML e o `cotacao.csv` são em inglês, voltados ao comprador. O CSV segue o RFC 4180: separador `,`, ponto decimal, UTF-8 com BOM, 1 linha por produto × tipo de contêiner. As colunas mínimas são: `code,name_pt,container,units,cartons,cbm_per_unit,cbm_used,gross_kg_total,limited_by,moq,hs_indicative,fob_price,currency`. A ficha mostra os Incoterms e portos de `fabrica`, o preço "on request" quando null e a nota "theoretical figures; final quantities depend on the stuffing plan".
 
 ### 5.4 dossie (dev-dossie): `src/dossie/index.js`
 ```js

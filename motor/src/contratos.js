@@ -59,6 +59,7 @@ export const ARQUIVOS_SAIDA = Object.freeze({
   catalogo: 'catalogo.html', // HTML único com seletor EN/DE/ES e suporte a #lang=xx
   cotacaoHtml: 'cotacao.html',
   cotacaoCsv: 'cotacao.csv',
+  cotacaoCsvBr: 'cotacao-br.csv',
   dossieHtml: 'dossie-eudr.html', // ou .md — ver gerarDossie
   dossieMd: 'dossie-eudr.md',
   geojson: 'geo/lotes.geojson', // FeatureCollection com todos os lotes válidos
