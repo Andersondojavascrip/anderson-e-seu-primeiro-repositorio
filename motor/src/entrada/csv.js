@@ -27,6 +27,16 @@
  * @param {string} nome
  * @returns {string}
  */
+/** Erro de formato do CSV; `linha` = linha física (ou null). */
+export class ErroCsv extends Error {
+  /** @param {string|null} linha @param {string} mensagem */
+  constructor(linha, mensagem) {
+    super(mensagem);
+    this.name = 'ErroCsv';
+    this.linha = linha;
+  }
+}
+
 export function normalizarColuna(nome) {
   return nome
     .normalize('NFD')
@@ -110,7 +120,7 @@ function tokenizar(texto, sep, arquivo) {
     }
   }
   if (emAspas) {
-    throw new Error(`${arquivo}, linha ${inicioAspas}: aspas abertas e não fechadas (") — confira o texto dessa célula.`);
+    throw new ErroCsv(inicioAspas, `${arquivo}, linha ${inicioAspas}: aspas abertas e não fechadas (") — confira o texto dessa célula.`);
   }
   if (celula !== '' || celulas.length > 0) {
     celulas.push(celula);
@@ -124,7 +134,7 @@ function tokenizar(texto, sep, arquivo) {
  * @param {string} texto     Conteúdo do arquivo (BOM é removido aqui).
  * @param {{arquivo?: string}} [opcoes]  Nome do arquivo para mensagens de erro.
  * @returns {CsvLido}
- * @throws {Error} se o arquivo estiver vazio, sem cabeçalho, com coluna repetida ou aspas abertas.
+ * @throws {ErroCsv} se o arquivo estiver vazio, sem cabeçalho, com coluna repetida ou aspas abertas.
  */
 export function lerCsv(texto, opcoes = {}) {
   const arquivo = opcoes.arquivo ?? 'CSV';
@@ -133,15 +143,15 @@ export function lerCsv(texto, opcoes = {}) {
   const registros = tokenizar(texto, separador, arquivo).filter(
     (r) => r.celulas.some((c) => c.trim() !== ''),
   );
-  if (registros.length === 0) throw new Error(`${arquivo}: arquivo vazio (falta a linha de cabeçalho).`);
+  if (registros.length === 0) throw new ErroCsv(null, `${arquivo}: arquivo vazio (falta a linha de cabeçalho).`);
 
   const [cab, ...resto] = registros;
   const colunasOriginais = cab.celulas.map((c) => c.trim());
   const colunas = colunasOriginais.map(normalizarColuna);
   const vistas = new Set();
   colunas.forEach((c, i) => {
-    if (c === '') throw new Error(`${arquivo}, linha ${cab.linha}: a coluna ${i + 1} do cabeçalho está sem nome.`);
-    if (vistas.has(c)) throw new Error(`${arquivo}, linha ${cab.linha}: a coluna "${colunasOriginais[i]}" aparece duas vezes.`);
+    if (c === '') throw new ErroCsv(cab.linha, `${arquivo}, linha ${cab.linha}: a coluna ${i + 1} do cabeçalho está sem nome.`);
+    if (vistas.has(c)) throw new ErroCsv(cab.linha, `${arquivo}, linha ${cab.linha}: a coluna "${colunasOriginais[i]}" aparece duas vezes.`);
     vistas.add(c);
   });
 
@@ -150,7 +160,8 @@ export function lerCsv(texto, opcoes = {}) {
     if (r.celulas[0].trim().startsWith('#')) continue; // comentário
     const extras = r.celulas.slice(colunas.length).filter((c) => c.trim() !== '');
     if (extras.length > 0) {
-      throw new Error(
+      throw new ErroCsv(
+        r.linha,
         `${arquivo}, linha ${r.linha}: tem ${r.celulas.length} células, mas o cabeçalho tem ${colunas.length} colunas. ` +
           `Provável separador "${separador}" dentro de um texto sem aspas.`,
       );

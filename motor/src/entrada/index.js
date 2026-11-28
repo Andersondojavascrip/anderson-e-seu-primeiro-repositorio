@@ -12,7 +12,7 @@
 
 import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
-import { lerCsv } from './csv.js';
+import { lerCsv, ErroCsv } from './csv.js';
 import * as conv from './conversores.js';
 import { ErroCampo } from './conversores.js';
 import { lerCoordenadasPlanilha, geometriaDaPlanilha, lerArquivoGeojson } from './geo.js';
@@ -167,7 +167,10 @@ function lerTabela(pasta, arquivo, spec, problemas, avisos) {
   try {
     csv = lerCsv(readFileSync(caminho, 'utf8'), { arquivo });
   } catch (e) {
-    problemas.push({ arquivo, linha: null, coluna: null, mensagem: e.message.replace(`${arquivo}, `, '').replace(`${arquivo}: `, '') });
+    if (!(e instanceof ErroCsv)) throw e;
+    // A mensagem do leitor CSV já começa com "arquivo, linha N:"; tiramos o prefixo para não repetir.
+    const mensagem = e.message.replace(/^[^:]*?: /, '');
+    problemas.push({ arquivo, linha: e.linha, coluna: null, mensagem });
     return [];
   }
   const faltando = Object.entries(spec)

@@ -1,0 +1,30 @@
+{
+  "nome": "NOME CURTO DA FÁBRICA",
+  "razaoSocial": "RAZÃO SOCIAL LTDA.",
+  "cnpj": "00.000.000/0000-00",
+  "linha": "NOME DA LINHA DE PRODUTOS",
+  "descricaoLinha": "Texto curto (2–3 frases, em português) apresentando a linha: madeira, ambientes, diferenciais. Vai traduzido para o topo do catálogo.",
+  "endereco": "Rua, número, bairro",
+  "cidade": "Cidade",
+  "uf": "SC",
+  "pais": "BR",
+  "contato": {
+    "nome": "Nome de quem atende o importador",
+    "cargo": "Cargo",
+    "email": "exportacao@suafabrica.com.br",
+    "telefone": "+55 47 0000-0000",
+    "whatsapp": "+55 47 90000-0000"
+  },
+  "certificacoes": [
+    { "tipo": "FSC COC", "codigo": "FSC-C000000", "validade": "2027-12-31" }
+  ],
+  "incoterms": ["FOB", "CFR", "CIF"],
+  "portosEmbarque": ["Itajaí"],
+  "portosDestino": ["Rotterdam", "Hamburg"],
+  "moeda": "USD",
+  "leadTimeDias": { "min": 60, "max": 75 },
+  "amostraDias": 30,
+  "umidadeMadeira": "8–12 %",
+  "pedidoMinimo": { "containers": 1, "tipo": "40HC", "mistoPermitido": true },
+  "anoCatalogo": 2027
+}

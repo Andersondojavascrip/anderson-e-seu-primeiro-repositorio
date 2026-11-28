@@ -151,7 +151,8 @@ export async function executar(argv, io = {}) {
       gerarCatalogo(dados, { traducoes: traducao.traducoes, naoTraduzidas: traducao.naoTraduzidas, cargas, saida }),
     );
   } else {
-    const motivo = 'pulado porque ' + [!traducao && 'a tradução', !cargas && 'o cálculo de contêiner'].filter(Boolean).join(' e ') + ' falhou';
+    const faltou = [!traducao && 'a tradução', !cargas && 'o cálculo de contêiner'].filter(Boolean);
+    const motivo = `pulado porque ${faltou.join(' e ')} ${faltou.length > 1 ? 'falharam' : 'falhou'}`;
     falhas.push({ etapa: 'catálogo', mensagem: motivo });
     erro(`      PULADO: ${motivo}`);
   }
