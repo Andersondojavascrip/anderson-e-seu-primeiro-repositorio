@@ -28,11 +28,13 @@ function mock(resposta) {
   const chamadas = [];
   return {
     chamadas,
-    messages: {
-      create: async (params) => {
-        chamadas.push(params);
-        if (resposta instanceof Error) throw resposta;
-        return typeof resposta === 'function' ? resposta(params) : resposta;
+    beta: {
+      messages: {
+        create: async (params) => {
+          chamadas.push(params);
+          if (resposta instanceof Error) throw resposta;
+          return typeof resposta === 'function' ? resposta(params) : resposta;
+        },
       },
     },
   };
@@ -136,7 +138,7 @@ describe('traduzir sem IA (fallback)', () => {
     await assert.rejects(traduzir(TEXTOS, { idiomas: [] }), /idiomas/);
     await assert.rejects(traduzir(TEXTOS, { idiomas: ['fr'] }), /não suportado/);
     await assert.rejects(traduzir([TEXTOS[0], TEXTOS[0]], { idiomas: ['en'] }), /repetida/);
-    await assert.rejects(traduzir(TEXTOS, { idiomas: ['en'], cliente: {} }), /messages\.create/);
+    await assert.rejects(traduzir(TEXTOS, { idiomas: ['en'], cliente: {} }), /beta\.messages\.create/);
   });
 });
 
@@ -164,7 +166,24 @@ describe('traduzir com IA (cliente mock)', () => {
     assert.ok(r.avisos.some((a) => /revisão de um nativo/.test(a)));
   });
 
-  test('refusal: aviso e fallback no glossário', async () => {
+  test('envia o fallback do lado do servidor (betas + fallbacks) para recusas', async () => {
+    const cli = mock(iaQueTraduzTudo);
+    await traduzir(TEXTOS, { idiomas: IDIOMAS, cliente: cli });
+    assert.equal(cli.chamadas.length, 1);
+    assert.deepEqual(cli.chamadas[0].betas, ['server-side-fallback-2026-07-01']);
+    assert.equal(cli.chamadas[0].fallbacks, 'default');
+    assert.equal(cli.chamadas[0].model, 'claude-opus-5-5');
+    assert.ok(cli.chamadas[0].output_config.format, 'saída estruturada continua');
+  });
+
+  test('cliente sem beta.messages.create é argumento inválido', async () => {
+    await assert.rejects(
+      traduzir(TEXTOS, { idiomas: ['en'], cliente: { messages: { create: async () => ({}) } } }),
+      /beta\.messages\.create/,
+    );
+  });
+
+  test('refusal (cadeia inteira recusou): aviso e fallback no glossário', async () => {
     const resp = mensagem('', 'refusal');
     resp.stop_details = { type: 'refusal', category: 'cyber', explanation: null };
     const r = await traduzir(TEXTOS, { idiomas: IDIOMAS, cliente: mock(resp) });

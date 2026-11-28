@@ -22,6 +22,9 @@ export { GLOSSARIO, traduzirPorGlossario, mesclarGlossario } from './glossario.j
 
 const NOME_IDIOMA_EN = { en: 'British English', de: 'German (Germany)', es: 'Spanish (Spain)' };
 
+/** Beta do fallback do lado do servidor (lista de betas do SDK 1.14.0). */
+export const BETA_FALLBACK = 'server-side-fallback-2026-07-01';
+
 /** Quantas chaves citar por aviso antes de resumir com "e mais N". */
 const MAX_CHAVES_NO_AVISO = 8;
 
@@ -115,8 +118,8 @@ function validarArgumentos(textos, opcoes) {
   for (const i of opcoes.idiomas) {
     if (!IDIOMAS.includes(i)) throw new Error(`traduzir: idioma não suportado: "${i}". Use ${IDIOMAS.join(', ')}.`);
   }
-  if (opcoes.cliente != null && typeof opcoes.cliente?.messages?.create !== 'function') {
-    throw new Error('traduzir: "cliente" precisa ter messages.create() (instância do @anthropic-ai/sdk ou mock).');
+  if (opcoes.cliente != null && typeof opcoes.cliente?.beta?.messages?.create !== 'function') {
+    throw new Error('traduzir: "cliente" precisa ter beta.messages.create() (instância do @anthropic-ai/sdk ou mock).');
   }
   if (opcoes.glossario != null && (typeof opcoes.glossario !== 'object' || Array.isArray(opcoes.glossario))) {
     throw new Error('traduzir: "glossario" precisa ser um objeto { termoPT: {en, de, es} }.');
@@ -196,11 +199,17 @@ async function traduzirComIa(textos, idiomas, cliente, glossario) {
       },
     ],
     output_config: { effort: 'low', format: { type: 'json_schema', schema: schemaSaida(idiomas) } },
+    // Fallback do lado do servidor para recusas (recomendado para claude-opus-5-5):
+    // se o modelo recusar, a API refaz o pedido num modelo alternativo na mesma
+    // chamada. Conferido no SDK 1.14.0: MessageCreateParamsBase (beta) aceita
+    // `betas`, `fallbacks` ('default' | lista) e `output_config`.
+    betas: [BETA_FALLBACK],
+    fallbacks: 'default',
   };
 
   let resposta;
   try {
-    resposta = await cliente.messages.create(params);
+    resposta = await cliente.beta.messages.create(params);
   } catch (e) {
     avisos.push(`Tradução por IA falhou (${descreverErro(e)}). Usei só o glossário; o resto ficou em português.`);
     return vazio;
@@ -208,7 +217,8 @@ async function traduzirComIa(textos, idiomas, cliente, glossario) {
 
   if (resposta?.stop_reason === 'refusal') {
     const cat = resposta.stop_details?.category ? `, categoria "${resposta.stop_details.category}"` : '';
-    avisos.push(`Tradução por IA recusada pelo modelo (refusal${cat}). Usei só o glossário; o resto ficou em português.`);
+    // Com fallback ativo, "refusal" aqui significa que a cadeia inteira recusou.
+    avisos.push(`Tradução por IA recusada pelo modelo, mesmo com o modelo alternativo (refusal${cat}). Usei só o glossário; o resto ficou em português.`);
     return vazio;
   }
   if (resposta?.stop_reason === 'max_tokens') {
