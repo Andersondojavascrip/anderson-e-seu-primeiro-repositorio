@@ -5,7 +5,9 @@
 // o leitor NÃO fecha polígonos nem arredonda coordenadas.
 
 import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { ErroCampo } from './conversores.js';
+import { decodificarTexto } from './texto.js';
 
 /**
  * Conta as casas decimais de um número escrito como texto.
@@ -104,16 +106,16 @@ const TIPOS_ACEITOS = new Set(['Point', 'Polygon', 'MultiPolygon']);
  * Lê um arquivo GeoJSON com UMA geometria: Geometry, Feature, ou
  * FeatureCollection com exatamente 1 Feature.
  * @param {string} caminhoAbsoluto
+ * @param {string[]} [avisos]  recebe o aviso se o arquivo não estiver em UTF-8
  * @returns {{geometria: import('../contratos.js').Geometria, casasDecimaisMin: number|null}}
  */
-export function lerArquivoGeojson(caminhoAbsoluto) {
+export function lerArquivoGeojson(caminhoAbsoluto, avisos) {
   let texto;
   try {
-    texto = readFileSync(caminhoAbsoluto, 'utf8');
+    texto = decodificarTexto(readFileSync(caminhoAbsoluto), path.basename(caminhoAbsoluto), avisos);
   } catch {
     throw new ErroCampo(`arquivo GeoJSON não encontrado: ${caminhoAbsoluto}`);
   }
-  if (texto.charCodeAt(0) === 0xfeff) texto = texto.slice(1);
   let json;
   try {
     json = JSON.parse(texto);

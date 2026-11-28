@@ -25,7 +25,12 @@ export function esc(s) {
 
 /** Célula de tabela Markdown: sem quebra de linha e com | escapado. */
 function celMd(s) {
-  return String(s ?? '').replace(/\r?\n/g, ' ').replace(/\|/g, '\\|');
+  return txtMd(s).replace(/\r?\n/g, ' ').replace(/\|/g, '\\|');
+}
+
+/** Texto para Markdown: escapa < > & para um visualizador permissivo não renderizar HTML da planilha. */
+function txtMd(s) {
+  return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
 /**
@@ -33,7 +38,7 @@ function celMd(s) {
  * @returns {string}
  */
 export function paraMarkdown(doc) {
-  const out = [`# ${doc.titulo}`, '', `_${doc.subtitulo}_`, ''];
+  const out = [`# ${txtMd(doc.titulo)}`, '', `_${txtMd(doc.subtitulo)}_`, ''];
   out.push('## Contents / Sumário', '');
   for (const s of doc.secoes) out.push(`- ${s.num}. ${s.pt} / ${s.en}`);
   out.push('');
@@ -42,19 +47,19 @@ export function paraMarkdown(doc) {
     for (const b of s.blocos) {
       switch (b.t) {
         case 'p':
-          out.push(b.text, '');
+          out.push(txtMd(b.text), '');
           break;
         case 'aviso':
-          out.push(`> **${b.text}**`, '');
+          out.push(`> **${txtMd(b.text)}**`, '');
           break;
         case 'quote':
-          out.push(...String(b.text).split('\n').map((l) => `> ${l}`), '');
+          out.push(...txtMd(b.text).split('\n').map((l) => `> ${l}`), '');
           break;
         case 'pre':
           out.push('```text', b.text, '```', '');
           break;
         case 'list':
-          for (const it of b.items) out.push(`- ${it}`);
+          for (const it of b.items) out.push(`- ${txtMd(it)}`);
           out.push('');
           break;
         case 'kv':
@@ -73,7 +78,7 @@ export function paraMarkdown(doc) {
       }
     }
   }
-  out.push('---', '', doc.rodape, '');
+  out.push('---', '', txtMd(doc.rodape), '');
   return out.join('\n');
 }
 

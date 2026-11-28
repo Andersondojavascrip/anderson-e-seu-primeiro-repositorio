@@ -360,3 +360,60 @@ describe('cli.consolidarAvisos — sem repetição no resumo', () => {
     assert.equal(a.length, 4);
   });
 });
+
+describe('codificação ANSI/Windows-1252 (CSV comum do Excel PT-BR)', () => {
+  test('decodificarTexto: UTF-8 passa direto; bytes 1252 viram texto certo + aviso', async () => {
+    const { decodificarTexto } = await import('../src/entrada/texto.js');
+    // "maciço" em Windows-1252: m a c i ç(0xE7) o
+    const bytes1252 = Uint8Array.from([0x6d, 0x61, 0x63, 0x69, 0xe7, 0x6f]);
+    const avisos = [];
+    assert.equal(decodificarTexto(bytes1252, 'x.csv', avisos), 'maciço');
+    assert.equal(avisos.length, 1);
+    assert.match(avisos[0], /x\.csv estava em ANSI.*CSV UTF-8/);
+    const av2 = [];
+    assert.equal(decodificarTexto(new TextEncoder().encode('\uFEFFmaciço'), 'y.csv', av2), 'maciço');
+    assert.equal(av2.length, 0);
+  });
+
+  test('produtos.csv salvo em 1252 é lido com acentos corretos e gera aviso', () => {
+    const dir = copiaDoExemplo();
+    const utf8 = readFileSync(path.join(dir, 'produtos.csv'), 'utf8').replace(/[–×]/g, '-'); // fora do 1252 simples
+    const bytes = Buffer.from(utf8, 'latin1'); // ç, ã, é… → 1 byte cada (= Windows-1252 nessa faixa)
+    assert.ok(bytes.includes(0xe7), 'fixture deve conter ç em 1 byte');
+    writeFileSync(path.join(dir, 'produtos.csv'), bytes);
+    const d = lerPastaFabrica(dir);
+    assert.equal(d.produtos[0].madeira, 'Pinus maciço de reflorestamento, seco em estufa (8-12 %)');
+    assert.equal(d.produtos[0].nome, 'Mesa de jantar Serra 180');
+    assert.equal(d.produtos[4].nome, 'Criado-mudo Serra');
+    assert.ok(d.avisos.some((a) => /produtos\.csv estava em ANSI/.test(a)));
+  });
+});
+
+describe('caminhos dentro da pasta da fábrica e erro sem cascata', () => {
+  test('foto e arquivo_geojson com ".." ou absoluto são recusados com erro claro', () => {
+    const dir = copiaDoExemplo({
+      'produtos.csv': (t) => t.replace(';0,072;mesa;', ';0,072;mesa;../fora.jpg').replace(';0,013;cadeira;', ';0,013;cadeira;/etc/passwd'),
+      'lotes.csv': (t) => t.replace(';geo/L-2026-03.geojson;', ';../../segredo.geojson;'),
+    });
+    const ps = problemasDe(dir);
+    assert.ok(ps.some((p) => p.arquivo === 'produtos.csv' && p.linha === 2 && p.coluna === 'foto' && /fora da pasta/.test(p.mensagem)));
+    assert.ok(ps.some((p) => p.arquivo === 'produtos.csv' && p.linha === 3 && p.coluna === 'foto' && /caminho absoluto/.test(p.mensagem)));
+    assert.ok(ps.some((p) => p.arquivo === 'lotes.csv' && p.linha === 4 && p.coluna === 'arquivo_geojson' && /fora da pasta/.test(p.mensagem)));
+    // Os produtos rejeitados por foto NÃO geram "não existe" nos lotes que os citam:
+    assert.ok(!ps.some((p) => /não existe em produtos\.csv/.test(p.mensagem)));
+  });
+
+  test('produto com erro: 1 mensagem só (sem "produto não existe" nos lotes)', () => {
+    const dir = copiaDoExemplo({ 'produtos.csv': (t) => t.replace(';38;44;KD;', ';abc;44;KD;') });
+    const ps = problemasDe(dir);
+    assert.equal(ps.length, 1);
+    assert.equal(ps[0].coluna, 'peso_liquido_kg');
+  });
+
+  test('fornecedor com erro: 1 mensagem só', () => {
+    const dir = copiaDoExemplo({ 'fornecedores.csv': (t) => t.replace('origem@florestal-beta.invalid', 'email-invalido') });
+    const ps = problemasDe(dir);
+    assert.equal(ps.length, 1);
+    assert.equal(ps[0].coluna, 'email');
+  });
+});

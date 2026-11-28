@@ -78,6 +78,9 @@ Cada dev pode criar mais arquivos **dentro da própria pasta** (ex.: `src/catalo
 - O separador `;` (padrão do Excel PT-BR) ou `,` é detectado pelo cabeçalho. O leitor aceita campos com aspas (`""` escapa aspas, quebra de linha dentro de aspas), UTF-8 com ou sem BOM, e `\r\n`, `\n` ou `\r`.
 - Os nomes de coluna são normalizados: sem acento, minúsculos, espaço vira `_` (`Peso líquido (kg)` vira `peso_liquido_kg`). Coluna desconhecida gera aviso e é ignorada. Coluna obrigatória ausente é erro.
 - Linha vazia é ignorada. Linha cuja **1ª célula começa com `#`** é comentário (usado na planilha-modelo).
+- Codificação: UTF-8 (com ou sem BOM). Se os bytes não forem UTF-8 válido ("CSV" comum do Excel PT-BR = ANSI/Windows-1252), o leitor decodifica como Windows-1252 e emite um aviso pedindo "CSV UTF-8" da próxima vez. Vale para os CSV, o `fabrica.json` e os GeoJSON.
+- Caminhos na planilha (`foto`, `arquivo_geojson`) são relativos e precisam ficar **dentro** da pasta da fábrica: caminho absoluto ou com `..` saindo da pasta é erro.
+- Um lote que cita um produto/fornecedor cuja linha já foi rejeitada não gera um 2º erro ("não existe"): a mensagem fica só na linha de origem.
 - Os números aceitam formato BR ou internacional: `3,2`, `1.234,5`, `8.5`, `US$ 120`. Com só um ponto, ele é sempre decimal (`1.234` = 1,234).
 - Listas são separadas por `|`: `SR-T180 | SR-BN140`.
 - Documentos seguem o formato `TIPO: identificador`, separados por `|`: `CAR: SC-123 | NF-e: 4567 | Licença`.
@@ -252,7 +255,8 @@ export async function gerarDossie(dados, { saida }) // → { arquivos, avisos }
 - Regras de `validarGeometria`, com erros em português que citam o lote e a linha (`lote.linhaOrigem`):
   - `areaHa ≤ 4` aceita Point ou polígono. `areaHa > 4` **exige** Polygon ou MultiPolygon.
   - `geo.tipoDeclarado` precisa ser coerente com `geometria.type` (ponto ↔ Point; poligono ↔ Polygon/MultiPolygon).
-  - Faixa WGS84: lon entre −180 e 180, lat entre −90 e 90. Também alerta se lat/lon parecerem trocadas para o Brasil (lat ≈ −34..6, lon ≈ −74..−28).
+  - Faixa WGS84: lon entre −180 e 180, lat entre −90 e 90 (fora = erro).
+  - Lote com `pais = BR`: toda posição precisa cair na caixa do Brasil (lat −34..6, lon −74..−28). Fora dela é **erro bloqueante** (`ok=false`, o lote sai do GeoJSON), não aviso. Se trocar lat↔lon cair no Brasil, a mensagem diz "latitude e longitude parecem trocadas"; senão, "ponto fora do Brasil".
   - Exige `geo.casasDecimaisMin ≥ 6`.
   - Cada anel precisa ter ≥ 4 posições e ser **fechado** (1ª === última). A mensagem explica: "repita o primeiro ponto no final".
   - A comparação da área calculada com `areaHa` vale como **aviso** se for implementada.

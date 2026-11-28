@@ -10,13 +10,14 @@
 // Estratégia: juntar TODOS os problemas e lançar um único ErroEntrada no fim,
 // para a fábrica corrigir tudo de uma vez (e não um erro por rodada).
 
-import { readFileSync, existsSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { lerCsv, ErroCsv } from './csv.js';
 import * as conv from './conversores.js';
 import { ErroCampo } from './conversores.js';
 import { lerCoordenadasPlanilha, geometriaDaPlanilha, lerArquivoGeojson } from './geo.js';
 import { validarFabrica } from './fabrica.js';
+import { lerTextoArquivo, caminhoDentroDaPasta } from './texto.js';
 
 /**
  * @typedef {Object} Problema
@@ -104,7 +105,7 @@ export const COLUNAS_PRODUTOS = {
   preco_fob: { obrig: false, conv: conv.positivo },
   volume_madeira_m3: { obrig: false, conv: conv.positivo },
   icone: { obrig: false, conv: (t) => conv.enumerado(t, ICONES, 'mesa, cadeira, aparador, cama, criado-mudo, banco ou outro'), vazio: 'outro' },
-  foto: { obrig: false, conv: txt }, // caminho relativo à pasta da fábrica; o catálogo confere e embute
+  foto: { obrig: false, conv: txt }, // caminho relativo DENTRO da pasta (checado em lerPastaFabrica); o catálogo confere e embute
 };
 
 export const COLUNAS_FORNECEDORES = {
@@ -172,7 +173,8 @@ function listaNaoVazia(t) {
 
 /**
  * Lê um CSV e converte cada linha segundo a especificação.
- * @returns {{numero: number, v: Record<string, any>}[]}  só as linhas sem erro de conversão
+ * @returns {{numero: number, v: Record<string, any>}[] & {todas?: Record<string,string>[]}}
+ *   só as linhas sem erro de conversão; `.todas` = valores brutos de todas as linhas
  */
 function lerTabela(pasta, arquivo, spec, problemas, avisos) {
   const caminho = path.join(pasta, arquivo);
@@ -182,7 +184,7 @@ function lerTabela(pasta, arquivo, spec, problemas, avisos) {
   }
   let csv;
   try {
-    csv = lerCsv(readFileSync(caminho, 'utf8'), { arquivo });
+    csv = lerCsv(lerTextoArquivo(caminho, arquivo, avisos), { arquivo });
   } catch (e) {
     if (!(e instanceof ErroCsv)) throw e;
     // A mensagem do leitor CSV já começa com "arquivo, linha N:"; tiramos o prefixo para não repetir.
@@ -225,6 +227,9 @@ function lerTabela(pasta, arquivo, spec, problemas, avisos) {
     }
     if (ok) resultado.push({ numero: l.numero, v });
   }
+  // Valores brutos de todas as linhas (inclusive as rejeitadas), para evitar
+  // erro em cascata: um lote que cita um produto com erro não gera um 2º erro.
+  resultado.todas = csv.linhas.map((l) => l.valores);
   return resultado;
 }
 
@@ -278,9 +283,7 @@ export function lerPastaFabrica(pasta, opcoes = {}) {
   } else {
     let json;
     try {
-      let t = readFileSync(caminhoFabrica, 'utf8');
-      if (t.charCodeAt(0) === 0xfeff) t = t.slice(1);
-      json = JSON.parse(t);
+      json = JSON.parse(lerTextoArquivo(caminhoFabrica, 'fabrica.json', avisos));
     } catch (e) {
       problemas.push({ arquivo: 'fabrica.json', linha: null, coluna: null, mensagem: `JSON inválido (${e.message})` });
     }
@@ -305,6 +308,15 @@ export function lerPastaFabrica(pasta, opcoes = {}) {
         mensagem: `peça embalada em ${v.caixas_cm.length} caixas deve ter pecas_por_caixa = 1 (veio ${v.pecas_por_caixa})`,
       });
       continue;
+    }
+    if (v.foto) {
+      try {
+        caminhoDentroDaPasta(abs, v.foto);
+      } catch (e) {
+        if (!(e instanceof ErroCampo)) throw e;
+        problemas.push({ arquivo: 'produtos.csv', linha: numero, coluna: 'foto', mensagem: e.message });
+        continue;
+      }
     }
     if (v.peso_bruto_kg < v.peso_liquido_kg) {
       problemas.push({ arquivo: 'produtos.csv', linha: numero, coluna: 'peso_bruto_kg', mensagem: `peso bruto (${v.peso_bruto_kg}) menor que o líquido (${v.peso_liquido_kg})` });
@@ -358,8 +370,11 @@ export function lerPastaFabrica(pasta, opcoes = {}) {
   // --- lotes.csv ------------------------------------------------------------
   const linhasLote = lerTabela(abs, 'lotes.csv', COLUNAS_LOTES, problemas, avisos);
   checarUnicos(linhasLote, 'lote', 'lotes.csv', problemas);
-  const codigos = new Set(linhasProd.map((l) => l.v.codigo));
-  const idsForn = new Set(linhasForn.map((l) => l.v.id));
+  const codigos = new Set(produtos.map((p) => p.codigo));
+  const idsForn = new Set(fornecedores.map((f) => f.id));
+  // Códigos/ids que existem na planilha mas cuja linha foi rejeitada: o erro já foi dado lá.
+  const codigosRejeitados = new Set((linhasProd.todas ?? []).map((l) => l.codigo).filter((c) => c && !codigos.has(c)));
+  const idsRejeitados = new Set((linhasForn.todas ?? []).map((l) => l.id).filter((c) => c && !idsForn.has(c)));
   /** @type {import('../contratos.js').Lote[]} */
   const lotes = [];
   for (const { numero, v } of linhasLote) {
@@ -367,12 +382,14 @@ export function lerPastaFabrica(pasta, opcoes = {}) {
     let ok = true;
 
     for (const c of v.produtos) {
-      if (!codigos.has(c)) {
+      if (codigosRejeitados.has(c)) ok = false; // erro já apontado na linha do produto
+      else if (!codigos.has(c)) {
         erro('produtos', `produto "${c}" não existe em produtos.csv`);
         ok = false;
       }
     }
-    if (!idsForn.has(v.fornecedor_id)) {
+    if (idsRejeitados.has(v.fornecedor_id)) ok = false; // erro já apontado na linha do fornecedor
+    else if (!idsForn.has(v.fornecedor_id)) {
       erro('fornecedor_id', `fornecedor "${v.fornecedor_id}" não existe em fornecedores.csv`);
       ok = false;
     }
@@ -410,9 +427,9 @@ export function lerPastaFabrica(pasta, opcoes = {}) {
     } else {
       geo.origem = 'arquivo';
       geo.arquivoRelativo = v.arquivo_geojson;
-      geo.arquivo = path.resolve(abs, v.arquivo_geojson);
       try {
-        const r = lerArquivoGeojson(geo.arquivo);
+        geo.arquivo = caminhoDentroDaPasta(abs, v.arquivo_geojson);
+        const r = lerArquivoGeojson(geo.arquivo, avisos);
         geo.geometria = r.geometria;
         geo.casasDecimaisMin = r.casasDecimaisMin;
       } catch (e) {

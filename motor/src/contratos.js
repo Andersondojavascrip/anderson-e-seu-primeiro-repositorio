@@ -379,7 +379,11 @@ export const ARQUIVOS_SAIDA = Object.freeze({
  *   Função PURA e síncrona. Erros em português citando o lote. Regras:
  *   - areaHa ≤ 4 → aceita Point (ou polígono); areaHa > 4 → exige Polygon/MultiPolygon.
  *   - tipoDeclarado coerente com geometria.type.
- *   - WGS84: −180 ≤ lon ≤ 180, −90 ≤ lat ≤ 90 (alerta se lat/lon parecerem trocadas para o Brasil).
+ *   - WGS84: −180 ≤ lon ≤ 180, −90 ≤ lat ≤ 90 → senão ERRO.
+ *   - Lote com `pais === 'BR'`: TODA posição precisa cair na caixa do Brasil
+ *     (lat −34..6, lon −74..−28). Fora dela é ERRO bloqueante (ok=false), não aviso:
+ *     se trocar lat↔lon cair dentro do Brasil, a mensagem diz "latitude e longitude
+ *     parecem trocadas"; senão, "ponto fora do Brasil". O lote sai do GeoJSON.
  *   - geo.casasDecimaisMin ≥ 6.
  *   - polígono: anel com ≥ 4 posições e primeira posição === última (fechado).
  *   - geometria null → ok=false.

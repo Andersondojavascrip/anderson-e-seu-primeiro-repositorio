@@ -196,7 +196,7 @@ export function validarGeometria(lote) {
     aviso('o talhão tem exatamente 4 ha e foi informado com um ponto. É aceito, mas o polígono é a opção mais segura.');
   }
 
-  // --- 3. Faixa WGS84 e sanidade para o Brasil ------------------------------
+  // --- 3. Faixa WGS84 e Brasil (lote BR com posição fora da caixa do Brasil = ERRO) ---
   const foraFaixa = posicoes.filter(([lon, lat]) => lon < -180 || lon > 180 || lat < -90 || lat > 90);
   if (foraFaixa.length > 0) {
     erro(
@@ -210,12 +210,16 @@ export function validarGeometria(lote) {
     if (fora.length > 0) {
       const trocadas = fora.every(([lon, lat]) => noBrasil([lat, lon]));
       if (trocadas) {
-        aviso(
+        erro(
           `as coordenadas parecem com latitude e longitude trocadas (ex.: "${posicaoTexto(fora[0])}"). ` +
-            'Na planilha a ordem é "latitude, longitude" (como o Google Maps copia); no arquivo GeoJSON é [longitude, latitude].',
+            'Na planilha a ordem é "latitude, longitude" (como o Google Maps copia); no arquivo GeoJSON é [longitude, latitude]. ' +
+            'O lote fica fora do GeoJSON até ser corrigido, para não subir um ponto errado no sistema da UE.',
         );
       } else {
-        aviso(`${fora.length} coordenada(s) fora do território brasileiro (ex.: "${posicaoTexto(fora[0])}"). Confira o sinal (−) e a ordem lat/lon.`);
+        erro(
+          `${fora.length} coordenada(s) fora do território brasileiro (ex.: "${posicaoTexto(fora[0])}"), mas o lote é do Brasil. ` +
+            'Confira o sinal (−) e a ordem lat/lon. O lote fica fora do GeoJSON até ser corrigido.',
+        );
       }
     }
   }

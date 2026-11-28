@@ -148,16 +148,23 @@ describe('validarGeometria', () => {
     assert.match(r.avisos.join(), /não complete com zeros/);
   });
 
-  test('coordenada fora do Brasil: aviso', () => {
-    // Lisboa
-    const r = validarGeometria(lote({ geo: { geometria: { type: 'Point', coordinates: [-9.139337, 38.722252] } } }));
-    assert.equal(r.ok, true);
-    assert.match(r.avisos.join(), /fora do território brasileiro/);
+  test('lote BR com coordenada fora do Brasil: ERRO (Lisboa e o caso do crítico na Ásia)', () => {
+    for (const c of [[-9.139337, 38.722252], [49.418273, 26.297841]]) {
+      const r = validarGeometria(lote({ geo: { geometria: { type: 'Point', coordinates: c } } }));
+      assert.equal(r.ok, false, String(c));
+      assert.match(r.erros.join(), /fora do território brasileiro/);
+    }
   });
 
-  test('lat/lon trocadas para o Brasil: aviso específico', () => {
+  test('lat/lon trocadas para o Brasil: ERRO específico', () => {
     const r = validarGeometria(lote({ geo: { geometria: { type: 'Point', coordinates: [-26.284517, -49.553862] } } }));
-    assert.match(r.avisos.join(), /latitude e longitude trocadas/);
+    assert.equal(r.ok, false);
+    assert.match(r.erros.join(), /latitude e longitude trocadas/);
+  });
+
+  test('lote de fora do Brasil (pais != BR) não é checado contra a caixa do Brasil', () => {
+    const r = validarGeometria(lote({ pais: 'PY', geo: { geometria: { type: 'Point', coordinates: [-57.575926, -25.263740] } } }));
+    assert.equal(r.ok, true);
   });
 
   test('fora da faixa WGS84: erro', () => {
@@ -342,6 +349,78 @@ describe('gerarDossie', () => {
     for (const t of ['Capa / ', 'Ficha do produto / ', 'Mapa da cadeia / ', 'Tabela de lotes', 'Livre de desmatamento', 'Legalidade', 'Lacunas e riscos', 'Registro de versões', 'DDS reference number']) {
       assert.ok(html.includes(t), `faltou seção/campo: ${t}`);
     }
+  });
+
+  test('lat/lon trocadas e ponto fora do Brasil: fora do GeoJSON (consolidado e por lote) e bloqueante nas lacunas', async () => {
+    const saida = tmp();
+    const dados = structuredClone(lerExemplo());
+    dados.lotes.find((l) => l.lote === 'L-2026-01').geo.geometria.coordinates = [-26.284517, -49.553862]; // trocadas
+    dados.lotes.find((l) => l.lote === 'L-2026-04').geo.geometria.coordinates = [49.418273, 26.297841]; // Ásia
+    await gerarDossie(dados, { saida });
+    const fc = JSON.parse(readFileSync(path.join(saida, ARQUIVOS_SAIDA.geojson), 'utf8'));
+    const ids = fc.features.map((f) => f.properties.LotId);
+    assert.deepEqual(ids, ['L-2026-02', 'L-2026-03']);
+    assert.ok(!existsSync(path.join(saida, 'geo', 'L-2026-01.geojson')));
+    assert.ok(!existsSync(path.join(saida, 'geo', 'L-2026-04.geojson')));
+    const csv = readFileSync(path.join(saida, ARQUIVO_LACUNAS), 'utf8');
+    assert.match(csv, /bloqueia;lote;L-2026-01;"?Geolocalização inválida: as coordenadas parecem com latitude e longitude trocadas/);
+    assert.match(csv, /bloqueia;lote;L-2026-04;"?Geolocalização inválida:[^\n]*fora do território brasileiro/);
+    const md = readFileSync(path.join(saida, ARQUIVOS_SAIDA.dossieMd), 'utf8');
+    for (const id of ['L-2026-01', 'L-2026-04']) {
+      const linha = md.split('\n').find((x) => x.startsWith(`| ${id} | [__] |`));
+      assert.match(linha, /INVALID — excluded from GeoJSON/);
+      assert.doesNotMatch(linha, /Valid, flagged/);
+    }
+  });
+
+  test('mapa da cadeia: CAR por talhão, sem herdar o CAR de outro lote do imóvel', async () => {
+    const saida = tmp();
+    await gerarDossie(lerExemplo(), { saida });
+    const md = readFileSync(path.join(saida, ARQUIVOS_SAIDA.dossieMd), 'utf8');
+    const mapa = md.slice(md.indexOf('```text'), md.indexOf('```', md.indexOf('```text') + 7));
+    const beta = mapa.split('\n').find((x) => x.includes('Sítio Exemplo Beta'));
+    assert.match(beta, /plot T-12 \(CAR SC-FICTICIO-0000003\)/);
+    assert.match(beta, /plot T-15 \(CAR MISSING\)/);
+    assert.doesNotMatch(beta, /T-15 \(CAR SC-FICTICIO/);
+    // ordem invertida dos lotes: o CAR existente não pode virar MISSING
+    const dados = structuredClone(lerExemplo());
+    dados.lotes.reverse();
+    const s2 = tmp();
+    await gerarDossie(dados, { saida: s2 });
+    const md2 = readFileSync(path.join(s2, ARQUIVOS_SAIDA.dossieMd), 'utf8');
+    assert.match(md2, /plot T-12 \(CAR SC-FICTICIO-0000003\)/);
+  });
+
+  test('CSV de lacunas: texto que começa com = + - @ recebe apóstrofo (injeção de fórmula)', async () => {
+    const saida = tmp();
+    const dados = structuredClone(lerExemplo());
+    dados.lotes[3].imovel = '=HYPERLINK("http://x.invalid","x")';
+    dados.fornecedores[0].documentos = [{ tipo: '@SUM(1+1)', identificador: '' }, ...dados.fornecedores[0].documentos];
+    dados.lotes[3].lote = '-L4'; // L-2026-04 tem lacunas, então a referência aparece no CSV
+    await gerarDossie(dados, { saida });
+    const csv = readFileSync(path.join(saida, ARQUIVO_LACUNAS), 'utf8');
+    const campos = csv.split(/\r\n/).flatMap((linha) => linha.split(';'));
+    for (const c of campos) {
+      const nu = c.replace(/^"/, '');
+      assert.doesNotMatch(nu, /^[=+@\t\r]/, `campo perigoso: ${c}`);
+      assert.doesNotMatch(nu, /^-/, `campo perigoso: ${c}`);
+    }
+    assert.match(csv, /;lote;'-L4;/);
+    assert.match(csv, /;imovel;"'=HYPERLINK\(""http/);
+    assert.match(csv, /;fornecedor;FORN-01;[^\n]*@SUM/); // no meio do texto não é perigoso: fica como está
+  });
+
+  test('Markdown: HTML vindo da planilha sai escapado; ponto rotulado lat/lon; m³ com casas fixas', async () => {
+    const saida = tmp();
+    const dados = structuredClone(lerExemplo());
+    dados.lotes[0].evidenciaLivreDesmatamento = '<script>alert(1)</script>';
+    await gerarDossie(dados, { saida });
+    const md = readFileSync(path.join(saida, ARQUIVOS_SAIDA.dossieMd), 'utf8');
+    assert.ok(!md.includes('<script>'));
+    assert.ok(md.includes('&lt;script&gt;alert(1)&lt;/script&gt;'));
+    assert.match(md, /point \(lat -26\.284517, lon -49\.553862\)/);
+    assert.match(md, /\| SR-B160 \|[^\n]*\| 0\.110 \|/);
+    assert.match(md, /pine \(pinus\) \/ Pinus taeda/);
   });
 
   test('não altera dados e rejeita argumentos inválidos', async () => {

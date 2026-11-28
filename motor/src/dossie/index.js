@@ -53,6 +53,17 @@ const PEND = '[__]'; // campo a preencher, como no modelo 03
 const num = (v, casas = 2) =>
   v == null || !Number.isFinite(v) ? '—' : v.toLocaleString('en-GB', { maximumFractionDigits: casas, minimumFractionDigits: 0 });
 
+/** Nome comum em inglês quando conhecido (o original PT fica entre parênteses). */
+function nomeComumEn(pt) {
+  const mapa = { pinus: 'pine', pinheiro: 'pine', eucalipto: 'eucalyptus', teca: 'teak', 'mogno africano': 'African mahogany', araucaria: 'Paraná pine', 'araucária': 'Paraná pine' };
+  const en = mapa[String(pt).trim().toLowerCase()];
+  return en ? `${en} (${pt})` : pt;
+}
+
+/** Número com casas FIXAS (colunas coerentes: 0.110 e 0.072). */
+const numFix = (v, casas) =>
+  v == null || !Number.isFinite(v) ? '—' : v.toLocaleString('en-GB', { maximumFractionDigits: casas, minimumFractionDigits: casas });
+
 /** 'AAAA-MM-DD' → '1 Mar 2026' (inequívoco para leitor europeu). */
 function dataEn(iso) {
   const [a, m, d] = String(iso).split('-').map(Number);
@@ -139,8 +150,21 @@ function nomeArquivoLote(id) {
 // CSV de lacunas (para a fábrica: Excel PT-BR → ; e UTF-8 com BOM)
 // ---------------------------------------------------------------------------
 
+/** CAR do lote: coluna car ou documento "CAR: ..." do próprio lote. */
+function carDoLote(l) {
+  if (l.car) return l.car;
+  const d = (l.documentos ?? []).find((x) => /^CAR$/i.test(x.tipo) && String(x.identificador ?? '').trim());
+  return d ? d.identificador : null;
+}
+
+/**
+ * Campo de texto do CSV. Texto que começa com = + - @ TAB ou CR ganha um ' na frente
+ * (OWASP CSV Injection), para o Excel não executar fórmula vinda da planilha.
+ * Todos os campos deste CSV são texto (não há colunas numéricas).
+ */
 function csvCampo(v) {
-  const s = String(v ?? '');
+  let s = String(v ?? '');
+  if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
   return /[;"\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
@@ -209,10 +233,10 @@ export function montarDossie(dados, validacoes, lacunas) {
         head: ['Code', 'Trade name (PT)', 'HS code (indicative)', 'Species: common / scientific', 'Timber per unit (m³)', 'Net weight per unit (kg)', 'Linked lots'],
         rows: produtos.map((p) => {
           const ls = lotesDoProduto(p.codigo);
-          const especies = [...new Set(ls.map((l) => `${l.nomeComum} / ${l.especieCientifica}`))];
+          const especies = [...new Set(ls.map((l) => `${nomeComumEn(l.nomeComum)} / ${l.especieCientifica}`))];
           return [
             p.codigo, p.nome, `${p.hs} — to be confirmed by the customs broker`,
-            especies.join('; ') || 'MISSING — no lot linked', num(p.volumeMadeiraM3, 3), num(p.pesoLiquidoKg, 2), ls.map((l) => l.lote).join(', ') || '—',
+            especies.join('; ') || 'MISSING — no lot linked', numFix(p.volumeMadeiraM3, 3), num(p.pesoLiquidoKg, 2), ls.map((l) => l.lote).join(', ') || '—',
           ];
         }),
       },
@@ -238,8 +262,9 @@ export function montarDossie(dados, validacoes, lacunas) {
       imoveis.get(k).lotes.push(l);
     }
     for (const { l, lotes: lsIm } of imoveis.values()) {
-      const car = l.car ?? 'CAR MISSING';
-      diagrama.push(`[Forest / plantation: ${l.imovel}, ${l.municipio}/${l.uf}, CAR ${car}; plots ${lsIm.map((x) => x.talhao).join(', ')}]`);
+      // CAR POR TALHÃO: cada lote mostra o próprio CAR (nunca herda o de outro lote do imóvel)
+      const talhoes = lsIm.map((x) => `plot ${x.talhao} (CAR ${carDoLote(x) ?? 'MISSING'})`).join(', ');
+      diagrama.push(`[Forest / plantation: ${l.imovel}, ${l.municipio}/${l.uf}; ${talhoes}]`);
       elos.push([
         'Origin / Origem', l.imovel, '—', `${l.municipio}/${l.uf}`,
         [...new Set(lsIm.flatMap((x) => x.nfe))].join(', ') || 'MISSING — no NF-e', '—',
@@ -276,12 +301,12 @@ export function montarDossie(dados, validacoes, lacunas) {
         rows: lotes.map((l) => {
           const v = validacoes[l.lote];
           const g = l.geo.geometria;
-          const tipo = g?.type === 'Point' ? `point (${g.coordinates[1]}, ${g.coordinates[0]})` : (g?.type ?? '—').replace('Polygon', 'polygon');
+          const tipo = g?.type === 'Point' ? `point (lat ${g.coordinates[1]}, lon ${g.coordinates[0]})` : (g?.type ?? '—').replace('Polygon', 'polygon');
           const estado = !v.ok ? 'INVALID — excluded from GeoJSON (see section 6)' : v.avisos.length ? 'Valid, flagged for review (see section 6)' : 'Valid';
           return [
             l.lote, PEND, l.talhao, num(l.areaHa), num(v.areaCalculadaHa), tipo, estado,
             v.ok ? `${ARQUIVOS_SAIDA.geoPasta}/${nomeArquivoLote(l.lote)}` : '—',
-            `${dataEn(l.colheitaInicio)} – ${dataEn(l.colheitaFim)}`, num(l.volumeM3, 1),
+            `${dataEn(l.colheitaInicio)} – ${dataEn(l.colheitaFim)}`, numFix(l.volumeM3, 1),
             l.nfe.join(', ') || 'MISSING', l.car ?? 'MISSING', l.produtos.join(', '),
           ];
         }),
