@@ -116,7 +116,7 @@ Seu [Nome], só retomando a mensagem de [dia]. Sei que fim de ano aperta. Se for
 
 F2 – D+7 (último toque, porta aberta)
 ```
-Seu [Nome], não vou insistir mais. Só deixo uma pergunta: algum importador europeu já pediu pra vocês dados de origem da madeira, tipo localização da área de corte? Se pediu, vale a gente conversar antes do fim de dezembro. Meu número fica aqui. [Seu nome], de São Bento.
+Seu [Nome], não vou insistir mais. Só deixo uma pergunta: algum importador europeu já pediu pra vocês dados de origem da madeira, tipo localização da área de corte? Todo pedido que chegar na Europa depois de 30/12 já vai precisar desses dados, e com o prazo de produção de vocês isso é qualquer pedido novo. Meu número fica aqui. [Seu nome], de São Bento.
 ```
 
 **Depois da conversa de validação (quem conversou mas não fechou)**
@@ -149,6 +149,7 @@ Seu [Nome], última vez que toco no assunto da proposta. Se o problema for valor
 
 **Duração:** 20 a 30 minutos. **Onde:** na fábrica, de preferência na sala do dono, não no showroom.
 **Leve:** tablet ou celular com a demo (catálogo EN/DE/ES de linha fictícia + modelo de dossiê), caderno, esta planilha impressa.
+**Não cite** na conversa os compradores americanos que aparecem no Panjiva ou em outra base de embarques (ex.: quem compra de quem). Soa invasivo. Use esses dados só como preparo, para saber o que perguntar.
 **Regra de ouro:** ele fala 70% do tempo. Anote **números e frases literais**; são elas que valem no checkpoint.
 
 ### Bloco 1 – Abertura (2 min)
@@ -196,7 +197,7 @@ Faça na ordem. As marcadas **[P3]** validam disposição de pagar e tamanho do 
    Anote o valor FOB por contêiner (US$ ou R$). É a base para mostrar que o pacote custa uma fração de um pedido.
 
 10. **Disposição a pagar [P3]** (só depois das anteriores)
-    > "Se alguém da cidade deixasse pronto em 3 semanas o dossiê da madeira organizado, o catálogo em três idiomas e a ficha de cotação FOB/CIF, quanto isso valeria pro senhor? Não precisa ser exato."
+    > "Se alguém da cidade deixasse pronto em até 3 semanas o dossiê da madeira organizado, o catálogo em três idiomas e a ficha de cotação FOB/CIF, quanto isso valeria pro senhor? Não precisa ser exato."
     Anote o número que ele disser **antes** de você falar o seu. Depois pergunte: "E se fosse entre 6 e 8 mil, faria sentido ou tá fora?" [HIPÓTESE de preço]. Anote a reação literal.
 
 **Pergunta bônus de universo [P3]** (no final, sempre)
@@ -228,14 +229,14 @@ Se ele já tem tudo isso pronto: agradeça, anote como "sem dor" e peça indica�
 Se o despachante dele faz: "Então ótimo, posso trabalhar com o despachante de vocês em vez do meu."
 
 **3. "IA não entende de móvel"**
-> "Concordo. A IA sozinha não entende. Quem entende de móvel é o senhor e a sua equipe; eu pego as medidas, a madeira e o acabamento de vocês e a IA me ajuda a fazer em 3 semanas o que levaria 3 meses, nos três idiomas. Eu reviso tudo, e nada vai pro comprador sem o senhor aprovar. Quer ver como ficou o termo técnico em alemão no exemplo?"
+> "Concordo. A IA sozinha não entende. Quem entende de móvel é o senhor e a sua equipe; eu pego as medidas, a madeira e o acabamento de vocês e a IA me ajuda a fazer em 2 a 3 semanas depois de receber os documentos e as fotos o que levaria 3 meses, nos três idiomas. Eu reviso tudo, e nada vai pro comprador sem o senhor aprovar. Quer ver como ficou o termo técnico em alemão no exemplo?"
 
 **4. "Tá caro"**
-> "Comparado com o quê? O senhor me disse que um contêiner vale [valor que ele falou]. O pacote custa uma fração disso. Mas eu não posso prometer que vai sair pedido, isso eu não prometo pra ninguém. O que eu garanto é a entrega do material em 3 semanas. E pras 3 primeiras fábricas eu faço preço de fundador, porque eu preciso de caso pra mostrar. Se o problema for caixa agora, dá pra dividir: metade na assinatura, metade na entrega."
+> "Comparado com o quê? O senhor me disse que um contêiner vale [valor que ele falou]. O pacote custa uma fração disso. Mas eu não posso prometer que vai sair pedido, isso eu não prometo pra ninguém. O que eu garanto é a entrega do material em 2 a 3 semanas depois de receber os documentos e as fotos. E pras 3 primeiras fábricas eu faço preço de fundador, porque eu preciso de caso pra mostrar. Se o problema for caixa agora, dá pra dividir: metade na assinatura, metade na entrega."
 Se ainda for caro: ofereça reduzir escopo (ex.: só catálogo + cotação, sem dossiê, ou dois idiomas em vez de três) e anote o preço que ele aceitaria.
 
 **5. "Agora não" / "Vê comigo depois das férias coletivas"**
-> "Entendo, dezembro é complicado. Só uma coisa pra o senhor pesar: o prazo da EUDR para móvel de madeira deve ser 30 de dezembro, e se um importador pedir os dados em janeiro, quem já tiver organizado responde primeiro. Mas a decisão é sua. Posso te procurar em [data concreta]? E nesse meio-tempo o senhor me indicaria alguém?"
+> "Entendo, dezembro é complicado. Só uma coisa pra o senhor pesar: a regra da EUDR vale pro móvel que entra no mercado europeu a partir de 30 de dezembro, provavelmente, dependendo do código HS. Todo pedido que chegar na Europa depois de 30/12 já vai precisar desses dados, e com o prazo de produção de vocês isso é qualquer pedido novo. Então não é correr pra entregar em dezembro, é ter pronto quando o próximo pedido vier. Mas a decisão é sua. Posso te procurar em [data concreta]? E nesse meio-tempo o senhor me indicaria alguém?"
 Marque a data na planilha. "Depois" sem data é não.
 
 **6. "A EUDR vai ser adiada de novo"**
@@ -272,7 +273,9 @@ Se não cumprir, não force. Feche com pedido de indicação.
 
 ### Como pedir (pedido de 50%)
 
-> "Seu [Nome], pelo que o senhor falou, faz sentido pra vocês. Funciona assim: são 3 semanas, eu entrego o catálogo em inglês, alemão e espanhol da linha que o senhor escolher, o dossiê de origem da madeira organizado e a ficha de cotação FOB/CIF validada com despachante. Pras 3 primeiras fábricas o preço de fundador é R$ [6.000] [HIPÓTESE], em vez de R$ [8.000] [HIPÓTESE]. Metade na assinatura, metade na entrega. Se eu não entregar o que tá no escopo em 3 semanas a partir de receber as informações de vocês, devolvo a primeira metade [HIPÓTESE de garantia; alinhar com 05-proposta.md]. Podemos começar segunda?"
+> "Seu [Nome], pelo que o senhor falou, faz sentido pra vocês. Funciona assim: em 2 a 3 semanas depois de receber os documentos e as fotos, eu entrego o catálogo em inglês, alemão e espanhol da linha que o senhor escolher, o dossiê de origem da madeira organizado e a ficha de cotação FOB/CIF validada com despachante. Pras 3 primeiras fábricas o preço de fundador é R$ [6.000] [HIPÓTESE], em vez de R$ [8.000] [HIPÓTESE]. Metade na assinatura, metade na entrega. E tem garantia: se eu não entregar o escopo combinado em 3 semanas contadas do recebimento completo dos documentos, devolvo os 50% da entrada. O prazo é recalculado se os documentos atrasarem. Podemos começar segunda?"
+
+A garantia acima é [HIPÓTESE] e é a mesma regra da proposta (05-proposta.md, seção Garantia). Não mude a frase na hora.
 
 Depois disso, **fique quieto** e espere a resposta.
 
@@ -294,7 +297,7 @@ Mande a proposta e o contrato no mesmo dia. "Pago" só conta com contrato assina
 | "Organizo a documentação no formato que o importador pede" | "Deixo vocês em conformidade com a EUDR" / "certifico" |
 | "Garanto a entrega do material no prazo" | "Garanto que vai sair pedido" |
 | "Quem responde pela EUDR é o importador; eu preparo a parte de vocês" | "Com isso vocês não vão ter problema na Europa" |
-| "O prazo provável é 30/12/2026, dependendo do código HS" | "O prazo é dia 30, sem dúvida" |
+| "Vale pro móvel que entra na UE a partir de 30/12/2026 (provável, depende do código HS); qualquer pedido novo vai precisar" | "O prazo é dia 30, sem dúvida" / "Dá pra entregar antes de 30/12" |
 | "Pra Alemanha, a gente aborda por feira, indicação e plataforma, não por e-mail frio" | "Vou mandar e-mail pra 300 lojas alemãs" |
 | "Não tenho cases ainda, por isso o preço de fundador" | Inventar cliente, número ou parceiro |
 
@@ -305,7 +308,7 @@ Mande a proposta e o contrato no mesmo dia. "Pago" só conta com contrato assina
 Copie a linha de cabeçalho abaixo numa planilha (Google Sheets/Excel). Uma linha por fábrica. Preencha **no mesmo dia** da conversa.
 
 ```
-id;data;fabrica;cidade;contato_nome;cargo;canal_origem;indicado_por;funcionarios_aprox;pct_eua_antes;pct_eua_hoje;redirecionou_para;vende_europa_hoje;paises_europa;importador_pediu_origem;quando_pediu;canal_pedido;prazo_dado_pelo_importador;dados_madeira_organizados;origem_madeira;quem_cuida_exportacao;fala_idioma;usou_peiex_bf_feira;o_que_nao_resolveu;tem_catalogo_idiomas;valor_conteiner_fob;conteineres_ano_cliente_bom;preco_espontaneo;reacao_6a8mil;objecao_principal;dor_0a3;demo_mostrada;proximo_passo;data_proximo_passo;status;valor_fechado;valor_recebido;indicacoes_recebidas;frase_literal;observacoes
+id;data;fabrica;cidade;contato_nome;cargo;canal_origem;indicado_por;funcionarios_aprox;pct_eua_antes;pct_eua_hoje;redirecionou_para;vende_europa_hoje;paises_europa;importador_pediu_origem;quando_pediu;canal_pedido;prazo_dado_pelo_importador;dados_madeira_organizados;origem_madeira;hs_principal;quem_cuida_exportacao;fala_idioma;usou_peiex_bf_feira;o_que_nao_resolveu;tem_catalogo_idiomas;valor_conteiner_fob;conteineres_ano_cliente_bom;preco_espontaneo;reacao_6a8mil;objecao_principal;dor_0a3;demo_mostrada;proximo_passo;data_proximo_passo;status;valor_fechado;valor_recebido;indicacoes_recebidas;frase_literal;observacoes
 ```
 
 **Como preencher as colunas-chave**
@@ -316,6 +319,7 @@ id;data;fabrica;cidade;contato_nome;cargo;canal_origem;indicado_por;funcionarios
 | importador_pediu_origem | sim_escrito / sim_verbal / nao / nao_sabe **[P4]** |
 | prazo_dado_pelo_importador | data ou "nenhum" **[P4]** |
 | dados_madeira_organizados | sim / parcial / nao |
+| hs_principal | 9401 (assentos) / 9403 (outros móveis) / ambos / nao_sabe (o prazo da EUDR pode variar por código HS) |
 | tem_catalogo_idiomas | nenhum / so_pt / en / en+es / en+de+es |
 | preco_espontaneo | valor em R$ que ele falou antes de ouvir o seu, ou "nao_disse" **[P3]** |
 | reacao_6a8mil | ok / ok_com_desconto / caro / fora **[P3]** |
