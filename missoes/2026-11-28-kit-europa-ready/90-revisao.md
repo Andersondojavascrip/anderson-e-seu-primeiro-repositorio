@@ -1,45 +1,86 @@
 # 90 · Revisão de Qualidade: Kit Europa-Ready
 
-Revisor: crítico (QC). Data: 28/11/2026.
-Lido: 00-plano.md, 01 a 05, demo/catalogo-demo.html (código + render Playwright/Chromium a 390 px nos 3 idiomas: scrollWidth = 390, 6 cards, 6 linhas de contêiner, 0 erros de JS, unidades 272/532/91/202/432/811 batem com 04), ENTREGA da missão anterior.
-Checagem externa (WebSearch, 3 buscas): Caftor (Panjiva, Rio Negrinho, Bedroom Distributors, mar./2025, **314** embarques), Weihermann (Panjiva ~1.200 embarques, Bob's Discount, CNPJ ativo na R. Carlos Preisler, 180) e falência da 3 Irmãos (R$ 133 mi, parada desde 14/05/2026) foram confirmadas.
+Revisor: crítico (QC). Data: 28/11/2026. Dois ciclos; o ciclo 2 é o final.
 
-## Veredito
-**REPROVADO**
+---
 
-O kit está perto de pronto: catálogo, dossiê e roteiro são bons. Ele reprova por causa da **proposta (05)** e da **coerência entre as peças**. A garantia de devolução que o roteiro oferece é contrariada pela cláusula de "não reembolsável" da proposta. O preço aparece com dois enquadramentos diferentes. A proposta não usa a cláusula de limite do 03. A conta do prazo "fechar até ~05/12 para entregar antes de 30/12" não fecha no calendário. Tudo isso se corrige em 1 a 2 horas, sem retrabalho de pesquisa.
+## Ciclo 1 (resumo)
 
-## Notas por critério
+**Veredito do ciclo 1: REPROVADO.**
+
+| Critério | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| Nota | 8 | 8 | 6 | 9 | 8 | 5 | 8 |
+
+Foram 10 correções obrigatórias:
+1. Garantia: o 02 prometia devolução, e o 05 dizia "não reembolsável".
+2. Preço: o 05 dizia "a partir de R$ 6.000"; o 02 tratava R$ 8.000 como tabela.
+3. O 05 não usava a cláusula de limite do 03.
+4. A conta "fechar até ~05/12 para entregar antes de 30/12" não fechava no calendário, e o enquadramento da EUDR estava errado.
+5. O 02 dizia "3 semanas"; o 05, "2 a 3 semanas após os documentos".
+6. O 05 usava "Pasta de origem" em vez de "dossiê" e não dizia o idioma de entrega.
+7. O 03 não tinha campo para a DDS do importador nem informava o idioma de envio.
+8. A proposta não cabia em 1 página.
+9. O rodapé do HTML estava em PT e fixava a marca "Sem Filtro Studios".
+10. No 01, a Caftor aparecia com 625 embarques e um telefone sem fonte.
+
+---
+
+## Ciclo 2 (final)
+
+### Veredito
+**APROVADO.** Todas as notas são ≥ 8.
+
+### Verificação feita
+- Reli 01 a 05, o HTML e o 04, e procurei por grep os termos que motivaram as correções. Não restou nenhum de "Pasta de origem", "a partir de R$", "~05/12", "não reembolsável", "625" nem "Sem Filtro" nas entregas. "Sem Filtro" só aparece no 00-plano, como opção de marca.
+- Renderizei o HTML com Playwright a 390 px nos 3 idiomas. O resultado: scrollWidth = 390, 6 cards, 6 linhas de contêiner com as mesmas unidades (272/532/91/202/432/811), 4 etapas de rastreabilidade, `fBy` traduzido com placeholder ([YOUR BRAND] / [IHRE MARKE] / [SU MARCA]) e 0 erros de JS. A grade das etapas passou para 2 colunas a partir de 700 px e 4 colunas a partir de 1040 px, sem item sobrando.
+
+### Conferência das 10 correções
+| # | Status | Evidência |
+|---|---|---|
+| 1 Garantia | OK | A frase é idêntica no 05 (seção "Garantia" e Condição 6, "reembolsável apenas na hipótese da Garantia") e no 02 (Fechamento, l. 276). O 02 ainda diz "Não mude a frase na hora". |
+| 2 Preço | OK | O 05 traz "R$ 8.000 (tabela)" e "Condição de fundador… R$ 6.000". O WhatsApp diz "R$ 8 mil de tabela; R$ 6 mil na condição de fundador". Tudo igual ao 02. |
+| 3 Cláusula do 03 | OK | A Condição 3 do 05 traz a cláusula do 03 sem alteração, com os complementos (aprovação de preços e teto) separados. |
+| 4 Prazo/EUDR | OK | A nota 2 do 05 diz que a data não é prazo de entrega do pacote; o corte para entrega em dezembro é assinatura até 01/12 (terça) e documentos até 04/12, o que dá entrega em até 25/12. A objeção 5 e o F2 do 02 trazem o mesmo argumento ("qualquer pedido novo"), e a tabela do "Nunca diga" ganhou "Dá pra entregar antes de 30/12". |
+| 5 Prazo 2–3 semanas | OK | As objeções 3 e 4 e o Fechamento do 02 usam "2 a 3 semanas depois de receber os documentos e as fotos". A garantia usa "3 semanas" como teto, o que é coerente. |
+| 6 Termo e idioma | OK | O 05 diz "Dossiê de origem da madeira (pasta de documentos), em inglês, com versão em português". O termo aparece igual nas Condições 2 e 4 e no WhatsApp. |
+| 7 DDS no 03 | OK | O 03 tem o campo "Nº de referência da DDS (TRACES)", preenchido pelo importador, na capa (l. 74) e no registro de versões (l. 141). A versão em inglês com títulos bilíngues aparece nas l. 75 e 146. |
+| 8 1 página | OK | A página 1 tem só o Pacote. A página 2 é opcional e traz o Funil Europa. A lista "O que preciso de você" foi enxugada para 3 itens. |
+| 9 Rodapé HTML | OK | A chave `fBy` foi traduzida nos 3 idiomas, com a marca como placeholder. O 04 (passo 2) explica como trocar. |
+| 10 Caftor | OK | O 01 traz "314 embarques para os EUA no perfil citado", o mesmo número que a checagem externa achou no Panjiva. O telefone sem fonte foi removido. |
+
+Bônus aplicados das melhorias opcionais:
+- A 4ª etapa do HTML traz as provas das letras g e h, nos 3 idiomas, com a terminologia correta.
+- O HTML passou de "largest cluster", sem fonte, para "São Bento do Sul furniture cluster".
+- O 04 avisa que `heroLead` e `s4` são promessas e devem ser ajustadas para cada fábrica real.
+- O 02 recomenda não citar na conversa os compradores vistos no Panjiva.
+
+### Notas por critério
 | Critério | Nota | Evidência |
 |---|---|---|
-| 1. Lista ≥15 fábricas reais com fonte e critério explícito | **8** | 22 fábricas + 1 excluída, todas com link (Panjiva/CNPJ/B2Brazil/NSC). Critério A/B/C em tabela e aplicado com coerência (7 A, 10 B, 5 C). 3 nomes foram conferidos e existem. Pontos fracos: o porte é "n/d" em 21 de 22 fábricas (o 3º eixo do critério está praticamente vazio, mas isso é admitido e há plano para fechar a lacuna). Na Caftor, "625 embarques" diverge do perfil, que mostra 314. O telefone (47) 3634-6700 está sem link de fonte. |
-| 2. Roteiro e mensagens prontos, português natural de SC, P3/P4 | **8** | O tom é local e sem guru ("Seu [Nome]", "tô", "pros", "Vou mais perguntar do que falar"). As 10 perguntas estão marcadas [P3]/[P4], há planilha com valores permitidos e cortes de leitura no dia 15 e no dia 45. Descontado: promete "3 semanas" (Obj. 4, Fechamento, pergunta 10) enquanto o 05 diz "2 a 3 semanas a partir do recebimento". A garantia de devolução está marcada como "[HIPÓTESE… alinhar com 05]" e nunca foi alinhada. |
-| 3. Proposta 1 página (problema, entrega, prazo, preço [HIP], NÃO inclui, garantia/condições) | **6** | Problema, entrega, prazo, "O que NÃO está incluído" e Condições estão presentes e bem escritos. Falhas: (a) **não há garantia** nenhuma, e a cláusula 6 diz "50% na assinatura (não reembolsável depois de iniciado o trabalho)"; (b) "A partir de R$ 6.000 (valor de tabela: R$ 8.000)" é contraditório: depois das 3 vagas de fundador, o preço não é "a partir de 6"; (c) com o bloco Funil Europa no mesmo corpo, a peça passa de 1 página A4; (d) a nota 2 traz uma conta de prazo que não fecha (ver Correção 4). |
-| 4. Catálogo demo profissional, trilíngue correto, campos técnicos, celular/tablet | **9** | Todos os campos pedidos estão no card: medidas cm/in, madeira + espécie, acabamento, peso líquido/bruto, embalagem KD, CBM por caixa, unidades/40'HC calculadas, MOQ, HS com asterisco, Incoterms® 2020, lead time e certificação como campo. A terminologia DE e ES está correta, inclusive os termos oficiais da EUDR ("Sorgfaltserklärung", "Marktteilnehmer", "diligencia debida", "Holzfeuchte", "Zolltarifnummer", "somier de láminas"). Sem tradução errada. O layout responsivo foi verificado. Descontos menores: o rodapé está só em português e cita "Sem Filtro Studios" com a marca ainda indefinida; "Brazil's largest solid-wood furniture cluster" não tem fonte. |
-| 5. Dossiê EUDR fiel ao Reg. 2023/1115 + aviso de limite | **8** | O Art. 9(1) a–h está coberto com exemplo, incluindo geolocalização (ponto ≤4 ha / polígono, WGS84, 6 casas decimais, GeoJSON lon/lat), período de colheita, fornecedor com e-mail, quantidade, NCM/HS/NC e espécie científica. Também traz a explicação de que a DDS é do operador, o risco "padrão" do Brasil, a regra de pinus sem DOF (com fonte SEF-SC), o checklist, a carta ao fornecedor, a seção "É / NÃO É" e a cláusula pronta. Os itens não lidos no EUR-Lex estão marcados com [CONFERIR]. Lacunas: falta um campo para o **número de referência da DDS** do importador (para o operador a jusante e para versões futuras). O dossiê está em PT, mas o catálogo promete "available … in English". |
-| 6. Coerência entre peças (preços, escopo, limites) | **5** | Conflitos reais: garantia (02) × não reembolsável (05); "R$ 6.000 em vez de R$ 8.000" (02) × "a partir de R$ 6.000" (05); "3 semanas" (02) × "2 a 3 semanas a partir dos documentos" (05); cláusula de limite própria no 05 em vez da cláusula do 03; "Pasta de origem da madeira" (05) × "dossiê de origem" (02, 03, notas 04); marca "Sem Filtro Studios" (HTML) × "[SUA MARCA]" (05). O que **bate**: o texto "organização documental, não certificação" tem o mesmo sentido em 02, 03, 05 e no HTML (`trDisc`); os campos do dossiê citados no roteiro (fornecedor, localização, período, quantidade, HS) e no catálogo (s1–s3) existem no 03; os HS 9401.69 / 9403.50 / 9403.60 do catálogo estão todos no Anexo I listado no 03, e o 04 remete corretamente a dúvida do prazo de 9401 ao despachante e ao especialista. |
-| 7. Nada inventado sobre empresas reais; fontes; hipóteses marcadas | **8** | Não há dado pessoal (nenhum nome de pessoa, celular ou e-mail pessoal: só endereço e telefone institucional de CNPJ). Nenhuma promessa de conformidade ou de pedidos em nenhuma peça: as três listas de "nunca diga" batem. As hipóteses estão marcadas de forma consistente. Descontos: os 625 embarques da Caftor sem a fonte que os sustenta, o telefone da Caftor sem link e o Reg. Delegado 2026/2102 com datas divergentes (está sinalizado, o que é aceitável). |
+| 1. Lista ≥15 fábricas reais com fonte e critério explícito | **8** | São 22 fábricas reais, cada uma com link público, e o critério A/B/C está explícito. A Caftor foi corrigida. A nota não sobe porque o porte segue "n/d" em 21 de 22 fábricas, então o 3º eixo do critério depende da conversa (ver pendência P-1). |
+| 2. Roteiro e mensagens prontos, português natural de SC, P3/P4 | **9** | O tom é local, as perguntas estão marcadas [P3]/[P4], há planilha e cortes de leitura, e preço, prazo e garantia estão alinhados ao 05. Desconto leve: a frase da objeção 3 ficou truncada ("a IA me ajuda a fazer em 2 a 3 semanas depois de receber os documentos e as fotos o que levaria 3 meses"). |
+| 3. Proposta 1 página | **9** | A página 1 tem problema, entrega, prazo, preço [HIPÓTESE], garantia [HIPÓTESE], o que não inclui e próximos passos. O Funil Europa está separado na página 2. As Condições trazem a cláusula do 03 literal. |
+| 4. Catálogo demo trilíngue, campos técnicos, mobile | **9** | Todos os campos pedidos estão presentes, os 3 idiomas estão corretos, o layout foi verificado a 390 px e a seção de rastreabilidade agora cobre a–h. |
+| 5. Dossiê EUDR fiel + aviso de limite | **9** | O modelo cobre o Art. 9(1) a–h e a geolocalização no formato do TRACES, tem campo para a DDS do operador, versão em inglês, as seções "É / NÃO É" e a cláusula pronta. Os itens que não li no EUR-Lex seguem marcados com [CONFERIR]. |
+| 6. Coerência entre peças | **9** | Preço (8.000 de tabela / 6.000 de fundador para 3 fábricas), prazo (2 a 3 semanas após os documentos), garantia (frase idêntica), limite ("organização documental, não certificação", com a cláusula do 03 no 05), termo ("dossiê de origem da madeira"), códigos HS dentro do Anexo I do 03 e marca como placeholder: tudo bate entre 02, 03, 04, 05 e HTML. |
+| 7. Nada inventado; fontes; hipóteses marcadas | **9** | Não há dado pessoal nem dado de terceiro sem fonte. Nenhuma peça promete conformidade ou pedidos. Preço, garantia, códigos HS e números da demo estão marcados como [HIPÓTESE]. |
 
-## Correções obrigatórias
-| # | Agente responsável | Problema | Correção exata esperada |
+### Correções obrigatórias
+Nenhuma.
+
+### Pendências declaradas (não bloqueiam a entrega, mas precisam de dono e prazo)
+| # | Pendência | Dono | Quando |
 |---|---|---|---|
-| 1 | copywriter-proposta (05) **e** vendedor-consultivo (02) | **Garantia conflitante.** O 02 (Fechamento) diz: "Se eu não entregar o que tá no escopo em 3 semanas… devolvo a primeira metade". O 05 não tem garantia, e a cláusula 6 diz "50% na assinatura (não reembolsável depois de iniciado o trabalho)". O critério 3 exige garantia. | Adotar **uma** regra, igual nos dois arquivos. Sugestão para o 05, nova seção "Garantia [HIPÓTESE]": "Se eu não entregar o escopo combinado em 3 semanas contadas do recebimento completo dos documentos, devolvo os 50% da entrada. O prazo é recalculado se os documentos atrasarem." Reescrever a cláusula 6: "50% na assinatura, reembolsável apenas na hipótese da Garantia; 50% na entrega." No 02, trocar o texto do Fechamento para a mesma frase e retirar o "[HIPÓTESE de garantia; alinhar com 05-proposta.md]". |
-| 2 | copywriter-proposta (05) | **Preço com enquadramento duplo.** "A partir de R$ 6.000 (valor de tabela: R$ 8.000)" e, no WhatsApp, "Valor: a partir de R$ 6 mil". Fora das 3 vagas, o preço é R$ 8.000. | Proposta: "**Investimento [HIPÓTESE]: R$ 8.000** (tabela). **Condição de fundador, só para as 3 primeiras fábricas: R$ 6.000**, em troca de…". WhatsApp: "Valor: R$ 8 mil de tabela; R$ 6 mil na condição de fundador (3 primeiras fábricas), 50% no início e 50% na entrega." Isso fica igual ao 02 ("R$ 6.000 em vez de R$ 8.000") e à nota 4 do próprio 05. |
-| 3 | copywriter-proposta (05) | **A cláusula de limite não é a do 03.** A Condição 3 é uma paráfrase própria. O 03 entrega a cláusula "Escopo e limitação de responsabilidade" pronta para proposta ou contrato. | Na Condição 3, colar **literalmente** a cláusula do 03 (de "O serviço 'Pacote Europa-Ready' consiste exclusivamente em organização documental…" até "…análise de profissional habilitado.") e manter depois dela só as frases que o 03 não cobre: a aprovação de preços pela fábrica e o teto de responsabilidade. Manter "[validar com advogado]". |
-| 4 | copywriter-proposta (05) **e** vendedor-consultivo (02) | **A conta do prazo não fecha.** A nota 2 do 05 diz que dá para entregar antes de 30/12 se fechar "até ~05/12" e receber os documentos em 5 dias úteis. Mas 05/12/2026 é sábado; 5 dias úteis levam a 11/12; 2 a 3 semanas depois cai entre 25/12 e 01/01/2027. Além disso, as 15 conversas vão até ~13/12. O enquadramento também está errado: a EUDR vale para o produto **colocado no mercado da UE** a partir de 30/12/2026 (03, seção 2). Com lead time de 60 a 75 dias e o trânsito marítimo, todo pedido novo chega depois dessa data. O dossiê é necessário para qualquer pedido novo, e não "antes de 30/12". | 05, nota 2, substituir por: "A data não é prazo de entrega do pacote: qualquer pedido novo fechado agora chega à UE depois de 30/12/2026 e já vai precisar dos dados. Se o dono quiser o material pronto ainda em dezembro, só aceite com assinatura até 01/12 e documentos até 04/12; senão, combine entrega na 2ª quinzena de janeiro (festas + férias coletivas)." 02, Obj. 5 e F2, trocar "antes do fim de dezembro" e "se um importador pedir os dados em janeiro, quem já tiver organizado responde primeiro" por: "todo pedido que chegar na Europa depois de 30/12 já vai precisar desses dados, e com o prazo de produção de vocês isso é qualquer pedido novo". Manter "provável / depende do código HS". |
-| 5 | vendedor-consultivo (02) | **Prazo diferente do 05.** O 02 diz "entrega do material em 3 semanas" (Obj. 4), "são 3 semanas" (Fechamento) e "em 3 semanas" (pergunta 10, D3, Obj. 3). | Usar sempre "2 a 3 semanas depois de receber os documentos e as fotos", igual ao 05. Na pergunta 10, pode ficar "em até 3 semanas". |
-| 6 | copywriter-proposta (05) | **Termo e idioma do dossiê.** O 05 chama de "Pasta de origem da madeira"; o 02, o 03 e as notas do 04 chamam de "dossiê de origem da madeira", e o HTML de "traceability file / dossier". O idioma de entrega também não aparece, e o catálogo promete "in English". | Item 1 do "O que você recebe": "**Dossiê de origem da madeira** (pasta de documentos), em inglês, com a versão em português para a fábrica: …". O mesmo na Condição 4 e no WhatsApp ("Dossiê de origem da madeira…"). |
-| 7 | especialista-eudr (03) | Falta o campo da **declaração do operador** e o idioma. O critério 5 cita a "declaração de due diligence do operador": o modelo explica quem a faz, mas não tem onde registrá-la. | Na seção 0 (Capa) ou na 7 (Registro de versões), acrescentar: "Nº de referência e de verificação da DDS do importador (TRACES): [__] · data: [__] · lotes cobertos: [__]". No topo, acrescentar a linha: "Versão de envio ao importador: em inglês (títulos bilíngues PT/EN)". |
-| 8 | copywriter-proposta (05) | **Não cabe em 1 página.** Proposta + Funil Europa no mesmo corpo passa de uma A4. | Marcar explicitamente "Página 2 / Anexo opcional: Funil Europa" e deixar a página 1 só com o Pacote. Se for preciso, encurtar "O que preciso de você" para 3 itens. |
-| 9 | redator-catalogo (demo HTML) | O rodapé "Demo — produzido por Sem Filtro Studios" está em PT numa peça trilíngue e fixa uma marca que o 00 e o 05 tratam como indefinida ("[SUA MARCA]"). | Tirar a marca ou criar a chave i18n `fBy` ("Demo produced by [brand]" / "Demo erstellt von [Marke]" / "Demo elaborada por [marca]") com a marca ainda como placeholder, até o fundador decidir. Atualizar o 04 (passo 2 da adaptação). |
-| 10 | pesquisador-prospeccao (01) | **Dado sem fonte.** Na Caftor, "625 embarques (outro trecho fala em 314)": o perfil Panjiva citado mostra 314. O telefone (47) 3634-6700 vem de "um cadastro CNPJ que a busca citou sem o link exato". | Usar "314 embarques (perfil Panjiva)" ou citar o link que sustenta os 625. Colocar o link do cadastro CNPJ do telefone ou **remover o telefone** (critério 7: dado de terceiro só com fonte). |
+| P-1 | O porte (número de funcionários) de 21 das 22 fábricas é desconhecido. O critério A depende disso. | Fundador | Na hora de cada conversa (pergunta pronta no 01, "Lacunas"), ou antes, pela faixa de funcionários no LinkedIn. |
+| P-2 | Validar com advogado as Condições 1 a 6, a garantia, a cláusula de limite, o "pedido originado" e a LGPD dos fornecedores pessoa física. | Fundador + advogado | Antes do 1º contrato assinado. |
+| P-3 | Confirmar com o despachante os HS/NC de cada linha e se o assento de madeira (9401) tem prazo de 30/06/2027 para importador micro ou pequeno. | Fundador + despachante parceiro | Antes de publicar o catálogo de uma fábrica real. |
+| P-4 | Conferir no EUR-Lex o Art. 9(1) vigente, o Anexo I após o Reg. Delegado 2026/2102 (as datas divergem entre fontes) e os campos do GeoJSON do TRACES. | Especialista EUDR | Antes da 1ª entrega de dossiê. |
+| P-5 | Fechar o despachante parceiro: a ficha de cotação diz "conferida por despachante". | Fundador | Antes de enviar a 1ª proposta. |
+| P-6 | Decidir a marca e trocar `[SUA MARCA]` / `fBy`. | Fundador | Antes da 1ª conversa (vale também para o cartão). |
 
-## Melhorias opcionais
-- **Demo, seção Traceability:** os passos s1–s3 não citam as letras g e h (prova de "livre de desmatamento após 31/12/2020" e legalidade/CAR). Uma 4ª etapa, "Deforestation-free & legality evidence", deixaria a demo mais fiel ao 03.
-- **Demo, frase do hero:** "a traceability file for every shipment" é uma promessa da fábrica fictícia. No 04, avisar para retirar essa frase ao adaptar o catálogo para uma fábrica que ainda não tenha geolocalização dos talhões.
-- **Demo:** suavizar ou dar fonte a "Brazil's largest solid-wood furniture cluster" ("one of Brazil's leading…"). Em ES-Espanha, "Solicite un presupuesto" soa mais natural que "cotización".
-- **01:** recomendar **não citar** na conversa os compradores americanos vistos no Panjiva (Bob's, Walker Edison etc.). Soa invasivo; usar só como preparo.
-- **01:** a ordem das 15 conversas pode começar pela Caftor (única que já vende para a UE e tem floresta própria), que é o teste mais rápido de P4.
-- **02:** na planilha, acrescentar a coluna `hs_principal` (9401 × 9403), porque o prazo da EUDR pode mudar para assento (03, seção 2).
-- **05, Condição 2 (LGPD):** citar que a carta ao fornecedor do 03 já informa o uso dos dados, para manter coerência.
-- **03:** o Reg. Delegado 2026/2102 tem datas divergentes. Manter o [CONFERIR] e não usar o número na conversa com o dono até a confirmação.
+### Melhorias opcionais
+- 02, objeção 3: reescrever como "a IA me ajuda a fazer, em 2 a 3 semanas depois de receber os documentos e as fotos, o que levaria 3 meses".
+- 02, planilha: incluir a coluna `hs_principal` (9401 × 9403).
+- 05: o título interno "## Proposta (1 página)" e a nota "Revisão 2…" podem sair da versão impressa.
+- HTML ES: "Solicite un presupuesto" soa mais natural na Espanha que "cotización".

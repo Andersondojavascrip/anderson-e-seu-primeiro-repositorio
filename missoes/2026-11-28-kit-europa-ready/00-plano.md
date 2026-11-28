@@ -2,7 +2,7 @@
 
 - **Slug:** 2026-11-28-kit-europa-ready
 - **Pedido original:** "Bora o 1, pode começar por onde você começa?" (aceite da Ideia 5, exportação moveleira)
-- **Status:** em execução
+- **Status:** entregue
 - **Base:** missoes/2026-11-28-advogado-do-diabo-ideias/ENTREGA.md
 
 ## Objetivo final
