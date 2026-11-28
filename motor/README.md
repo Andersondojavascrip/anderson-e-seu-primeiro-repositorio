@@ -38,6 +38,7 @@ Os arquivos aparecem em `saida/fabrica-exemplo/`. Abra o `catalogo.html` no nave
 1. **Copie** a pasta `modelos/` com o nome da fábrica, por exemplo `fabricas/moveis-tal/`.
 2. **Mande para a fábrica preencher** (ou preencha junto com ela): `produtos.csv`, `fornecedores.csv`, `lotes.csv` e `fabrica.json`.
    O passo a passo está em `modelos/COMO-PREENCHER.md`.
+   **Importante:** no Excel, use **Salvar como → "CSV UTF-8 (delimitado por vírgulas)"**. O "CSV" comum do Excel em português estraga os acentos. O motor tenta corrigir e avisa, mas o certo é salvar em UTF-8.
 3. **Gere:**
    ```
    node cli.js gerar fabricas/moveis-tal
