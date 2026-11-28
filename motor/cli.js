@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { mkdirSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 
-import { lerPastaFabrica, ErroEntrada } from './src/entrada/index.js';
+import { lerPastaFabrica, ErroEntrada, loteDoAvisoDeLacuna } from './src/entrada/index.js';
 import { coletarTextos } from './src/textos.js';
 import { IDIOMAS, TIPOS_CONTAINER, MARCA, AVISO_LIMITE_PT } from './src/contratos.js';
 import { traduzir } from './src/traducao/index.js';
@@ -97,7 +97,8 @@ export async function executar(argv, io = {}) {
   mkdirSync(saida, { recursive: true });
 
   /** @type {string[]} */ const arquivos = [];
-  /** @type {string[]} */ const avisos = [...dados.avisos];
+  /** Avisos por etapa, na ordem; consolidados (sem repetição) no resumo. */
+  /** @type {Record<string, string[]>} */ const avisosPor = { leitura: [...dados.avisos] };
   /** @type {{etapa: string, mensagem: string}[]} */ const falhas = [];
 
   /** Roda uma etapa; em erro, registra e devolve undefined. */
@@ -105,7 +106,7 @@ export async function executar(argv, io = {}) {
     try {
       const r = await fn();
       if (r?.arquivos) arquivos.push(...r.arquivos);
-      if (r?.avisos) avisos.push(...r.avisos);
+      if (r?.avisos) avisosPor[rotulo] = [...r.avisos];
       return r;
     } catch (e) {
       falhas.push({ etapa: rotulo, mensagem: e?.message ?? String(e) });
@@ -117,13 +118,11 @@ export async function executar(argv, io = {}) {
   // 2. Traduzir --------------------------------------------------------------
   const usarIa = !args.values['sem-ia'] && Boolean(env.ANTHROPIC_API_KEY);
   log(`\n[2/6] Traduzindo para ${IDIOMAS.join('/').toUpperCase()} ${usarIa ? 'com IA (Claude)' : 'SEM IA (glossário + texto original)'} ...`);
-  if (!usarIa) {
-    avisos.push(
-      args.values['sem-ia']
-        ? 'Tradução por IA desligada (--sem-ia): textos sem glossário ficaram em português no catálogo.'
-        : 'ANTHROPIC_API_KEY não definida: tradução por IA desligada; textos sem glossário ficaram em português no catálogo.',
-    );
-  }
+  const motivoSemIa = usarIa
+    ? null
+    : args.values['sem-ia']
+      ? 'Tradução por IA desligada (--sem-ia).'
+      : 'Tradução por IA desligada (ANTHROPIC_API_KEY não definida).';
   let cliente = null;
   if (usarIa) {
     const { default: Anthropic } = await import('@anthropic-ai/sdk');
@@ -131,6 +130,7 @@ export async function executar(argv, io = {}) {
   }
   const textos = coletarTextos(dados);
   const traducao = await etapa('tradução', () => traduzir(textos, { idiomas: [...IDIOMAS], cliente }));
+  const temPendencia = Object.values(traducao?.naoTraduzidas ?? {}).some((l) => l.length > 0);
 
   // 3. Contêineres -----------------------------------------------------------
   log('\n[3/6] Calculando ocupação de contêiner (20\' / 40\' / 40\' HC) ...');
@@ -159,11 +159,15 @@ export async function executar(argv, io = {}) {
 
   // 5. Cotação ---------------------------------------------------------------
   log('\n[5/6] Gerando ficha de contêiner / cotação ...');
-  await etapa('cotação', () => gerarCotacao(dados, { saida }));
+  await etapa('cotação', () =>
+    gerarCotacao(dados, { saida, traducoes: traducao?.traducoes, naoTraduzidas: traducao?.naoTraduzidas }),
+  );
 
   // 6. Dossiê ----------------------------------------------------------------
   log('\n[6/6] Gerando dossiê de origem da madeira (EUDR) ...');
-  await etapa('dossiê', () => gerarDossie(dados, { saida }));
+  const dossie = await etapa('dossiê', () => gerarDossie(dados, { saida }));
+
+  const avisos = consolidarAvisos(avisosPor, { motivoSemIa, temPendencia, dossieGerado: Boolean(dossie) });
 
   // Resumo -------------------------------------------------------------------
   log('\n================ RESUMO ================');
@@ -187,6 +191,40 @@ export async function executar(argv, io = {}) {
   }
   log('\nTudo gerado.');
   return 0;
+}
+
+/**
+ * Junta os avisos das etapas sem repetir a mesma informação:
+ *  (a) pendência de tradução sai 1 vez só: fica o aviso do módulo tradução (lista as chaves),
+ *      com o motivo "IA desligada" na frente; sai o aviso equivalente do catálogo.
+ *      Sem pendência, o motivo "IA desligada" não precisa aparecer.
+ *  (b) "sem CAR"/"sem NF-e" do leitor somem quando o dossiê foi gerado e já cita o lote.
+ * @param {Record<string, string[]>} por  avisos por etapa (leitura, tradução, catálogo, ...)
+ * @param {{motivoSemIa: string|null, temPendencia: boolean, dossieGerado: boolean}} ctx
+ * @returns {string[]}
+ */
+export function consolidarAvisos(por, { motivoSemIa, temPendencia, dossieGerado }) {
+  const ePendencia = (a) => /ficaram em português|pendente de tradução/.test(a);
+
+  const doDossie = por['dossiê'] ?? [];
+  const leitura = (por.leitura ?? []).filter((a) => {
+    const lote = loteDoAvisoDeLacuna(a);
+    return !(lote && dossieGerado && doDossie.some((d) => d.startsWith(`Lote ${lote}:`)));
+  });
+
+  let traducao = [...(por['tradução'] ?? [])];
+  const iPend = traducao.findIndex(ePendencia);
+  if (motivoSemIa) {
+    if (iPend >= 0) traducao[iPend] = `${motivoSemIa} ${traducao[iPend]}`;
+    else if (temPendencia || !por['tradução']) traducao.unshift(motivoSemIa);
+  }
+  const tradAvisou = traducao.some(ePendencia);
+  const catalogo = (por['catálogo'] ?? []).filter((a) => !(tradAvisou && ePendencia(a)));
+
+  const resto = Object.entries(por)
+    .filter(([k]) => !['leitura', 'tradução', 'catálogo'].includes(k))
+    .flatMap(([, v]) => v);
+  return [...new Set([...leitura, ...traducao, ...catalogo, ...resto])];
 }
 
 // Executa só quando chamado diretamente (não quando importado por testes).

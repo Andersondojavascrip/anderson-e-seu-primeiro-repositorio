@@ -16,13 +16,13 @@ pasta da fábrica ──► [entrada] lerPastaFabrica() ──► dados (normali
           [cotacao] calcularContainer() × produto × 20DV/40DV/40HC ─► cargas
                                 │
   [catalogo] gerarCatalogo(dados, {traducoes, naoTraduzidas, cargas, saida}) ─► catalogo.html
-  [cotacao]  gerarCotacao(dados, {saida})  ─► cotacao.html + cotacao.csv
-  [dossie]   gerarDossie(dados, {saida})   ─► dossie-eudr.html|.md + geo/lotes.geojson
+  [cotacao]  gerarCotacao(dados, {saida, traducoes, naoTraduzidas}) ─► cotacao.html + cotacao.csv + cotacao-br.csv
+  [dossie]   gerarDossie(dados, {saida})   ─► dossie-eudr.html|.md + geo/lotes.geojson + dossie-lacunas.csv
                                 │
                       resumo em português (arquivos, avisos, o que revisar)
 ```
 
-O CLI (`cli.js`) só orquestra. Quando uma etapa falha, ela é registrada e as etapas independentes seguem. O catálogo depende da tradução e do cálculo de contêiner. A cotação e o dossiê dependem só de `dados`. O código de saída é 0 se tudo foi gerado, 1 se alguma etapa falhou ou se a planilha tem erro, e 2 se o uso estiver errado.
+O CLI (`cli.js`) só orquestra. Quando uma etapa falha, ela é registrada e as etapas independentes seguem. O catálogo depende da tradução e do cálculo de contêiner. A cotação e o dossiê dependem só de `dados`. No resumo, o CLI junta os avisos sem repetir (`consolidarAvisos` em `cli.js`): a pendência de tradução aparece uma vez (o aviso do módulo tradução, com o motivo "IA desligada" na frente), e os avisos "sem CAR/sem NF-e" do leitor somem quando o dossiê foi gerado e já cita o lote. O código de saída é 0 se tudo foi gerado, 1 se alguma etapa falhou ou se a planilha tem erro, e 2 se o uso estiver errado.
 
 ```bash
 cd motor
@@ -50,10 +50,10 @@ motor/
 │   │   ├── conversores.js      número BR, data, lista "|", caixas "CxLxA", documentos
 │   │   ├── geo.js              coordenadas da planilha / arquivo GeoJSON (leitura estrutural)
 │   │   └── fabrica.js          validação do fabrica.json (zod)
-│   ├── traducao/index.js       [dev-catalogo] traduzir()               ← STUB hoje
-│   ├── catalogo/index.js       [dev-catalogo] gerarCatalogo()          ← STUB hoje
-│   ├── cotacao/index.js        [dev-cotacao]  calcularContainer(), gerarCotacao()  ← STUB
-│   └── dossie/index.js         [dev-dossie]   validarGeometria(), gerarDossie()    ← STUB
+│   ├── traducao/index.js       [dev-catalogo] traduzir()
+│   ├── catalogo/index.js       [dev-catalogo] gerarCatalogo()
+│   ├── cotacao/index.js        [dev-cotacao]  calcularContainer(), gerarCotacao()
+│   └── dossie/index.js         [dev-dossie]   validarGeometria(), gerarDossie()
 ├── test/
 │   ├── entrada.test.js         [arquiteto] 30 testes do leitor
 │   └── <modulo>.test.js        cada dev cria o seu (traducao, catalogo, cotacao, dossie)
@@ -120,6 +120,7 @@ Cada dev pode criar mais arquivos **dentro da própria pasta** (ex.: `src/catalo
 | preco_fob | não | nº > 0 | precoFob (null = "sob consulta", gera aviso) |
 | volume_madeira_m3 | não | nº > 0 | volumeMadeiraM3 |
 | icone | não (outro) | mesa, cadeira, aparador, cama, criado-mudo, banco, outro | icone |
+| foto | não | caminho relativo à pasta da fábrica (ex.: `fotos/SR-T180.jpg`) | foto (texto como escrito; o catálogo resolve, embute como data URI e avisa se faltar) |
 
 **Embalagem: dois casos.** Se várias peças vão numa caixa, a linha tem 1 caixa e `pecas_por_caixa ≥ 1` (cadeira: `2`, `98x50x52`). Se uma peça vai em várias caixas, a linha tem `pecas_por_caixa = 1` e várias caixas (cama: `176x12x106 | 208x30x18`). Misturar os dois casos é erro. O conjunto de caixas é um **"jogo"** e contém `pecasPorCaixa` peças.
 
@@ -196,7 +197,7 @@ export async function traduzir(textos, { idiomas, cliente, glossario }) // → {
 ```
 - `textos`: `{chave, texto, contexto?}[]`, gerado por `coletarTextos(dados)` (`src/textos.js`). As chaves são `fabrica.descricaoLinha` e `produto.<codigo>.{nome|descricao|categoria|madeira|acabamento}`.
 - `idiomas`: subconjunto de `['en','de','es']`.
-- `cliente`: instância de `new Anthropic()` ou um **mock** com `messages.create(params) → Promise<Message>`. Com `null` ou ausente, o módulo opera sem IA.
+- `cliente`: instância de `new Anthropic()` ou um **mock** com `beta.messages.create(params) → Promise<BetaMessage>`. A tradução usa a API beta (`cliente.beta.messages.create`) com fallback de modelo do lado do servidor. Com `null` ou ausente, o módulo opera sem IA.
 - O retorno `traducoes[idioma][chave]` é **sempre completo**. Sem tradução, o valor fica igual ao texto PT original e a chave entra em `naoTraduzidas[idioma]`, com um aviso claro.
 - **Nunca rejeita** por falha da API (rede, `stop_reason: "refusal"`, JSON inválido): a falha vira aviso e o módulo cai no fallback. Só rejeita por argumento inválido.
 - Requisitos do plano: modelo `MODELO_TRADUCAO` (`claude-opus-5-5`), saída estruturada validada com zod, tratamento de `refusal` e erros tipados do SDK (`Anthropic.APIError` e subclasses), sem inventar API do SDK. Glossário de termos fixos (DE: Massivholz, zerlegt, Holzfeuchte, Zolltarifnummer, Lieferzeit; ES: madera maciza, desmontado, plazo de entrega, código arancelario).
@@ -214,7 +215,7 @@ export async function gerarCatalogo(dados, { traducoes, naoTraduzidas, cargas, s
 ### 5.3 cotacao (dev-cotacao): `src/cotacao/index.js`
 ```js
 export function calcularContainer(produto, tipoContainer) // → ResultadoContainer (puro, síncrono)
-export async function gerarCotacao(dados, { saida })     // → { arquivos, avisos }
+export async function gerarCotacao(dados, { saida, traducoes?, naoTraduzidas? }) // → { arquivos, avisos }
 ```
 - As premissas ficam em `CONTAINERS` (`contratos.js`): 40HC = 68 m³ úteis (premissa da demo). Os pesos máximos são [HIPÓTESE]. Se o dev mudar um valor, precisa citar a fonte e avisar.
 - O algoritmo exigido usa os campos de `ResultadoContainer`, sem arredondar nada no meio:
@@ -240,6 +241,7 @@ export async function gerarCotacao(dados, { saida })     // → { arquivos, avis
   | SR-N50 | 0,157136 | 432 | 7.344 kg |
   | SR-BN140 | 0,083804 | 811 | 11.759,5 kg |
 
+- **Nome do produto para o comprador:** o CLI passa `traducoes` e `naoTraduzidas` da etapa de tradução. A cotação usa `traducoes.en['produto.<codigo>.nome']` quando a chave existe e não está em `naoTraduzidas.en`; senão, o nome PT. No HTML esse nome aparece na tabela; no CSV vai na coluna `name` (a coluna `name_pt` continua). Sem as opções, sai tudo em PT.
 - `gerarCotacao` grava `saida/cotacao.html`, `saida/cotacao.csv` (comprador internacional) e `saida/cotacao-br.csv` (mesmas colunas, para o fundador/fábrica abrirem no Excel PT-BR: separador `;`, vírgula decimal, UTF-8 com BOM). O HTML e o `cotacao.csv` são em inglês, voltados ao comprador. O CSV segue o RFC 4180: separador `,`, ponto decimal, UTF-8 com BOM, 1 linha por produto × tipo de contêiner. As colunas mínimas são: `code,name_pt,container,units,cartons,cbm_per_unit,cbm_used,gross_kg_total,limited_by,moq,hs_indicative,fob_price,currency`. A ficha mostra os Incoterms e portos de `fabrica`, o preço "on request" quando null e a nota "theoretical figures; final quantities depend on the stuffing plan".
 
 ### 5.4 dossie (dev-dossie): `src/dossie/index.js`
@@ -254,7 +256,7 @@ export async function gerarDossie(dados, { saida }) // → { arquivos, avisos }
   - Exige `geo.casasDecimaisMin ≥ 6`.
   - Cada anel precisa ter ≥ 4 posições e ser **fechado** (1ª === última). A mensagem explica: "repita o primeiro ponto no final".
   - A comparação da área calculada com `areaHa` vale como **aviso** se for implementada.
-- `gerarDossie` grava `saida/dossie-eudr.html` (ou `.md`) e `saida/geo/lotes.geojson` (FeatureCollection só com os lotes válidos). Pode gravar também `geo/<lote>.geojson`. As properties seguem o modelo do arquivo 03: `ProducerName`, `ProducerCountry`, `ProductionPlace`, `Area`.
+- `gerarDossie` grava `saida/dossie-eudr.html` (ou `.md`), `saida/geo/lotes.geojson` (FeatureCollection só com os lotes válidos) e `saida/dossie-lacunas.csv` (`ARQUIVOS_SAIDA.dossieLacunas`, em PT para a fábrica, `;` e BOM). Pode gravar também `geo/<lote>.geojson`. As properties seguem o modelo do arquivo 03: `ProducerName`, `ProducerCountry`, `ProductionPlace`, `Area`.
 - O dossiê sai em inglês, com títulos bilíngues PT/EN e as seções do `missoes/2026-11-28-kit-europa-ready/03-modelo-dossie-eudr.md` (capa, ficha do produto, mapa da cadeia, tabela de lotes, evidência livre de desmatamento, legalidade, lacunas, versões). Ele mostra o `AVISO_LIMITE_EN` e a cláusula de limite de forma visível, sem dizer "certifica" ou "compliant". Lotes inválidos e lacunas (sem CAR, sem NF-e, sem evidência) vão para "Gaps & risks" e também viram avisos.
 - O módulo usa `fornecedores` por `lote.fornecedorId` e liga produto → lotes por `lote.produtos`.
 
@@ -263,15 +265,15 @@ export async function gerarDossie(dados, { saida }) // → { arquivos, avisos }
 1. **ESM** (`import`/`export`), Node 22, JS puro com JSDoc. Sem TypeScript, sem build e sem frameworks.
 2. **Sem dependências novas** além de `@anthropic-ai/sdk` e `zod`. Use os módulos `node:` (fs, path, util, test). Se precisar de outra dependência, justifique na entrega.
 3. **Testes** ficam em `motor/test/<modulo>.test.js` (`traducao`, `catalogo`, `cotacao`, `dossie`), com `node:test` + `node:assert/strict`, e rodam com `npm test`, a partir de `motor/`.
-4. **Nada de chamar a API real nem a rede nos testes.** A tradução é testada com um cliente mock (`{messages:{create: async () => ({...})}}`), cobrindo sucesso, `refusal`, JSON inválido e erro do SDK.
+4. **Nada de chamar a API real nem a rede nos testes.** A tradução é testada com um cliente mock (`{beta:{messages:{create: async () => ({...})}}}`), cobrindo sucesso, `refusal`, JSON inválido e erro do SDK.
 5. Arquivos de teste gravam em `mkdtempSync(os.tmpdir())`, nunca em `motor/saida/`.
 6. Cada dev mexe só na própria pasta `src/<modulo>/` e no próprio teste. `contratos.js`, `entrada/`, `textos.js` e `cli.js` são do arquiteto: proponha a mudança em vez de editar.
 7. HTML gerado: arquivo único, abre offline (fonte web com fallback do sistema), escape de todo dado interpolado, legível no celular (390 px).
 8. Não use dados de empresa real. O exemplo é fictício (CNPJs com dígitos repetidos, domínios `.invalid`, CAR `SC-FICTICIO-…`).
 9. Comentários em português onde ajudam. As mensagens ao usuário saem em português; as saídas para o comprador, em inglês (o catálogo também em DE/ES).
 
-## 7. Estado atual (v0.1, fim da onda 1)
+## 7. Estado atual (v0.1, integração)
 
-- O leitor, o CLI, o exemplo, a planilha-modelo e os testes do leitor estão prontos. Resultado: `npm test` passa 30 de 30.
-- `node cli.js gerar exemplos/fabrica-exemplo` lê a planilha e falha nos stubs com a mensagem `não implementado: <modulo>.<função>`, citando o dono de cada módulo e com o resumo final. O código de saída é 1.
-- Os stubs estão em `src/{traducao,catalogo,cotacao,dossie}/index.js` e devem ser substituídos pela implementação real.
+- Os 4 módulos estão implementados e `npm test` passa 119 de 119.
+- `node cli.js gerar exemplos/fabrica-exemplo --sem-ia` gera 12 arquivos em `saida/fabrica-exemplo/` e sai com código 0.
+- Ajustes de integração: coluna `foto` em produtos.csv; nome EN na cotação (`traducoes`/`naoTraduzidas` opcionais em `gerarCotacao`); `ARQUIVOS_SAIDA.dossieLacunas`; cliente de tradução via `cliente.beta.messages.create`; avisos sem repetição no resumo do CLI.

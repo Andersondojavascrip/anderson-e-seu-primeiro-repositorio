@@ -13,4 +13,5 @@ Dicas:
 - Separe listas com `|` (ex.: `SR-T180 | SR-BN140`). Documentos seguem o formato `TIPO: número | TIPO: número`.
 - O peso bruto é **por peça embalada**. As caixas seguem o formato `CxLxA` em cm. Se a peça vai em mais de uma caixa, use `176x12x106 | 208x30x18` e `pecas_por_caixa` = 1.
 - Datas: `dd/mm/aaaa` ou `mm/aaaa`.
+- **Foto (opcional):** coloque as fotos numa pasta `fotos/` ao lado dos CSVs e escreva na coluna `foto` o caminho, por exemplo `fotos/SR-T180.jpg`. O formato pode ser JPG, PNG, WEBP ou SVG, com até 3 MB (o ideal é 100 a 150 KB). Use 1 foto frontal em fundo claro, **nunca** foto de catálogo de terceiros. Sem foto, o catálogo usa um desenho.
 - O dicionário completo das colunas está em `motor/ARQUITETURA.md`, seção 3.

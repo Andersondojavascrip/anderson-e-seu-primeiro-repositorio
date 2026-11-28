@@ -75,9 +75,10 @@ footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);font-si
 /**
  * @param {import('../contratos.js').Dados} dados
  * @param {{tipos: string[], premissas: Record<string, {nome: string, volumeUtilM3: number, cargaUtilKg: number}>,
- *          resultados: Record<string, Record<string, any>>}} ctx
+ *          resultados: Record<string, Record<string, any>>, nomeDe?: (p: any) => string}} ctx
+ *   nomeDe: nome do produto para o comprador (EN quando traduzido). Padrão: p.nome.
  */
-export function montarHtml(dados, { tipos, premissas, resultados }) {
+export function montarHtml(dados, { tipos, premissas, resultados, nomeDe = (p) => p.nome }) {
   const f = dados.fabrica;
   const moeda = f.moeda;
   const preco = (v) => (v == null ? '<span class="muted">on request</span>' : `${esc(moeda)} ${fmt(v, 2)}`);
@@ -94,7 +95,7 @@ export function montarHtml(dados, { tipos, premissas, resultados }) {
           return `<td class="num">${fmt(r.pecas)}${w}</td>`;
         })
         .join('');
-      return `<tr><td><b>${esc(p.codigo)}</b></td><td class="wrapcell">${esc(p.nome)}</td>` +
+      return `<tr><td><b>${esc(p.codigo)}</b></td><td class="wrapcell">${esc(nomeDe(p))}</td>` +
         `<td class="num">${fmt(p.moq)}</td><td class="num">${fmt(resultados[p.codigo][tipos[0]].m3PorPeca, 4)}</td>` +
         `${celulas}<td class="num">${preco(p.precoFob)}</td><td>${esc(p.hs)}</td></tr>`;
     })

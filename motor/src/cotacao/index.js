@@ -2,7 +2,7 @@
 // Contrato: `CalcularContainer` e `GerarCotacao` em src/contratos.js e ARQUITETURA.md §5.3.
 //
 //   calcularContainer(produto, tipo[, premissas])  → ResultadoContainer (puro, síncrono)
-//   gerarCotacao(dados, {saida[, containers]})      → {arquivos, avisos}
+//   gerarCotacao(dados, {saida[, traducoes, naoTraduzidas, containers]}) → {arquivos, avisos}
 //     grava cotacao.html (EN), cotacao.csv (RFC 4180, ",", ponto decimal, BOM)
 //     e cotacao-br.csv (";", vírgula decimal, BOM — Excel PT-BR).
 
@@ -13,13 +13,17 @@ import { ARQUIVOS_SAIDA, TIPOS_CONTAINER } from '../contratos.js';
 import { calcularContainer, PREMISSAS_CONTAINER } from './calculo.js';
 import { linhaCsv, montarCsv } from './formatos.js';
 import { montarHtml } from './html.js';
+import { chaveProduto } from '../textos.js';
 
 export { calcularContainer, PREMISSAS_CONTAINER };
 
 /**
  * Gera a ficha de contêiner/cotação.
  * @param {import('../contratos.js').Dados} dados
- * @param {{saida: string, containers?: Record<string, {nome: string, volumeUtilM3: number, cargaUtilKg: number}>}} opcoes
+ * @param {{saida: string, traducoes?: import('../contratos.js').Traducoes, naoTraduzidas?: Record<import('../contratos.js').Idioma, string[]>,
+ *          containers?: Record<string, {nome: string, volumeUtilM3: number, cargaUtilKg: number}>}} opcoes
+ *   traducoes/naoTraduzidas: saída de traduzir(); o nome do produto sai em EN quando
+ *     `traducoes.en['produto.<codigo>.nome']` existe e não está em `naoTraduzidas.en`; senão, PT.
  *   containers: premissas alternativas (mesmo formato de CONTAINERS). Padrão: CONTAINERS.
  * @returns {Promise<{arquivos: string[], avisos: string[]}>}
  */
@@ -36,6 +40,7 @@ export async function gerarCotacao(dados, opcoes) {
 
   /** @type {string[]} */ const avisos = [];
   const moeda = dados.fabrica.moeda;
+  const nomeDe = criarNomeComprador(opcoes);
 
   /** @type {Record<string, Record<string, ReturnType<typeof calcularContainer>>>} */
   const resultados = {};
@@ -62,16 +67,31 @@ export async function gerarCotacao(dados, opcoes) {
   avisos.push('Cotação: frete e seguro (CFR/CIF) ficaram em branco de propósito — preencher com o despachante.');
 
   const linhas = [];
-  for (const p of dados.produtos) for (const t of tipos) linhas.push(linhaCsv(p, resultados[p.codigo][t], moeda));
+  for (const p of dados.produtos) for (const t of tipos) linhas.push(linhaCsv(p, resultados[p.codigo][t], moeda, nomeDe(p)));
 
   await mkdir(opcoes.saida, { recursive: true });
   const arqHtml = path.join(opcoes.saida, ARQUIVOS_SAIDA.cotacaoHtml);
   const arqCsv = path.join(opcoes.saida, ARQUIVOS_SAIDA.cotacaoCsv);
   const arqCsvBr = path.join(opcoes.saida, ARQUIVOS_SAIDA.cotacaoCsvBr);
 
-  await writeFile(arqHtml, montarHtml(dados, { tipos, premissas, resultados }), 'utf8');
+  await writeFile(arqHtml, montarHtml(dados, { tipos, premissas, resultados, nomeDe }), 'utf8');
   await writeFile(arqCsv, montarCsv(linhas, { separador: ',', decimal: '.' }), 'utf8');
   await writeFile(arqCsvBr, montarCsv(linhas, { separador: ';', decimal: ',' }), 'utf8');
 
   return { arquivos: [arqHtml, arqCsv, arqCsvBr], avisos };
+}
+
+/**
+ * Nome do produto para o comprador: EN traduzido (e não pendente) ou, na falta, o PT.
+ * @param {{traducoes?: import('../contratos.js').Traducoes, naoTraduzidas?: Record<string, string[]>}} opcoes
+ * @returns {(p: import('../contratos.js').Produto) => string}
+ */
+export function criarNomeComprador(opcoes) {
+  const en = opcoes.traducoes?.en ?? {};
+  const pendentes = new Set(opcoes.naoTraduzidas?.en ?? []);
+  return (p) => {
+    const chave = chaveProduto(p.codigo, 'nome');
+    const v = en[chave];
+    return typeof v === 'string' && v.trim() !== '' && !pendentes.has(chave) ? v : p.nome;
+  };
 }

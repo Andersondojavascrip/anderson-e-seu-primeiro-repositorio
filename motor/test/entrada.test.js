@@ -11,7 +11,8 @@ import { fileURLToPath } from 'node:url';
 import { lerCsv, detectarSeparador, normalizarColuna, ErroCsv } from '../src/entrada/csv.js';
 import * as conv from '../src/entrada/conversores.js';
 import { casasDecimais, lerCoordenadasPlanilha } from '../src/entrada/geo.js';
-import { lerPastaFabrica, ErroEntrada, slugificar } from '../src/entrada/index.js';
+import { lerPastaFabrica, ErroEntrada, slugificar, loteDoAvisoDeLacuna } from '../src/entrada/index.js';
+import { consolidarAvisos } from '../cli.js';
 import { coletarTextos } from '../src/textos.js';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
@@ -165,6 +166,14 @@ describe('lerPastaFabrica — fábrica-exemplo', () => {
     assert.equal(p['SR-T180'].precoFob, null);
     assert.deepEqual(p['SR-T180'].dimensoesCm, { largura: 180, profundidade: 90, altura: 76 });
     assert.equal(p['SR-T180'].linhaOrigem, 2);
+    assert.equal(p['SR-T180'].foto, null);
+  });
+
+  test('coluna opcional foto: caminho relativo, como escrito', () => {
+    const dir = copiaDoExemplo({ 'produtos.csv': (t) => t.replace(';0,072;mesa;', ';0,072;mesa;fotos/SR-T180.jpg') });
+    const d = lerPastaFabrica(dir);
+    assert.equal(d.produtos[0].foto, 'fotos/SR-T180.jpg');
+    assert.equal(d.produtos[1].foto, null);
   });
 
   test('lotes: ponto ≤ 4 ha, polígonos > 4 ha (planilha e arquivo), datas ISO', () => {
@@ -316,4 +325,38 @@ describe('planilha-modelo (modelos/)', () => {
 
 test('slugificar', () => {
   assert.equal(slugificar('Fábrica Exemplo Móveis Ltda.'), 'fabrica-exemplo-moveis-ltda');
+});
+
+describe('cli.consolidarAvisos — sem repetição no resumo', () => {
+  const por = {
+    leitura: [
+      'Produto SR-T180: sem preço FOB — sai como "sob consulta / on request".',
+      'Lote L-2026-04: sem nº do CAR do imóvel — o dossiê vai listar como lacuna.',
+      'Lote L-2026-04: sem NF-e informada — o dossiê vai listar como lacuna.',
+      'Lote L-9: sem NF-e informada — o dossiê vai listar como lacuna.',
+    ],
+    'tradução': ['Tradução EN/DE/ES: 13 texto(s) ficaram em português, marcados como "pendente de tradução" (...).'],
+    'catálogo': ['Catálogo: há textos em português marcados como "pendente de tradução" (EN: 13).', 'Catálogo: nenhuma certificação informada.'],
+    'dossiê': ['Lote L-2026-04: 4 lacuna(s) no dossiê — Sem nº do CAR; Sem NF-e.'],
+  };
+
+  test('identifica os avisos de lacuna do leitor', () => {
+    assert.equal(loteDoAvisoDeLacuna(por.leitura[1]), 'L-2026-04');
+    assert.equal(loteDoAvisoDeLacuna(por.leitura[0]), null);
+  });
+
+  test('pendência de tradução 1 vez (com motivo) e lacunas do leitor só quando o dossiê não cita o lote', () => {
+    const a = consolidarAvisos(por, { motivoSemIa: 'Tradução por IA desligada (--sem-ia).', temPendencia: true, dossieGerado: true });
+    assert.equal(a.filter((x) => /pendente de tradução/.test(x)).length, 1);
+    assert.ok(a.some((x) => x.startsWith('Tradução por IA desligada (--sem-ia). Tradução EN/DE/ES: 13')));
+    assert.ok(a.includes('Catálogo: nenhuma certificação informada.'));
+    assert.ok(!a.some((x) => x.startsWith('Lote L-2026-04: sem')));
+    assert.ok(a.some((x) => x.startsWith('Lote L-9: sem NF-e'))); // dossiê não citou L-9
+    assert.ok(a.some((x) => x.startsWith('Lote L-2026-04: 4 lacuna(s)')));
+  });
+
+  test('sem dossiê gerado, os avisos do leitor ficam', () => {
+    const a = consolidarAvisos({ leitura: por.leitura }, { motivoSemIa: null, temPendencia: false, dossieGerado: false });
+    assert.equal(a.length, 4);
+  });
 });

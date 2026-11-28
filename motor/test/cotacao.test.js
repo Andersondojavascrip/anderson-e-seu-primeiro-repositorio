@@ -297,3 +297,25 @@ describe('gerarCotacao', async () => {
     assert.equal(campoCsv('l1\nl2', ';'), '"l1\nl2"');
   });
 });
+
+describe('gerarCotacao — nome do produto em inglês', () => {
+  test('usa EN traduzido; pendente ou ausente cai no PT', async () => {
+    const saida = mkdtempSync(path.join(tmpdir(), 'motor-cotacao-'));
+    const traducoes = {
+      en: { 'produto.SR-T180.nome': 'Serra Dining Table 180', 'produto.SR-C10.nome': 'Cadeira de jantar Serra' },
+      de: {},
+      es: {},
+    };
+    const naoTraduzidas = { en: ['produto.SR-C10.nome'], de: [], es: [] };
+    const r = await gerarCotacao(dados, { saida, traducoes, naoTraduzidas });
+    const linhas = parseCsv(readFileSync(r.arquivos[1], 'utf8').slice(1), ',');
+    const cab = linhas[0];
+    const nome = (codigo) => linhas.find((l) => l[0] === codigo)[cab.indexOf('name')];
+    assert.equal(nome('SR-T180'), 'Serra Dining Table 180');
+    assert.equal(nome('SR-C10'), 'Cadeira de jantar Serra'); // pendente → PT
+    assert.equal(nome('SR-N50'), 'Criado-mudo Serra'); // sem tradução → PT
+    assert.equal(linhas.find((l) => l[0] === 'SR-T180')[cab.indexOf('name_pt')], 'Mesa de jantar Serra 180');
+    const html = readFileSync(r.arquivos[0], 'utf8');
+    assert.match(html, /Serra Dining Table 180/);
+  });
+});

@@ -29,6 +29,7 @@ export const COLUNAS_CSV = Object.freeze([
   'fob_price',
   'currency',
   // extras
+  'name', // nome para o comprador: EN quando traduzido, senão PT
   'fob_value_container',
   'fill_volume_pct',
   'container_cbm_assumed',
@@ -53,9 +54,10 @@ export function fixo(n, casas) {
  * @param {import('../contratos.js').Produto} p
  * @param {ReturnType<typeof import('./calculo.js').calcularContainer>} r
  * @param {string} moeda
+ * @param {string} [nome]  Nome para o comprador (EN ou PT). Padrão: p.nome.
  * @returns {Record<string, {texto: string, numero: boolean}>}
  */
-export function linhaCsv(p, r, moeda) {
+export function linhaCsv(p, r, moeda, nome = p.nome) {
   const num = (v, col) => ({ texto: fixo(v, CASAS[col]), numero: true });
   const txt = (v) => ({ texto: String(v ?? ''), numero: false });
   const int = (v) => ({ texto: String(v), numero: false }); // inteiro: igual nos dois CSV
@@ -73,6 +75,7 @@ export function linhaCsv(p, r, moeda) {
     hs_indicative: txt(p.hs),
     fob_price: p.precoFob == null ? txt('') : num(p.precoFob, 'fob_price'),
     currency: txt(moeda),
+    name: txt(nome),
     fob_value_container: p.precoFob == null ? txt('') : num(p.precoFob * r.pecas, 'fob_value_container'),
     fill_volume_pct: num(r.ocupacaoVolumePct, 'fill_volume_pct'),
     container_cbm_assumed: num(r.volumeUtilM3, 'container_cbm_assumed'),

@@ -64,6 +64,7 @@ export const ARQUIVOS_SAIDA = Object.freeze({
   dossieMd: 'dossie-eudr.md',
   geojson: 'geo/lotes.geojson', // FeatureCollection com todos os lotes válidos
   geoPasta: 'geo', // GeoJSON por lote opcional: geo/<lote>.geojson
+  dossieLacunas: 'dossie-lacunas.csv', // lacunas em PT para a fábrica (; e BOM, Excel PT-BR)
 });
 
 // =============================================================================
@@ -152,6 +153,9 @@ export const ARQUIVOS_SAIDA = Object.freeze({
  * @property {string} hs              Como digitado. Ex.: '9403.60'. Sempre "a confirmar com despachante".
  * @property {number|null} precoFob   Por peça, na `fabrica.moeda`. null = "sob consulta".
  * @property {number|null} volumeMadeiraM3  Madeira por peça (para o dossiê), opcional.
+ * @property {string|null} foto      Caminho da foto RELATIVO à pasta da fábrica, como escrito na
+ *   planilha (ex.: 'fotos/SR-T180.jpg'). O leitor não abre o arquivo; o catálogo resolve com
+ *   path.resolve(dados.pasta, foto), embute como data URI (PNG/JPG/WEBP/SVG, até 3 MB) e avisa se faltar.
  * @property {number} linhaOrigem     Nº da linha no CSV (para mensagens de erro).
  */
 
@@ -283,7 +287,8 @@ export const ARQUIVOS_SAIDA = Object.freeze({
  * @param {TextoParaTraduzir[]} textos
  * @param {{idiomas: Idioma[], cliente?: AnthropicLike|null, glossario?: Record<string, Partial<Record<Idioma,string>>>}} opcoes
  *   - cliente: instância de `new Anthropic()` (@anthropic-ai/sdk) OU um mock com
- *     a mesma forma (`cliente.messages.create(params) => Promise<Message>`).
+ *     a mesma forma. A tradução chama `cliente.beta.messages.create(params)` (API beta,
+ *     com fallback server-side de modelo); o mock precisa expor `beta.messages.create`.
  *     null/undefined = modo sem IA (glossário + texto original, com avisos).
  *   - glossario: termos fixos opcionais (chave = termo PT em minúsculas).
  * @returns {Promise<ResultadoTraducao>}  NUNCA rejeita por falha da API: falha
@@ -291,8 +296,9 @@ export const ARQUIVOS_SAIDA = Object.freeze({
  */
 
 /**
- * Forma mínima do cliente que a tradução usa (compatível com @anthropic-ai/sdk 1.x).
- * @typedef {{messages: {create: (params: object) => Promise<object>}}} AnthropicLike
+ * Forma mínima do cliente que a tradução usa (compatível com @anthropic-ai/sdk 1.x):
+ * `cliente.beta.messages.create(params) => Promise<BetaMessage>`.
+ * @typedef {{beta: {messages: {create: (params: object) => Promise<object>}}}} AnthropicLike
  */
 
 /**
@@ -340,9 +346,13 @@ export const ARQUIVOS_SAIDA = Object.freeze({
  * Grava ARQUIVOS_SAIDA.cotacaoHtml e ARQUIVOS_SAIDA.cotacaoCsv (em inglês,
  * para o comprador). Usa calcularContainer internamente para os 3 tipos.
  *
+ * Nome do produto na cotação: `traducoes.en['produto.<codigo>.nome']` quando existe e
+ * NÃO está em `naoTraduzidas.en`; senão o nome PT. (Coluna CSV `name`; `name_pt` continua.)
+ *
  * @callback GerarCotacao
  * @param {Dados} dados
- * @param {{saida: string}} opcoes   saida = pasta absoluta.
+ * @param {{saida: string, traducoes?: Traducoes, naoTraduzidas?: Record<Idioma, string[]>}} opcoes
+ *   saida = pasta absoluta. traducoes/naoTraduzidas = saída de traduzir() (opcionais).
  * @returns {Promise<{arquivos: string[], avisos: string[]}>}
  */
 

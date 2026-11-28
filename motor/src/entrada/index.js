@@ -37,6 +37,22 @@ export class ErroEntrada extends Error {
   }
 }
 
+// Avisos de lacuna por lote que o dossiê também lista (o CLI usa para não repetir).
+const AVISO_SEM_CAR = 'sem nº do CAR do imóvel — o dossiê vai listar como lacuna.';
+const AVISO_SEM_NFE = 'sem NF-e informada — o dossiê vai listar como lacuna.';
+
+/**
+ * Se o aviso for um "sem CAR"/"sem NF-e" do leitor, devolve o id do lote; senão null.
+ * @param {string} aviso
+ * @returns {string|null}
+ */
+export function loteDoAvisoDeLacuna(aviso) {
+  for (const fim of [AVISO_SEM_CAR, AVISO_SEM_NFE]) {
+    if (aviso.startsWith('Lote ') && aviso.endsWith(`: ${fim}`)) return aviso.slice(5, -(fim.length + 2));
+  }
+  return null;
+}
+
 /** "produtos.csv, linha 3, coluna peso_bruto_kg: vazio" */
 export function formatarProblema(p) {
   let s = p.arquivo;
@@ -88,6 +104,7 @@ export const COLUNAS_PRODUTOS = {
   preco_fob: { obrig: false, conv: conv.positivo },
   volume_madeira_m3: { obrig: false, conv: conv.positivo },
   icone: { obrig: false, conv: (t) => conv.enumerado(t, ICONES, 'mesa, cadeira, aparador, cama, criado-mudo, banco ou outro'), vazio: 'outro' },
+  foto: { obrig: false, conv: txt }, // caminho relativo à pasta da fábrica; o catálogo confere e embute
 };
 
 export const COLUNAS_FORNECEDORES = {
@@ -312,6 +329,7 @@ export function lerPastaFabrica(pasta, opcoes = {}) {
       hs: v.hs,
       precoFob: v.preco_fob,
       volumeMadeiraM3: v.volume_madeira_m3,
+      foto: v.foto,
       linhaOrigem: numero,
     });
   }
@@ -404,8 +422,8 @@ export function lerPastaFabrica(pasta, opcoes = {}) {
       }
     }
 
-    if (!v.car) avisos.push(`Lote ${v.lote}: sem nº do CAR do imóvel — o dossiê vai listar como lacuna.`);
-    if (v.nfe.length === 0) avisos.push(`Lote ${v.lote}: sem NF-e informada — o dossiê vai listar como lacuna.`);
+    if (!v.car) avisos.push(`Lote ${v.lote}: ${AVISO_SEM_CAR}`);
+    if (v.nfe.length === 0) avisos.push(`Lote ${v.lote}: ${AVISO_SEM_NFE}`);
     if (!ok) continue;
 
     lotes.push({

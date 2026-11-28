@@ -28,8 +28,8 @@ export { areaGeometriaHa, areaAnelM2, LIMITE_PONTO_HA, CASAS_DECIMAIS_MIN, BBOX_
 export { detectarLacunas, DATA_CORTE } from './lacunas.js';
 export { CLAUSULA_LIMITE_PT, CLAUSULA_LIMITE_EN } from './clausula.js';
 
-/** Nome do CSV de lacunas (não está em ARQUIVOS_SAIDA — ver "Dúvidas abertas" da entrega). */
-export const ARQUIVO_LACUNAS = 'dossie-lacunas.csv';
+/** Nome do CSV de lacunas (contrato: ARQUIVOS_SAIDA.dossieLacunas). */
+export const ARQUIVO_LACUNAS = ARQUIVOS_SAIDA.dossieLacunas;
 
 /** Versão inicial do dossiê gerado automaticamente. */
 export const VERSAO_DOSSIE = '1.0';
