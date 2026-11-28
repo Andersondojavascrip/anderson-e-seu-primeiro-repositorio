@@ -73,14 +73,23 @@ export async function traduzir(textos, opcoes) {
         naoTraduzidas[idioma].push(t.chave);
       }
     }
+  }
+  // Um aviso por grupo de idiomas com a mesma lista pendente (evita repetir 3×).
+  /** @type {Map<string, {idiomas: string[], pend: string[]}>} */
+  const grupos = new Map();
+  for (const idioma of idiomas) {
     const pend = naoTraduzidas[idioma];
-    if (pend.length > 0) {
-      const lista = pend.slice(0, MAX_CHAVES_NO_AVISO).join(', ');
-      const resto = pend.length > MAX_CHAVES_NO_AVISO ? ` e mais ${pend.length - MAX_CHAVES_NO_AVISO}` : '';
-      avisos.push(
-        `Tradução ${idioma.toUpperCase()}: ${pend.length} texto(s) ficaram em português, marcados como "pendente de tradução" no catálogo (${lista}${resto}). Traduza com IA ou revise à mão antes de enviar ao comprador.`,
-      );
-    }
+    if (pend.length === 0) continue;
+    const k = pend.join('\n');
+    if (!grupos.has(k)) grupos.set(k, { idiomas: [], pend });
+    grupos.get(k).idiomas.push(idioma.toUpperCase());
+  }
+  for (const { idiomas: ids, pend } of grupos.values()) {
+    const lista = pend.slice(0, MAX_CHAVES_NO_AVISO).join(', ');
+    const resto = pend.length > MAX_CHAVES_NO_AVISO ? ` e mais ${pend.length - MAX_CHAVES_NO_AVISO}` : '';
+    avisos.push(
+      `Tradução ${ids.join('/')}: ${pend.length} texto(s) ficaram em português, marcados como "pendente de tradução" (${lista}${resto}). Traduza com IA ou revise à mão antes de enviar ao comprador.`,
+    );
   }
 
   return {

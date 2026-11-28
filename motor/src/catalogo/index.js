@@ -72,10 +72,6 @@ export async function gerarCatalogo(dados, opcoes) {
       `Catálogo: há textos em português marcados como "pendente de tradução" (${pend.map(([i, n]) => `${i.toUpperCase()}: ${n}`).join(', ')}). Revise antes de enviar ao comprador.`,
     );
   }
-  const semPreco = dados.produtos.filter((p) => p.precoFob == null).map((p) => p.codigo);
-  if (semPreco.length > 0) {
-    avisos.push(`Catálogo: ${semPreco.length} produto(s) sem preço FOB aparecem como "on request" (${semPreco.join(', ')}).`);
-  }
   if (dados.fabrica.certificacoes.length === 0) {
     avisos.push('Catálogo: nenhuma certificação informada — aparece "to be stated by the factory".');
   }
