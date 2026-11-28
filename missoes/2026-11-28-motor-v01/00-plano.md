@@ -2,7 +2,7 @@
 
 - **Slug:** 2026-11-28-motor-v01
 - **Pedido original:** "Bora" — construir o sistema (motor de entrega) do Pacote Europa-Ready.
-- **Status:** em execução
+- **Status:** entregue
 - **Base:** missoes/2026-11-28-kit-europa-ready/ (demo/catalogo-demo.html, 03-modelo-dossie-eudr.md, 04-catalogo-notas.md, 05-proposta.md)
 
 ## Objetivo final
