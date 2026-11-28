@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { lerPastaFabrica } from '../src/entrada/index.js';
 import { CONTAINERS, ARQUIVOS_SAIDA, TIPOS_CONTAINER } from '../src/contratos.js';
 import { calcularContainer, gerarCotacao, PREMISSAS_CONTAINER } from '../src/cotacao/index.js';
-import { COLUNAS_CSV, campoCsv } from '../src/cotacao/formatos.js';
+import { COLUNAS_CSV, campoCsv, neutralizarFormula } from '../src/cotacao/formatos.js';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const EXEMPLO = path.join(AQUI, '..', 'exemplos', 'fabrica-exemplo');
@@ -288,6 +288,25 @@ describe('gerarCotacao', async () => {
     await assert.rejects(() => gerarCotacao(dados, {}), /caminho absoluto/);
     await assert.rejects(() => gerarCotacao(dados, { saida: 'relativo/x' }), /caminho absoluto/);
     await assert.rejects(() => gerarCotacao(null, { saida }), /dados/);
+  });
+
+  test('CSV injection: texto com =HYPERLINK ganha apóstrofo nos dois CSV; números intactos', async () => {
+    const nome = '=HYPERLINK("http://x","clique")';
+    const d4 = { ...dados, produtos: [{ ...porCodigo('SR-T180'), nome, hs: '+9403', precoFob: 120 }] };
+    const r4 = await gerarCotacao(d4, { saida: mkdtempSync(path.join(tmpdir(), 'motor-cotacao-')) });
+    for (const [arq, sep] of [[r4.arquivos[1], ','], [r4.arquivos[2], ';']]) {
+      const csv = parseCsv(readFileSync(arq, 'utf8').slice(1), sep);
+      const l = Object.fromEntries(csv[0].map((c, i) => [c, csv[1][i]]));
+      assert.equal(l.name_pt, `'${nome}`);
+      assert.equal(l.hs_indicative, "'+9403");
+      assert.equal(l.units, '112');
+      assert.equal(l.fob_price, sep === ',' ? '120.00' : '120,00');
+    }
+    assert.equal(neutralizarFormula('-1'), "'-1");
+    assert.equal(neutralizarFormula('@x'), "'@x");
+    assert.equal(neutralizarFormula('\tx'), "'\tx");
+    assert.equal(neutralizarFormula('\rx'), "'\rx");
+    assert.equal(neutralizarFormula('Mesa'), 'Mesa');
   });
 
   test('campoCsv escapa separador, aspas e quebra de linha', () => {

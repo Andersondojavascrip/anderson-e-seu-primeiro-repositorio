@@ -85,6 +85,16 @@ export function linhaCsv(p, r, moeda, nome = p.nome) {
 }
 
 /**
+ * Neutraliza CSV injection (padrão OWASP): texto que começa com = + - @,
+ * tab ou CR ganha um apóstrofo na frente, para o Excel não tratar como fórmula.
+ * Só para campos de TEXTO; números (sempre >= 0) passam intactos.
+ * @param {string} s
+ */
+export function neutralizarFormula(s) {
+  return /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
+}
+
+/**
  * Escapa 1 campo conforme RFC 4180: aspas se tiver separador, aspas, CR ou LF;
  * aspas internas viram "".
  * @param {string} s @param {string} sep
@@ -105,7 +115,8 @@ export function montarCsv(linhas, { separador, decimal }) {
     out.push(
       COLUNAS_CSV.map((c) => {
         const { texto, numero } = l[c];
-        return campoCsv(numero && decimal === ',' ? texto.replace('.', ',') : texto, separador);
+        const valor = numero ? (decimal === ',' ? texto.replace('.', ',') : texto) : neutralizarFormula(texto);
+        return campoCsv(valor, separador);
       }).join(separador),
     );
   }
