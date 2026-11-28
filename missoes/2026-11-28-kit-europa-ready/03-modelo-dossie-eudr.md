@@ -71,6 +71,8 @@ Faça **um dossiê por linha de produto**. Se a mesma linha usa madeira de orige
 - Fábrica: [razão social] · CNPJ [__] · endereço [__] · responsável [nome, cargo, e-mail, telefone]
 - Linha de produto: [nome da linha] · Versão do dossiê: [v1.0] · Data: [dd/mm/aaaa]
 - Importador destinatário: [razão social, país, EORI, se informado]
+- Nº de referência da declaração de due diligence (DDS) no sistema de informação da UE (TRACES) / *DDS reference number*: [__]. **Quem preenche é o importador**, depois de enviar a declaração. Ele devolve esse número à fábrica, que o registra aqui e na seção 7 (um número por embarque/pedido).
+- **Idioma:** a versão enviada ao importador é **em inglês**, com títulos bilíngues PT/EN (ex.: "Ficha do produto / *Product sheet*"). A versão em português fica como cópia interna da fábrica.
 - Preparado por: [operação/consultor], **organização documental**. Veja a seção "Limites e aviso legal".
 
 ### 1. Ficha do produto
@@ -136,12 +138,12 @@ Os nomes das propriedades seguem a descrição oficial do GeoJSON no TRACES [CON
 | [ex.: serraria não tem o polígono do talhão] | [__] | [pedir o KML/CAR ao reflorestador] | [__] | [__] |
 
 ### 7. Registro de versões
-| Versão | Data | O que mudou | Quem | Enviado ao importador em |
-|---|---|---|---|---|
-| 1.0 | [__] | Criação | [__] | [__] |
+| Versão | Data | O que mudou | Quem | Enviado ao importador em | Pedido/embarque | Nº de referência da DDS (TRACES), devolvido pelo importador |
+|---|---|---|---|---|---|---|
+| 1.0 | [__] | Criação | [__] | [__] | [PO-__] | [__] |
 
 ### 8. Pacote de envio ao importador
-Envie a pasta `[Linha]_[vX.Y]/`, com: `dossie.pdf`, `lotes.xlsx`, `geo/*.geojson` (validados) e `docs/` (PDFs numerados conforme as tabelas 5 e 3).
+Envie a versão **em inglês** (títulos bilíngues PT/EN) na pasta `[Linha]_[vX.Y]_EN/`, com: `dossie.pdf`, `lotes.xlsx`, `geo/*.geojson` (validados) e `docs/` (PDFs numerados conforme as tabelas 5 e 3).
 
 ---
 
