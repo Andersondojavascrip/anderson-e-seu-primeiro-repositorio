@@ -73,7 +73,7 @@ A conta é recalculada sozinha no HTML: mudou a caixa, mudam o CBM, as unidades 
 **Tarde (montagem, 3–4 h):**
 1. Copie o arquivo para `catalogo-<fabrica>.html`. No `<script>`, edite só o array `P` (código, `dim`, `cartons`, `perCarton`, `net`, `gross`, `moq`, `hs`, `finish`). A conta de contêiner refaz sozinha.
 2. Nos dicionários `T.en`, `T.de` e `T.es`, troque `names`, `descs`, `woodV`, `finishV`, `leadV`, `certV` e os textos de condições (`t1p`–`t6p`).
-   Troque marca e cidade no `<header>` e o contato na seção `#contact`. Remova a faixa "Demo" (`demo-bar`) e a linha `fFict` do rodapé. No rodapé, a chave `fBy` (EN/DE/ES) traz a marca como placeholder (`[YOUR BRAND]` / `[IHRE MARKE]` / `[SU MARCA]`). Troque pela marca definida ou apague a chave no catálogo da fábrica.
+   Troque marca e cidade no `<header>` e o contato na seção `#contact`. Remova a faixa "Demo" (`demo-bar`) e a linha `fFict` do rodapé. No rodapé, a chave `fBy` (EN/DE/ES) traz a marca como placeholder (`Sem Filtro Export` / `Sem Filtro Export` / `Sem Filtro Export`). Troque pela marca definida ou apague a chave no catálogo da fábrica.
    **Atenção:** a frase do topo (`heroLead`, "a traceability file for every shipment") e a 4ª etapa da seção de rastreabilidade (`s4`, provas de "livre de desmatamento" e de legalidade) são promessas. Retire ou ajuste as duas se a fábrica ainda não tiver geolocalização dos talhões e os documentos do fornecedor.
 3. Fotos: troque o `<svg>` do card por `<img src="data:image/jpeg;base64,...">`, comprimindo antes para cerca de 100–150 KB cada, para o arquivo seguir único e leve.
    Também dá para manter a pasta `img/` ao lado.

@@ -1,7 +1,7 @@
 # 02 – Roteiro de abordagem e conversas de validação (Pacote Europa-Ready)
 
 > Material de campo para os dias 1 a 15. Tudo pronto para copiar e colar.
-> Troque o que estiver entre colchetes: [Seu nome], [Nome], [Fábrica], [Quem indicou], [marca].
+> Troque o que estiver entre colchetes: [Seu nome], [Nome], [Fábrica], [Quem indicou], Sem Filtro Export.
 > Preços, prazos de pagamento e garantia são **[HIPÓTESE]** até a proposta (05-proposta.md) fechar os números. Use os mesmos valores nas duas peças.
 
 **Três regras que valem para todas as mensagens**
@@ -247,7 +247,7 @@ Marque a data na planilha. "Depois" sem data é não.
 Se ele insistir: mande a proposta de 1 página (05-proposta.md) e já marque o F5/F6 na agenda.
 
 **8. "Quem é você?" / "Nunca ouvi falar"**
-> "Justo. Sou [Seu nome], moro aqui em São Bento, [vínculo real: estudei no..., meu pai trabalhou na..., sou conhecido do...]. Trabalho com IA aplicada a trabalho de escritório. Não tenho caso pra mostrar ainda, e é por isso que eu tô cobrando preço de fundador das 3 primeiras fábricas e só pego a segunda metade quando entregar. O senhor me acha na cidade se der problema."
+> "Justo. Sou [Seu nome], da Sem Filtro Export. Moro aqui em São Bento faz 6 anos, escolhi a cidade pra viver e é aqui que eu quero construir o meu negócio. Trabalho com IA aplicada a trabalho de escritório e exportação. Não tenho caso pra mostrar ainda, e é por isso que eu tô cobrando preço de fundador das 3 primeiras fábricas e só pego a segunda metade quando entregar. O senhor me acha na cidade se der problema."
 
 **Objeções extras que podem aparecer**
 

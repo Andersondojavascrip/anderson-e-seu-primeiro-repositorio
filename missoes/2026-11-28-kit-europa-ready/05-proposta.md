@@ -2,7 +2,7 @@
 
 > Peça de venda pronta para imprimir (A4), mandar em PDF ou colar no WhatsApp.
 > Campos entre colchetes `[ ]` são para preencher antes de enviar. Preços e garantia são [HIPÓTESE] até as 15 conversas confirmarem.
-> Marca da operação ainda não decidida (ver 00-plano.md): use `[SUA MARCA]`.
+> Marca: **Sem Filtro Export** · *Origem sem filtro. Europa sem barreira.*
 > Revisão 2 (ciclo de correção 1, conforme 90-revisao.md: correções 1, 2, 3, 4, 6 e 8).
 
 ---
@@ -11,8 +11,10 @@
 
 ### Página 1 · Pacote Europa-Ready
 
+**Sem Filtro Export** · *Origem sem filtro. Europa sem barreira.*
+
 **Para:** [Nome do dono] · [Fábrica] · São Bento do Sul/SC
-**De:** [Seu nome] · [SUA MARCA] · [WhatsApp] · Válida até [data, 15 dias]
+**De:** [Seu nome] · Sem Filtro Export · [WhatsApp] · Válida até [data, 15 dias]
 
 **O problema**
 - O pedido dos EUA caiu e não voltou. A Europa compra móvel de madeira, mas compra **em inglês, alemão ou espanhol, com cotação no formato dela**.

@@ -62,11 +62,11 @@ mandar WhatsApp um por um, à mão, até ~10 contatos frios por dia.
 - **P-3** Despachante precisa confirmar os códigos HS e o prazo para assentos de madeira (9401).
 - **P-4** Conferir no EUR-Lex o Art. 9(1) e o Anexo I (o site estava bloqueado nesta sessão).
 - **P-5** **Fechar o despachante parceiro antes da 1ª proposta**, porque a ficha de cotação promete "conferida por despachante".
-- **P-6** Decidir a marca e trocar os placeholders `[SUA MARCA]` / `[Seu nome]`.
+- **P-6** ✅ Marca decidida: **Sem Filtro Export** (*Origem sem filtro. Europa sem barreira.*). Falta só preencher `[Seu nome]` e checar o nome no INPI, no registro.br e no @ do Instagram.
 - Revisão do alemão por falante nativo antes de mandar a um comprador real.
 - Preços, garantia, limites de cada checkpoint e ritmo de envio são [HIPÓTESE] e serão validados nas 15 conversas.
 
 ## Próximos passos
-1. **Segunda-feira:** decidir a marca (P-6), ir ao Sindusmobil/ACISBS pedir indicações e mandar a A1 para Caftor e mais 4 fábricas A.
+1. **Segunda-feira:** ir ao Sindusmobil/ACISBS pedir indicações e mandar a A1 para Caftor e mais 4 fábricas A.
 2. **Esta semana:** fechar o despachante parceiro (P-5) e marcar 1 hora com advogado (P-2).
 3. **Dia 15:** preencher a planilha das 15 conversas e ler os resultados pela seção "Como ler os resultados" do roteiro.
