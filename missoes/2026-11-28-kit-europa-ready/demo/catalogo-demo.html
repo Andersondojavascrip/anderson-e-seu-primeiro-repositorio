@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linha Serra – Technical Catalogue</title>
+<meta name="description" content="Demo technical catalogue (EN/DE/ES) of a fictional solid pine furniture line. Fictional brand and data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f2ec; --surface:#fffdf9; --surface-2:#efe7dc; --ink:#2a231c; --ink-2:#5f5348;
+  --line:#ddd2c4; --accent:#7a4f2a; --accent-ink:#fffdf9; --wood:#c99a66; --wood-2:#e7cfae;
+  --ok:#3f6b4a; --warn-bg:#fbf1dc; --warn-ink:#6b4d12;
+  --radius:14px; --shadow:0 1px 2px rgba(42,35,28,.06),0 6px 24px rgba(42,35,28,.06);
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#16120e; --surface:#1f1a15; --surface-2:#2a231c; --ink:#f1e9df; --ink-2:#bfb1a2;
+    --line:#3a3128; --accent:#e0a86e; --accent-ink:#1a140f; --wood:#b98a58; --wood-2:#3b2f24;
+    --ok:#8cc49b; --warn-bg:#2e2516; --warn-ink:#efcf8f;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 24px rgba(0,0,0,.25);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);overflow-x:hidden}
+img,svg{max-width:100%;display:block}
+a{color:var(--accent)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0}
+h2{font-size:clamp(1.45rem,4.5vw,2rem);margin-bottom:.4rem}
+.eyebrow{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);font-weight:600}
+.muted{color:var(--ink-2)}
+.demo-bar{background:var(--warn-bg);color:var(--warn-ink);font-size:.8rem;text-align:center;padding:6px 16px}
+
+/* header */
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{width:34px;height:34px;flex:none;border-radius:9px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--serif);font-weight:600;font-size:1.05rem}
+.brand-txt{min-width:0}
+.brand-txt b{display:block;font-family:var(--serif);font-size:1.05rem;line-height:1.1}
+.brand-txt span{display:block;font-size:.72rem;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface);flex:none}
+.lang button{all:unset;cursor:pointer;font-size:.8rem;font-weight:600;padding:6px 11px;border-radius:999px;color:var(--ink-2)}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.lang button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* hero */
+.hero{padding-top:36px;padding-bottom:22px}
+section{scroll-margin-top:64px}
+.hero h1{font-size:clamp(2rem,8vw,3.4rem);letter-spacing:-.01em;max-width:16ch}
+.hero p.lead{font-size:1.05rem;color:var(--ink-2);max-width:60ch;margin:.8rem 0 0}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+.fact b{display:block;font-family:var(--serif);font-size:1.15rem}
+.fact span{font-size:.8rem;color:var(--ink-2)}
+@media (min-width:760px){.facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+nav.toc{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+nav.toc a{font-size:.82rem;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:6px 12px;border-radius:999px;background:var(--surface)}
+
+section{padding:30px 0}
+.sec-head{margin-bottom:18px}
+.sec-head p{margin:.3rem 0 0;color:var(--ink-2);max-width:68ch}
+
+/* product cards */
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media (min-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1040px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.ph{background:linear-gradient(135deg,var(--wood-2),color-mix(in srgb,var(--wood-2) 60%,var(--surface)));aspect-ratio:16/10;display:grid;place-items:center;color:var(--accent);position:relative}
+.ph svg{width:62%;height:auto}
+.ph .tag{position:absolute;left:10px;top:10px;font-size:.7rem;font-weight:600;background:var(--surface);color:var(--ink);padding:3px 8px;border-radius:999px;border:1px solid var(--line)}
+.ph .ph-note{position:absolute;right:10px;bottom:8px;font-size:.65rem;color:var(--ink-2)}
+.card-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:1.25rem}
+.code{font:600 .75rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink-2);letter-spacing:.04em}
+.desc{margin:0;font-size:.9rem;color:var(--ink-2)}
+dl.spec{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);margin:0;border-top:1px solid var(--line)}
+dl.spec dt,dl.spec dd{padding:7px 0;border-bottom:1px solid var(--line);font-size:.84rem;margin:0}
+dl.spec dt{color:var(--ink-2);padding-right:10px}
+dl.spec dd{font-weight:500;overflow-wrap:anywhere}
+.chip{display:inline-block;font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--surface-2);margin:0 4px 2px 0}
+.star{color:var(--accent);font-weight:700}
+
+/* container table */
+.tbl-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.84rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2);font-weight:600;background:var(--surface-2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.calc{font-variant-numeric:tabular-nums;color:var(--ink-2);white-space:nowrap}
+@media (max-width:520px){
+  table.resp thead{display:none}
+  table.resp,table.resp tbody,table.resp tr,table.resp td{display:block;width:100%}
+  table.resp tr{padding:10px 14px;border-bottom:1px solid var(--line)}
+  table.resp tr:last-child{border-bottom:0}
+  table.resp td{border:0;padding:3px 0;display:flex;justify-content:space-between;gap:12px;text-align:right}
+  table.resp td::before{content:attr(data-th);color:var(--ink-2);text-align:left;font-size:.78rem}
+  table.resp td.first{font-weight:600;text-align:left}
+  table.resp td.first::before{content:none}
+  .calc{white-space:normal}
+}
+.note{font-size:.8rem;color:var(--ink-2);margin:.7rem 0 0}
+
+/* traceability */
+.trace{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.steps{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:16px 0 0;padding:0;list-style:none;counter-reset:s}
+@media (min-width:760px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.steps li{counter-increment:s;background:var(--surface-2);border-radius:12px;padding:14px 14px 14px 52px;position:relative;font-size:.88rem}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:600;font-size:.8rem}
+.steps li b{display:block;margin-bottom:2px}
+.dossier{margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:1px dashed var(--accent);border-radius:12px;padding:14px}
+.btn{display:inline-block;text-decoration:none;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:.88rem;padding:10px 16px;border-radius:10px}
+.disclaimer{margin-top:14px;font-size:.8rem;background:var(--warn-bg);color:var(--warn-ink);border-radius:10px;padding:10px 12px}
+
+/* terms */
+.terms{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media (min-width:700px){.terms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.term{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.term h3{font-size:1.02rem;margin-bottom:4px}
+.term p{margin:0;font-size:.88rem;color:var(--ink-2)}
+
+.contact{background:var(--accent);color:var(--accent-ink);border-radius:var(--radius);padding:22px}
+.contact h2{color:inherit}
+.contact p{margin:.3rem 0 0;opacity:.9}
+.contact a{color:inherit}
+
+footer{padding:26px 0 34px;font-size:.75rem;color:var(--ink-2);text-align:center}
+footer p{margin:.2rem 0}
+</style>
+</head>
+<body>
+<div class="demo-bar" data-i18n="demoBar">Demo catalogue — fictional brand, products and figures.</div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">S</div>
+      <div class="brand-txt"><b>Linha Serra</b><span>Fábrica Exemplo · São Bento do Sul, SC · Brazil</span></div>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="de" aria-pressed="false">DE</button>
+      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="eyebrow" data-i18n="heroEyebrow">Technical catalogue 2027</div>
+    <h1 data-i18n="heroTitle">Solid pine furniture, ready to ship to Europe</h1>
+    <p class="lead" data-i18n="heroLead">Six pieces for dining room and bedroom, made of kiln-dried plantation pine in Brazil's largest solid-wood furniture cluster. Knock-down packing, mixed 40' HC containers and a traceability file for every shipment.</p>
+    <div class="facts">
+      <div class="fact"><b data-i18n="f1b">Plantation pine</b><span data-i18n="f1s">Pinus taeda / P. elliottii</span></div>
+      <div class="fact"><b data-i18n="f2b">8–12 %</b><span data-i18n="f2s">moisture content, kiln-dried</span></div>
+      <div class="fact"><b data-i18n="f3b">Mixed 40' HC</b><span data-i18n="f3s">1 container per order</span></div>
+      <div class="fact"><b>FOB · CFR · CIF</b><span data-i18n="f4s">Incoterms® 2020</span></div>
+    </div>
+    <nav class="toc" aria-label="Sections">
+      <a href="#products" data-i18n="navProducts">Products</a>
+      <a href="#loading" data-i18n="navLoading">Container loading</a>
+      <a href="#traceability" data-i18n="navTrace">Traceability &amp; EUDR</a>
+      <a href="#terms" data-i18n="navTerms">Terms</a>
+    </nav>
+  </div>
+
+  <section id="products">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow" data-i18n="prodEyebrow">The collection</div>
+        <h2 data-i18n="prodTitle">Products &amp; specifications</h2>
+        <p data-i18n="prodLead">Dimensions are overall (W × D × H). Volume per unit refers to the export carton.</p>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="note"><span class="star">*</span> <span data-i18n="hsNote">HS codes are indicative and must be confirmed by the customs broker for each shipment.</span></p>
+    </div>
+  </section>
+
+  <section id="loading">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow" data-i18n="loadEyebrow">Logistics</div>
+        <h2 data-i18n="loadTitle">Container loading — 40' High Cube</h2>
+        <p data-i18n="loadLead">Calculated on approx. 68 m³ of usable volume. Units per container = 68 m³ ÷ volume per unit, rounded down to full cartons.</p>
+      </div>
+      <div class="tbl-wrap">
+        <table class="resp" id="loadTable">
+          <thead><tr>
+            <th data-i18n="thProduct">Product</th>
+            <th class="num" data-i18n="thCbm">m³ / unit</th>
+            <th data-i18n="thCalc">Calculation</th>
+            <th class="num" data-i18n="thUnits">Units / 40' HC</th>
+            <th class="num" data-i18n="thWeight">Gross weight</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="note" data-i18n="loadNote">Full-load figures for a single item. Mixed containers are welcome: combine items until ~68 m³. Final quantities depend on the stuffing plan; all loads stay well below the container's payload limit.</p>
+    </div>
+  </section>
+
+  <section id="traceability">
+    <div class="wrap">
+      <div class="trace">
+        <div class="eyebrow" data-i18n="trEyebrow">Regulation (EU) 2023/1115</div>
+        <h2 data-i18n="trTitle">Traceability &amp; EUDR</h2>
+        <p class="muted" data-i18n="trLead">Our pine comes from planted forests in southern Brazil. For every shipment we prepare a traceability file with the information your company needs for its own EUDR due diligence.</p>
+        <ul class="steps">
+          <li><b data-i18n="s1b">Origin</b><span data-i18n="s1t">Geolocation (coordinates / polygons) of the forest plots, harvest period and forest owner or supplier.</span></li>
+          <li><b data-i18n="s2b">Chain of custody</b><span data-i18n="s2t">Transport and timber documents from forest to sawmill to factory, linked to each production batch.</span></li>
+          <li><b data-i18n="s3b">Shipment</b><span data-i18n="s3t">Product description, HS code, quantity (kg / m³ / units) and batch numbers matched to the commercial invoice.</span></li>
+        </ul>
+        <div class="dossier" id="dossier">
+          <div>
+            <b data-i18n="dosTitle">Sample traceability file</b>
+            <div class="muted" style="font-size:.85rem" data-i18n="dosText">Available on request, in English, before your first order.</div>
+          </div>
+          <a class="btn" href="#contact" data-i18n="dosBtn">Request the sample file</a>
+        </div>
+        <p class="disclaimer" data-i18n="trDisc">This file organises supplier documentation. It is not a certification and does not replace the due diligence statement, which remains the responsibility of the EU operator placing the goods on the market.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="terms">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow" data-i18n="tEyebrow">Commercial terms</div>
+        <h2 data-i18n="tTitle">How we work</h2>
+      </div>
+      <div class="terms">
+        <div class="term"><h3 data-i18n="t1h">Incoterms® 2020</h3><p data-i18n="t1p">FOB Itajaí or São Francisco do Sul (SC). CFR / CIF to Rotterdam, Antwerp, Hamburg, Le Havre, Valencia or Barcelona on request.</p></div>
+        <div class="term"><h3 data-i18n="t2h">Minimum order</h3><p data-i18n="t2p">One 40' HC per order, mixed items allowed. Minimum per item as stated on each product.</p></div>
+        <div class="term"><h3 data-i18n="t3h">Lead time</h3><p data-i18n="t3p">60–75 days from order confirmation and deposit to FOB loading. Samples: 30 days.</p></div>
+        <div class="term"><h3 data-i18n="t4h">Customisation</h3><p data-i18n="t4p">Finish colours, private label and carton marking available from one full container per item.</p></div>
+        <div class="term"><h3 data-i18n="t5h">Prices &amp; payment</h3><p data-i18n="t5p">FOB price list on request. Payment terms agreed per customer.</p></div>
+        <div class="term"><h3 data-i18n="t6h">Quality</h3><p data-i18n="t6p">Kiln-dried timber, moisture check per batch, pre-shipment inspection by the buyer's agent welcome.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <h2 data-i18n="cTitle">Request a quote</h2>
+        <p data-i18n="cText">Tell us the items, quantities and destination port. We reply within 24 hours in English, German or Spanish.</p>
+        <p style="margin-top:.8rem"><b>export@example.com</b> · +55 47 0000-0000</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n="fFict">Linha Serra and Fábrica Exemplo are fictional. All figures are illustrative.</p>
+    <p>Demo — produzido por Sem Filtro Studios</p>
+  </div>
+</footer>
+
+<noscript><p style="text-align:center;padding:16px">Enable JavaScript to view the product specifications.</p></noscript>
+
+<script>
+(function(){
+  var U = 68; // usable m3 in a 40' HC (approx.)
+
+  // Product data. carton = [W, D, H] in cm; perCarton = units per carton.
+  var P = [
+    {code:"SR-T180", icon:"table", dim:[180,90,76], kd:true,
+     cartons:[[186,96,14]], perCarton:1, net:38, gross:44, moq:30, hs:"9403.60", finish:"lacquer"},
+    {code:"SR-C10", icon:"chair", dim:[45,52,92], kd:true,
+     cartons:[[98,50,52]], perCarton:2, net:7, gross:8.5, moq:60, hs:"9401.69", finish:"lacquer"},
+    {code:"SR-S160", icon:"sideboard", dim:[160,45,82], kd:false,
+     cartons:[[166,51,88]], perCarton:1, net:62, gross:70, moq:15, hs:"9403.60", finish:"lacquer"},
+    {code:"SR-B160", icon:"bed", dim:[170,212,100], kd:true,
+     cartons:[[176,12,106],[208,30,18]], perCarton:1, net:58, gross:66, moq:20, hs:"9403.50", finish:"oil"},
+    {code:"SR-N50", icon:"nightstand", dim:[50,40,55], kd:false,
+     cartons:[[56,46,61]], perCarton:1, net:14, gross:17, moq:40, hs:"9403.50", finish:"oil"},
+    {code:"SR-BN140", icon:"bench", dim:[140,35,45], kd:true,
+     cartons:[[146,41,14]], perCarton:1, net:12, gross:14.5, moq:40, hs:"9401.69", finish:"oil"}
+  ];
+
+  var T = {
+    en:{
+      locale:"en-GB",
+      demoBar:"Demo catalogue — fictional brand, products and figures.",
+      heroEyebrow:"Technical catalogue 2027",
+      heroTitle:"Solid pine furniture, ready to ship to Europe",
+      heroLead:"Six pieces for dining room and bedroom, made of kiln-dried plantation pine in Brazil's largest solid-wood furniture cluster. Knock-down packing, mixed 40' HC containers and a traceability file for every shipment.",
+      f1b:"Plantation pine", f1s:"Pinus taeda / P. elliottii",
+      f2b:"8–12 %", f2s:"moisture content, kiln-dried",
+      f3b:"Mixed 40' HC", f3s:"1 container per order",
+      f4s:"Incoterms® 2020",
+      navProducts:"Products", navLoading:"Container loading", navTrace:"Traceability & EUDR", navTerms:"Terms",
+      prodEyebrow:"The collection", prodTitle:"Products & specifications",
+      prodLead:"Dimensions are overall (W × D × H). Volume per unit refers to the export carton.",
+      hsNote:"HS codes are indicative and must be confirmed by the customs broker for each shipment.",
+      photo:"Photo to follow",
+      names:{table:"Serra Dining Table 180", chair:"Serra Dining Chair", sideboard:"Serra Sideboard 160", bed:"Serra Bed 160 × 200", nightstand:"Serra Bedside Table", bench:"Serra Bench 140"},
+      descs:{table:"Seats 6. Removable legs with steel corner brackets.", chair:"Slatted back, solid seat. Supplied knock-down, 2 per carton.", sideboard:"2 doors, 3 drawers, adjustable shelves. Shipped fully assembled.", bed:"For 160 × 200 cm mattress. Slatted base included.", nightstand:"1 drawer with wooden runners, open shelf. Shipped assembled.", bench:"Matches the dining table. Seats 3."},
+      cat:{table:"Dining", chair:"Dining", sideboard:"Dining", bed:"Bedroom", nightstand:"Bedroom", bench:"Dining"},
+      L:{dim:"Dimensions", dimIn:"in inches", wood:"Wood", finish:"Finish", weight:"Weight net / gross", pack:"Packing", cbm:"Volume / unit", per40:"Units / 40' HC", moq:"MOQ", hs:"HS code", inco:"Incoterms", lead:"Lead time", cert:"Certifications"},
+      woodV:"Solid plantation pine, kiln-dried (8–12 %)",
+      finishV:{lacquer:"Water-based lacquer, matt — natural or white", oil:"Hard-wax oil — natural"},
+      kd:"Knock-down (KD), hardware & instructions included", asm:"Fully assembled",
+      cartons:"carton", cartonsP:"cartons", perCartonTxt:"units per carton",
+      units:"units", pcs:"pcs", leadV:"60–75 days", certV:"FSC® / PEFC: to be stated by the factory",
+      thProduct:"Product", thCbm:"m³ / unit", thCalc:"Calculation", thUnits:"Units / 40' HC", thWeight:"Gross weight",
+      cartonsWord:"cartons",
+      loadEyebrow:"Logistics", loadTitle:"Container loading — 40' High Cube",
+      loadLead:"Calculated on approx. 68 m³ of usable volume. Units per container = 68 m³ ÷ volume per unit, rounded down to full cartons.",
+      loadNote:"Full-load figures for a single item. Mixed containers are welcome: combine items until ~68 m³. Final quantities depend on the stuffing plan; all loads stay well below the container's payload limit.",
+      trEyebrow:"Regulation (EU) 2023/1115", trTitle:"Traceability & EUDR",
+      trLead:"Our pine comes from planted forests in southern Brazil. For every shipment we prepare a traceability file with the information your company needs for its own EUDR due diligence.",
+      s1b:"Origin", s1t:"Geolocation (coordinates / polygons) of the forest plots, harvest period and forest owner or supplier.",
+      s2b:"Chain of custody", s2t:"Transport and timber documents from forest to sawmill to factory, linked to each production batch.",
+      s3b:"Shipment", s3t:"Product description, HS code, quantity (kg / m³ / units) and batch numbers matched to the commercial invoice.",
+      dosTitle:"Sample traceability file", dosText:"Available on request, in English, before your first order.", dosBtn:"Request the sample file",
+      trDisc:"This file organises supplier documentation. It is not a certification and does not replace the due diligence statement, which remains the responsibility of the EU operator placing the goods on the market.",
+      tEyebrow:"Commercial terms", tTitle:"How we work",
+      t1h:"Incoterms® 2020", t1p:"FOB Itajaí or São Francisco do Sul (SC). CFR / CIF to Rotterdam, Antwerp, Hamburg, Le Havre, Valencia or Barcelona on request.",
+      t2h:"Minimum order", t2p:"One 40' HC per order, mixed items allowed. Minimum per item as stated on each product.",
+      t3h:"Lead time", t3p:"60–75 days from order confirmation and deposit to FOB loading. Samples: 30 days.",
+      t4h:"Customisation", t4p:"Finish colours, private label and carton marking available from one full container per item.",
+      t5h:"Prices & payment", t5p:"FOB price list on request. Payment terms agreed per customer.",
+      t6h:"Quality", t6p:"Kiln-dried timber, moisture check per batch, pre-shipment inspection by the buyer's agent welcome.",
+      cTitle:"Request a quote", cText:"Tell us the items, quantities and destination port. We reply within 24 hours in English, German or Spanish.",
+      fFict:"Linha Serra and Fábrica Exemplo are fictional. All figures are illustrative."
+    },
+    de:{
+      locale:"de-DE",
+      demoBar:"Demo-Katalog – fiktive Marke, Produkte und Zahlen.",
+      heroEyebrow:"Technischer Katalog 2027",
+      heroTitle:"Massivholzmöbel aus Kiefer – exportfertig für Europa",
+      heroLead:"Sechs Modelle für Ess- und Schlafzimmer aus technisch getrockneter Plantagenkiefer, gefertigt im größten Massivholzmöbel-Cluster Brasiliens. Zerlegt verpackt, gemischte 40'-HC-Container und eine Rückverfolgbarkeitsakte zu jeder Lieferung.",
+      f1b:"Plantagenkiefer", f1s:"Pinus taeda / P. elliottii",
+      f2b:"8–12 %", f2s:"Holzfeuchte, technisch getrocknet",
+      f3b:"Gemischter 40' HC", f3s:"1 Container pro Auftrag",
+      f4s:"Incoterms® 2020",
+      navProducts:"Produkte", navLoading:"Containerbeladung", navTrace:"Rückverfolgbarkeit & EUDR", navTerms:"Konditionen",
+      prodEyebrow:"Die Kollektion", prodTitle:"Produkte & technische Daten",
+      prodLead:"Außenmaße (B × T × H). Das Volumen pro Stück bezieht sich auf den Exportkarton.",
+      hsNote:"Die Zolltarifnummern sind Richtwerte und werden für jede Sendung vom Zollagenten bestätigt.",
+      photo:"Foto folgt",
+      names:{table:"Serra Esstisch 180", chair:"Serra Esszimmerstuhl", sideboard:"Serra Sideboard 160", bed:"Serra Bett 160 × 200", nightstand:"Serra Nachttisch", bench:"Serra Sitzbank 140"},
+      descs:{table:"Für 6 Personen. Abnehmbare Beine mit Stahl-Eckbeschlägen.", chair:"Rückenlehne mit Sprossen, massive Sitzfläche. Zerlegt geliefert, 2 Stück pro Karton.", sideboard:"2 Türen, 3 Schubkästen, verstellbare Einlegeböden. Komplett montiert geliefert.", bed:"Für Matratzen 160 × 200 cm. Inkl. Lattenrost.", nightstand:"1 Schubkasten mit Holzführung, offenes Fach. Montiert geliefert.", bench:"Passend zum Esstisch. Für 3 Personen."},
+      cat:{table:"Essen", chair:"Essen", sideboard:"Essen", bed:"Schlafen", nightstand:"Schlafen", bench:"Essen"},
+      L:{dim:"Maße", dimIn:"in Zoll", wood:"Holzart", finish:"Oberfläche", weight:"Gewicht netto / brutto", pack:"Verpackung", cbm:"Volumen / Stück", per40:"Stück / 40' HC", moq:"Mindestmenge (MOQ)", hs:"Zolltarifnr. (HS)", inco:"Incoterms", lead:"Lieferzeit", cert:"Zertifizierungen"},
+      woodV:"Massivholz Plantagenkiefer, technisch getrocknet (8–12 %)",
+      finishV:{lacquer:"Wasserlack, matt – natur oder weiß", oil:"Hartwachsöl – natur"},
+      kd:"Zerlegt (KD), inkl. Beschläge und Montageanleitung", asm:"Komplett montiert",
+      cartons:"Karton", cartonsP:"Kartons", perCartonTxt:"Stück pro Karton",
+      units:"Stück", pcs:"Stk.", leadV:"60–75 Tage", certV:"FSC® / PEFC: Angabe durch das Werk",
+      thProduct:"Produkt", thCbm:"m³ / Stück", thCalc:"Berechnung", thUnits:"Stück / 40' HC", thWeight:"Bruttogewicht",
+      cartonsWord:"Kartons",
+      loadEyebrow:"Logistik", loadTitle:"Containerbeladung – 40' High Cube",
+      loadLead:"Berechnet mit ca. 68 m³ nutzbarem Volumen. Stück pro Container = 68 m³ ÷ Volumen pro Stück, abgerundet auf volle Kartons.",
+      loadNote:"Werte für eine Vollladung mit nur einem Artikel. Mischcontainer sind möglich: Artikel bis ca. 68 m³ kombinieren. Die endgültigen Mengen hängen vom Stauplan ab; alle Ladungen liegen deutlich unter der maximalen Zuladung.",
+      trEyebrow:"Verordnung (EU) 2023/1115", trTitle:"Rückverfolgbarkeit & EUDR",
+      trLead:"Unsere Kiefer stammt aus Forstplantagen in Südbrasilien. Zu jeder Lieferung erstellen wir eine Rückverfolgbarkeitsakte mit den Angaben, die Ihr Unternehmen für die eigene EUDR-Sorgfaltspflicht benötigt.",
+      s1b:"Herkunft", s1t:"Geolokalisierung (Koordinaten / Polygone) der Forstflächen, Erntezeitraum sowie Waldbesitzer bzw. Lieferant.",
+      s2b:"Lieferkette", s2t:"Transport- und Holzdokumente vom Wald über das Sägewerk bis zum Werk, verknüpft mit jeder Produktionscharge.",
+      s3b:"Sendung", s3t:"Produktbeschreibung, Zolltarifnummer, Menge (kg / m³ / Stück) und Chargennummern, abgeglichen mit der Handelsrechnung.",
+      dosTitle:"Muster der Rückverfolgbarkeitsakte", dosText:"Auf Anfrage, auf Englisch, vor Ihrem ersten Auftrag.", dosBtn:"Musterakte anfordern",
+      trDisc:"Diese Akte ordnet die Lieferantendokumentation. Sie ist keine Zertifizierung und ersetzt nicht die Sorgfaltserklärung, die in der Verantwortung des EU-Marktteilnehmers liegt, der die Ware in Verkehr bringt.",
+      tEyebrow:"Konditionen", tTitle:"So arbeiten wir",
+      t1h:"Incoterms® 2020", t1p:"FOB Itajaí oder São Francisco do Sul (SC). CFR / CIF nach Rotterdam, Antwerpen, Hamburg, Le Havre, Valencia oder Barcelona auf Anfrage.",
+      t2h:"Mindestbestellmenge", t2p:"Ein 40' HC pro Auftrag, Artikel mischbar. Mindestmenge je Artikel siehe Produktangaben.",
+      t3h:"Lieferzeit", t3p:"60–75 Tage ab Auftragsbestätigung und Anzahlung bis zur FOB-Verladung. Muster: 30 Tage.",
+      t4h:"Individualisierung", t4p:"Farbtöne, Private Label und Kartonbeschriftung ab einem vollen Container pro Artikel.",
+      t5h:"Preise & Zahlung", t5p:"FOB-Preisliste auf Anfrage. Zahlungsbedingungen nach Vereinbarung.",
+      t6h:"Qualität", t6p:"Technisch getrocknetes Holz, Feuchtemessung pro Charge; Vorversandinspektion durch Ihren Prüfer willkommen.",
+      cTitle:"Angebot anfordern", cText:"Nennen Sie uns Artikel, Mengen und Bestimmungshafen. Wir antworten innerhalb von 24 Stunden auf Deutsch, Englisch oder Spanisch.",
+      fFict:"Linha Serra und Fábrica Exemplo sind fiktiv. Alle Zahlen dienen nur der Veranschaulichung."
+    },
+    es:{
+      locale:"es-ES",
+      demoBar:"Catálogo demo – marca, productos y cifras ficticios.",
+      heroEyebrow:"Catálogo técnico 2027",
+      heroTitle:"Muebles de pino macizo, listos para exportar a Europa",
+      heroLead:"Seis piezas para comedor y dormitorio en pino de plantación secado en cámara, fabricadas en el mayor polo de muebles de madera maciza de Brasil. Embalaje desmontado, contenedores 40' HC mixtos y un dossier de trazabilidad en cada envío.",
+      f1b:"Pino de plantación", f1s:"Pinus taeda / P. elliottii",
+      f2b:"8–12 %", f2s:"humedad, secado en cámara",
+      f3b:"40' HC mixto", f3s:"1 contenedor por pedido",
+      f4s:"Incoterms® 2020",
+      navProducts:"Productos", navLoading:"Carga del contenedor", navTrace:"Trazabilidad y EUDR", navTerms:"Condiciones",
+      prodEyebrow:"La colección", prodTitle:"Productos y fichas técnicas",
+      prodLead:"Medidas totales (An × Pr × Al). El volumen por unidad corresponde a la caja de exportación.",
+      hsNote:"Los códigos arancelarios (HS) son orientativos y debe confirmarlos el agente de aduanas en cada envío.",
+      photo:"Foto próximamente",
+      names:{table:"Mesa de comedor Serra 180", chair:"Silla de comedor Serra", sideboard:"Aparador Serra 160", bed:"Cama Serra 160 × 200", nightstand:"Mesita de noche Serra", bench:"Banco Serra 140"},
+      descs:{table:"Para 6 comensales. Patas desmontables con herrajes de esquina de acero.", chair:"Respaldo de listones, asiento macizo. Se suministra desmontada, 2 por caja.", sideboard:"2 puertas, 3 cajones, baldas regulables. Se envía montado.", bed:"Para colchón de 160 × 200 cm. Incluye somier de láminas.", nightstand:"1 cajón con guías de madera y hueco abierto. Se envía montada.", bench:"A juego con la mesa de comedor. Para 3 personas."},
+      cat:{table:"Comedor", chair:"Comedor", sideboard:"Comedor", bed:"Dormitorio", nightstand:"Dormitorio", bench:"Comedor"},
+      L:{dim:"Medidas", dimIn:"en pulgadas", wood:"Madera", finish:"Acabado", weight:"Peso neto / bruto", pack:"Embalaje", cbm:"Volumen / unidad", per40:"Unidades / 40' HC", moq:"Pedido mínimo (MOQ)", hs:"Código HS", inco:"Incoterms", lead:"Plazo de entrega", cert:"Certificaciones"},
+      woodV:"Madera maciza de pino de plantación, secada en cámara (8–12 %)",
+      finishV:{lacquer:"Laca al agua, mate – natural o blanco", oil:"Aceite-cera duro – natural"},
+      kd:"Desmontado (KD), con herrajes e instrucciones", asm:"Totalmente montado",
+      cartons:"caja", cartonsP:"cajas", perCartonTxt:"unidades por caja",
+      units:"unidades", pcs:"uds.", leadV:"60–75 días", certV:"FSC® / PEFC: a indicar por la fábrica",
+      thProduct:"Producto", thCbm:"m³ / unidad", thCalc:"Cálculo", thUnits:"Unidades / 40' HC", thWeight:"Peso bruto",
+      cartonsWord:"cajas",
+      loadEyebrow:"Logística", loadTitle:"Carga del contenedor – 40' High Cube",
+      loadLead:"Calculado sobre unos 68 m³ de volumen útil. Unidades por contenedor = 68 m³ ÷ volumen por unidad, redondeado a cajas completas.",
+      loadNote:"Cifras de carga completa con un solo artículo. Se aceptan contenedores mixtos: combine artículos hasta unos 68 m³. Las cantidades finales dependen del plan de estiba; todas las cargas quedan muy por debajo de la carga útil máxima.",
+      trEyebrow:"Reglamento (UE) 2023/1115", trTitle:"Trazabilidad y EUDR",
+      trLead:"Nuestro pino procede de bosques plantados del sur de Brasil. En cada envío preparamos un dossier de trazabilidad con la información que su empresa necesita para su propia diligencia debida EUDR.",
+      s1b:"Origen", s1t:"Geolocalización (coordenadas / polígonos) de las parcelas forestales, periodo de cosecha y propietario forestal o proveedor.",
+      s2b:"Cadena de custodia", s2t:"Documentos de transporte y de la madera desde el bosque al aserradero y a la fábrica, vinculados a cada lote de producción.",
+      s3b:"Envío", s3t:"Descripción del producto, código HS, cantidad (kg / m³ / unidades) y números de lote cotejados con la factura comercial.",
+      dosTitle:"Dossier de trazabilidad de muestra", dosText:"Disponible bajo petición, en inglés, antes de su primer pedido.", dosBtn:"Solicitar el dossier de muestra",
+      trDisc:"Este dossier organiza la documentación del proveedor. No es una certificación ni sustituye la declaración de diligencia debida, que sigue siendo responsabilidad del operador de la UE que comercializa la mercancía.",
+      tEyebrow:"Condiciones comerciales", tTitle:"Cómo trabajamos",
+      t1h:"Incoterms® 2020", t1p:"FOB Itajaí o São Francisco do Sul (SC). CFR / CIF a Róterdam, Amberes, Hamburgo, Le Havre, Valencia o Barcelona bajo petición.",
+      t2h:"Pedido mínimo", t2p:"Un 40' HC por pedido, se admiten artículos mixtos. Mínimo por artículo según cada ficha.",
+      t3h:"Plazo de entrega", t3p:"60–75 días desde la confirmación del pedido y el anticipo hasta la carga FOB. Muestras: 30 días.",
+      t4h:"Personalización", t4p:"Colores de acabado, marca blanca y marcado de cajas a partir de un contenedor completo por artículo.",
+      t5h:"Precios y pago", t5p:"Lista de precios FOB bajo petición. Condiciones de pago a convenir con cada cliente.",
+      t6h:"Calidad", t6p:"Madera secada en cámara, control de humedad por lote; se admite inspección previa al embarque por su agente.",
+      cTitle:"Solicite una cotización", cText:"Indíquenos artículos, cantidades y puerto de destino. Respondemos en 24 horas en español, inglés o alemán.",
+      fFict:"Linha Serra y Fábrica Exemplo son ficticias. Todas las cifras son ilustrativas."
+    }
+  };
+
+  var ICONS = {
+    table:'<svg viewBox="0 0 120 70" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 18h104v7H8z"/><path d="M16 25v38M104 25v38M30 25v30M90 25v30"/></svg>',
+    chair:'<svg viewBox="0 0 120 70" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M46 4v60M74 4v60M46 10h28M46 20h28M46 30h28"/><path d="M40 40h40v6H40z"/><path d="M42 46v18M78 46v18"/></svg>',
+    sideboard:'<svg viewBox="0 0 120 70" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8h96v48H12z"/><path d="M44 8v48M76 8v48M76 24h32M76 40h32"/><path d="M38 30v4M50 30v4M88 16h8M88 32h8M88 48h8"/><path d="M18 56v8M102 56v8"/></svg>',
+    bed:'<svg viewBox="0 0 120 70" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10v54M8 22h12"/><path d="M8 40h104v10H8z"/><path d="M20 34h36v6H20z"/><path d="M112 40v24M8 50v14"/></svg>',
+    nightstand:'<svg viewBox="0 0 120 70" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M34 6h52v50H34z"/><path d="M34 24h52M54 15h12"/><path d="M38 56v8M82 56v8"/></svg>',
+    bench:'<svg viewBox="0 0 120 70" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 30h104v7H8z"/><path d="M18 37v26M102 37v26M18 52h84"/></svg>'
+  };
+
+  function cm3(c){ return c[0]*c[1]*c[2]/1e6; }
+  function calc(p){
+    var cartonSetCbm = p.cartons.reduce(function(s,c){return s+cm3(c);},0); // m3 per carton set
+    var sets = Math.floor(U / cartonSetCbm);       // full carton sets per container
+    return {
+      setCbm: cartonSetCbm,
+      unitCbm: cartonSetCbm / p.perCarton,
+      sets: sets,
+      units: sets * p.perCarton,
+      used: sets * cartonSetCbm,
+      kg: sets * p.perCarton * p.gross
+    };
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch];}); }
+
+  function render(lang){
+    var t = T[lang] || T.en;
+    var nf = function(n,d){ return new Intl.NumberFormat(t.locale,{minimumFractionDigits:d||0,maximumFractionDigits:d||0}).format(n); };
+    var inch = function(c){ return nf(c/2.54,1); };
+
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var k = el.getAttribute("data-i18n");
+      if (t[k] != null) el.textContent = t[k];
+    });
+    document.querySelectorAll(".lang button").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+    });
+    document.title = "Linha Serra – " + (lang === "de" ? "Technischer Katalog" : lang === "es" ? "Catálogo técnico" : "Technical Catalogue");
+
+    var L = t.L, html = "", rows = "";
+    P.forEach(function(p){
+      var c = calc(p), d = p.dim;
+      var cartonTxt = p.cartons.map(function(k){ return k.map(function(x){return nf(x);}).join(" × ") + " cm"; }).join(" + ");
+      var nCart = p.cartons.length;
+      var packTxt = (p.kd ? t.kd : t.asm) + ". " + nCart + " " + (nCart > 1 ? t.cartonsP : t.cartons) + ": " + cartonTxt +
+                    (p.perCarton > 1 ? " (" + p.perCarton + " " + t.perCartonTxt + ")" : "");
+      var weightTxt = nf(p.net,1).replace(/[.,]0$/,"") + " / " + nf(p.gross,1).replace(/[.,]0$/,"") + " kg";
+      html += '<article class="card">' +
+        '<div class="ph">' + ICONS[p.icon] + '<span class="tag">' + esc(t.cat[p.icon]) + '</span><span class="ph-note">' + esc(t.photo) + '</span></div>' +
+        '<div class="card-body">' +
+          '<div><div class="code">' + p.code + '</div><h3>' + esc(t.names[p.icon]) + '</h3></div>' +
+          '<p class="desc">' + esc(t.descs[p.icon]) + '</p>' +
+          '<dl class="spec">' +
+            '<dt>' + L.dim + '</dt><dd>' + d.map(function(x){return nf(x);}).join(" × ") + ' cm<br><span class="muted">' + d.map(inch).join(" × ") + ' in</span></dd>' +
+            '<dt>' + L.wood + '</dt><dd>' + esc(t.woodV) + '</dd>' +
+            '<dt>' + L.finish + '</dt><dd>' + esc(t.finishV[p.finish]) + '</dd>' +
+            '<dt>' + L.weight + '</dt><dd>' + weightTxt + '</dd>' +
+            '<dt>' + L.pack + '</dt><dd>' + esc(packTxt) + '</dd>' +
+            '<dt>' + L.cbm + '</dt><dd>' + nf(c.unitCbm,3) + ' m³</dd>' +
+            '<dt>' + L.per40 + '</dt><dd>' + nf(c.units) + ' ' + t.pcs + '</dd>' +
+            '<dt>' + L.moq + '</dt><dd>' + nf(p.moq) + ' ' + t.pcs + '</dd>' +
+            '<dt>' + L.hs + '</dt><dd>' + p.hs + ' <span class="star">*</span></dd>' +
+            '<dt>' + L.inco + '</dt><dd><span class="chip">FOB</span><span class="chip">CFR</span><span class="chip">CIF</span></dd>' +
+            '<dt>' + L.lead + '</dt><dd>' + t.leadV + '</dd>' +
+            '<dt>' + L.cert + '</dt><dd>' + esc(t.certV) + '</dd>' +
+          '</dl>' +
+        '</div></article>';
+
+      var calcTxt = p.perCarton > 1
+        ? "68 ÷ " + nf(c.setCbm,3) + " = " + nf(c.sets) + " " + t.cartonsWord + " × " + p.perCarton + " (" + nf(c.used,2) + " m³)"
+        : "68 ÷ " + nf(c.unitCbm,3) + " = " + nf(U / c.unitCbm,1) + " → " + nf(c.units) + " (" + nf(c.used,2) + " m³)";
+      rows += '<tr>' +
+        '<td class="first">' + p.code + ' · ' + esc(t.names[p.icon]) + '</td>' +
+        '<td class="num" data-th="' + esc(t.thCbm) + '">' + nf(c.unitCbm,3) + '</td>' +
+        '<td class="calc" data-th="' + esc(t.thCalc) + '">' + calcTxt + '</td>' +
+        '<td class="num" data-th="' + esc(t.thUnits) + '"><b>' + nf(c.units) + '</b></td>' +
+        '<td class="num" data-th="' + esc(t.thWeight) + '">' + nf(Math.round(c.kg)) + ' kg</td>' +
+      '</tr>';
+    });
+    document.getElementById("grid").innerHTML = html;
+    document.querySelector("#loadTable tbody").innerHTML = rows;
+    try { localStorage.setItem("serra-lang", lang); } catch(e) {}
+  }
+
+  var start = "en";
+  var q = (location.hash.match(/lang=(en|de|es)/) || [])[1];
+  if (q) start = q;
+  else { try { var s = localStorage.getItem("serra-lang"); if (T[s]) start = s; } catch(e) {} }
+
+  document.querySelectorAll(".lang button").forEach(function(b){
+    b.addEventListener("click", function(){ render(b.getAttribute("data-lang")); });
+  });
+  render(start);
+})();
+</script>
+</body>
+</html>
