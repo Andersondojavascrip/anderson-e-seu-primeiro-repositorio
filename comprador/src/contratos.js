@@ -101,7 +101,8 @@ export const ROTULO_SEVERIDADE = Object.freeze({ alta: 'Alta', media: 'Média', 
  *  PEDIDO_SEM_NOTA_VENCIDO   alta  Item de pedido não cancelado, sem nenhuma quantidade faturada,
  *                                  com prazo_entrega < hoje e status_manual ≠ entregue.
  *  VINCULO_PROVAVEL          info  Item da nota vinculado SEM xPed/nItemPed (por fornecedor + código
- *                                  ou descrição). Confirme antes de lançar.
+ *                                  ou descrição), OU com xPed válido mas nItemPed errado (vinculado ao
+ *                                  item que bate por código/descrição). Confirme antes de lançar.
  *
  * @typedef {'NOTA_DUPLICADA'|'NOTA_SEM_PEDIDO'|'FORNECEDOR_DIFERENTE'|'PEDIDO_CANCELADO'|'ITEM_NAO_PEDIDO'|
  *   'PRECO_ACIMA'|'QUANTIDADE_MAIOR'|'QUANTIDADE_MENOR'|'PEDIDO_NAO_ENCONTRADO'|'DESTINATARIO_DIFERENTE'|
@@ -174,8 +175,12 @@ export const ROTULO_STATUS = Object.freeze({
 
 /**
  * Como um item da nota foi ligado a um item de pedido.
- * - 'pedido':   xPed (do item ou de infNFe/compra) encontrou o pedido do MESMO CNPJ.
- * - 'provavel': sem xPed válido; achado por fornecedor + código ou descrição.
+ * - 'pedido':   xPed (do item ou de infNFe/compra) encontrou o pedido do MESMO CNPJ e o item
+ *               casou por nItemPed (com código/descrição coerentes) ou por código/descrição dentro do pedido.
+ * - 'provavel': (a) sem xPed válido: achado por fornecedor + código ou descrição; OU
+ *               (b) xPed válido, mas o nItemPed aponta para um item cujo código E descrição não batem com
+ *               o item da nota, e outro item do mesmo pedido bate por código/descrição: vincula a esse
+ *               outro item e emite VINCULO_PROVAVEL dizendo que o nItemPed da nota parece errado.
  * @typedef {'pedido'|'provavel'} TipoVinculo
  */
 

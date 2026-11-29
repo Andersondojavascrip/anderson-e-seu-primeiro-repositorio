@@ -161,6 +161,7 @@ Passos de `lerNfe`:
 1. Com `numeroPedido`: procure `pedidosPorChave.get(chavePedido(numeroPedido))`.
    - Achou e `pedido.fornecedorCnpj !== emitente.cnpj` → `FORNECEDOR_DIFERENTE` (numeroPedido = esse pedido). O item **não é vinculado** e **não** gera `ITEM_NAO_PEDIDO`. Vá para o próximo item.
    - Achou, mesmo CNPJ → procure o item **dentro do pedido**: (a) `itemSeq === itemPedido`; (b) `normalizarCodigo(cProd)` igual a `normalizarCodigo(codigoFornecedor)` ou a `normalizarCodigo(codigoItem)`; (c) `normalizarTexto(xProd) === normalizarTexto(descricao)`. Achou → vínculo **`'pedido'`**. Não achou → `ITEM_NAO_PEDIDO` (numeroPedido = esse pedido).
+   - **nItemPed errado:** se (a) aponta para um item cujo código **e** descrição não batem com o item da nota, mas outro item do mesmo pedido bate por (b) ou (c), vincule a esse outro item como **`'provavel'`** e emita `VINCULO_PROVAVEL` dizendo que "o nº do item do pedido na nota (nItemPed=N) parece errado".
    - Não achou o pedido → `PEDIDO_NAO_ENCONTRADO` (1 por nota + número citado) e siga para o item 2.
 2. Sem `numeroPedido` (ou pedido não encontrado): **vínculo provável** entre `itensAtivosPorCnpj.get(emitente.cnpj)`, com o mesmo critério (b) e depois (c). Se houver vários candidatos, escolha o que ainda tem saldo, depois o de menor `prazoEntrega`, depois o menor `numeroPedido`/`itemSeq`. Achou → vínculo **`'provavel'`** + `VINCULO_PROVAVEL` (info). Não achou → `ITEM_NAO_PEDIDO`.
 3. Item vinculado a item com `statusManual === 'cancelado'` → `PEDIDO_CANCELADO`. Ele entra mesmo assim em `entregas`, para aparecer.
@@ -227,11 +228,13 @@ Ignore os itens cancelados. Se todos forem cancelados → `cancelado`. Entre os 
 4. Pedido claro: atrasado → "Pode me confirmar a nova data de entrega?"; só vencendo → "Pode me confirmar se a entrega está mantida para o prazo?".
 5. Agradecimento + `fabrica.assinatura` com os marcadores trocados.
 
-`assuntoEmail`: "Pedido PC-2026-105 — previsão de entrega ({fabrica.nome})" (com 2 ou mais pedidos: "Pedidos A, B e C — ..."). `corpoEmail` = `texto`. Links conforme `contratos.js` (`encodeURIComponent`). Nada é enviado.
+`assuntoEmail`: "Pedido PC-2026-105 — previsão de entrega ({fabrica.nome})" (com 2 ou mais pedidos: "Pedidos A, B e C — ..."). `corpoEmail` = `texto`. Links conforme `contratos.js` (`encodeURIComponent` + escape de `! ' ( ) *`, para o link não ter apóstrofo cru). Nada é enviado.
+
+**Alertas ao operador** (`PedidoClassificado.alertas` e `MensagemCobranca.alertas`): para cada divergência `FORNECEDOR_DIFERENTE` ou `PEDIDO_CANCELADO` com `numeroPedido` do pedido, 1 frase curta ("NF 77 emitida por 99.200.002/0002-72 cita este pedido: confira com o fornecedor antes de cobrar."). Os alertas **nunca** entram em `texto`/`corpoEmail`. No exemplo, a mensagem da Ferragens tem 1 alerta (NF 77).
 
 ## 7. Saídas (dev-painel)
 
-`gerarSaidas` grava os 4 arquivos de `ARQUIVOS_SAIDA` em `opcoes.saida` e devolve os caminhos absolutos nessa ordem. **Todo** texto vindo de planilha ou XML passa por `escaparHtml` (HTML) ou `montarCsv` (CSV, que já neutraliza fórmulas). Os CSVs usam `montarCsv` de `comum/csv-seguro.js` (`;`, vírgula decimal, BOM, CRLF). Datas no formato dd/mm/aaaa e CNPJ com `formatarCnpj`.
+`gerarSaidas(dados, conferencia, cobranca, {saida, hoje, avisos, errosXml})` grava os 4 arquivos de `ARQUIVOS_SAIDA` em `opcoes.saida`. O CLI passa em `avisos` os avisos de leitura, NF-e, conferência e cobrança (sem repetição) e em `errosXml` os `lerPastaNfe().erros`. A função devolve os caminhos absolutos nessa ordem. **Todo** texto vindo de planilha ou XML passa por `escaparHtml` (HTML) ou `montarCsv` (CSV, que já neutraliza fórmulas). Os CSVs usam `montarCsv` de `comum/csv-seguro.js` (`;`, vírgula decimal, BOM, CRLF). Datas no formato dd/mm/aaaa e CNPJ com `formatarCnpj`.
 
 **`divergencias.csv`**: 1 linha por divergência, na ordem de `conferencia.divergencias`. Colunas exatas:
 `id;severidade;tipo;tipo_descricao;fornecedor;fornecedor_cnpj;pedido;item_pedido;nota;chave_nfe;arquivo_xml;item_nota;codigo_item;descricao_item;esperado;encontrado;diferenca_pct;mensagem`
@@ -241,16 +244,17 @@ Ignore os itens cancelados. Se todos forem cancelados → `cancelado`. Entre os 
 `status;pedido;data_pedido;fornecedor;fornecedor_cnpj;item;codigo_item;descricao;unidade;quantidade_pedida;quantidade_faturada;saldo;prazo_entrega;dias_para_prazo;valor_pendente_item;cobrar;contato;celular;email`
 (`status` = `ROTULO_STATUS` do **item**; `cobrar` = sim/não do **pedido**).
 
-**`mensagens.md`**: título com empresa e data de referência, e o aviso "Nada foi enviado: revise e envie você mesmo". Depois, 1 seção por mensagem: `## {fornecedor} ({cnpj})`, situação, pedidos, link do WhatsApp ou "sem celular cadastrado", e-mail e assunto, e o texto num bloco de código ` ```text ` (se o texto contiver ` ``` `, use `~~~~`). Sem mensagens: "Nenhum pedido para cobrar hoje.".
+**`mensagens.md`**: título com empresa e data de referência, e o aviso "Nada foi enviado: revise e envie você mesmo". Depois, 1 seção por mensagem: `## {fornecedor} ({cnpj})`, situação, pedidos, link do WhatsApp ou "sem celular cadastrado", e-mail e assunto, e o texto num bloco de código ` ```text ` (se o texto contiver ` ``` `, use `~~~~`). Título: `# Acompanhamento de pedidos — {empresa}`. Alertas da mensagem em linhas `- **Atenção:** …` **fora** do bloco de texto. Sem mensagens: "Nenhum pedido para acompanhar hoje.".
 
 **`painel.html`**: um único arquivo, offline, **sem nenhum recurso externo** (CSS e JS inline, sem CDN e sem fontes externas), com `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">`, `lang="pt-BR"`, legível no celular e imprimível. Seções, nesta ordem:
 1. Cabeçalho: `PRODUTO`, empresa, data de referência e momento de geração.
-2. Cartões: notas lidas, divergências por severidade, pedidos atrasados, vencendo em breve e mensagens prontas.
-3. Divergências: tabela com severidade colorida e mensagem; filtro por severidade opcional (a página precisa funcionar **sem JS**).
-4. Cobranças: pedidos por status, com dias para o prazo e valor pendente.
-5. Mensagens: texto e botões "Abrir no WhatsApp" e "Abrir e-mail" (`target="_blank" rel="noopener noreferrer"`). Sem link, mostre só o texto para copiar.
-6. Notas lidas (`conferencia.notas`) e pedido × entregas (`conferencia.resultados`).
-7. Rodapé: `MARCA` e "Nada foi enviado automaticamente."
+2. Cartões: notas lidas (com o detalhe "N XML não lidos" quando houver), divergências por severidade, pedidos atrasados, vencendo em breve e mensagens prontas.
+3. **Avisos da leitura** (`id="avisos"`): XMLs não lidos em vermelho, com arquivo e motivo, e os demais avisos em lista. Tudo escapado. Sem avisos nem erros, a seção não aparece.
+4. Divergências: tabela com severidade colorida e mensagem; filtro por severidade opcional (a página precisa funcionar **sem JS**).
+5. **Acompanhamento de pedidos** (`id="cobrancas"`): 1 cartão por mensagem, com texto, alertas em destaque âmbar **acima** dos botões e botões "Abrir WhatsApp" e "Abrir e-mail" (`target="_blank" rel="noopener noreferrer"`). Sem link, mostre só o texto para copiar.
+6. Pedidos por status, com dias para o prazo e valor pendente.
+7. Notas lidas (`conferencia.notas`) e pedido × entregas (`conferencia.resultados`).
+8. Rodapé: `MARCA` ("Sem Filtro Compras") e "Nada foi enviado automaticamente."
 
 Cores: severidade alta = vermelho, média = âmbar, baixa = cinza, info = azul. Status atrasado = vermelho, vence_em_breve = âmbar, parcial = azul, em_dia/entregue = verde, cancelado = cinza. O contraste precisa ser legível também na impressão.
 
