@@ -245,9 +245,9 @@ describe('gerarSaidas', () => {
     try {
       const html = readFileSync(arquivos[0], 'utf8');
       assert.match(html, /Nenhuma divergência/);
-      assert.match(html, /Nenhum pedido para cobrar hoje/);
+      assert.match(html, /Nenhum pedido para acompanhar hoje/);
       assert.match(html, /Tudo em ordem hoje/);
-      assert.match(readFileSync(arquivos[3], 'utf8'), /Nenhum pedido para cobrar hoje\./);
+      assert.match(readFileSync(arquivos[3], 'utf8'), /Nenhum pedido para acompanhar hoje\./);
       assert.equal(celulas(readFileSync(arquivos[1], 'utf8')).length, 1); // só cabeçalho
       assert.equal(celulas(readFileSync(arquivos[2], 'utf8')).length, 1);
     } finally {
@@ -290,7 +290,7 @@ describe('painel.html', () => {
     const pos = ['class="cartoes"', 'id="divergencias"', 'id="cobrancas"', 'id="pedidos"', 'id="notas"', '<footer>'].map((s) => html.indexOf(s));
     assert.ok(pos.every((p) => p > 0), `todas as seções existem: ${pos}`);
     assert.deepEqual([...pos].sort((a, b) => a - b), pos, 'seções na ordem');
-    assert.match(html, /Comprador Assistente — Sem Filtro Export/);
+    assert.match(html, /Comprador Assistente — Sem Filtro Compras/);
     assert.match(html, /Nada foi enviado automaticamente/);
     assert.match(html, /Data de referência: <strong>29\/11\/2026<\/strong>/);
     assert.match(html, /prefers-color-scheme:dark/);
@@ -494,7 +494,7 @@ describe('mensagens.md', () => {
   const md = markdownMensagens(montarDados(), montarCobranca(), { hoje: HOJE });
 
   test('título, aviso e 1 seção por mensagem com bloco text', () => {
-    assert.match(md, /^# Mensagens de cobrança — Fábrica Exemplo Móveis/);
+    assert.match(md, /^# Acompanhamento de pedidos — Fábrica Exemplo Móveis/);
     assert.match(md, /29\/11\/2026/);
     assert.match(md, /Nada foi enviado: revise e envie você mesmo/);
     assert.equal((md.match(/^## /gm) ?? []).length, 3);
@@ -519,7 +519,7 @@ describe('mensagens.md', () => {
 
   test('sem mensagens', () => {
     const m = markdownMensagens(montarDados(), { pedidos: [], mensagens: [] }, { hoje: HOJE });
-    assert.match(m, /Nenhum pedido para cobrar hoje\./);
+    assert.match(m, /Nenhum pedido para acompanhar hoje\./);
   });
 });
 
@@ -648,5 +648,71 @@ describe('painel no navegador (Playwright, 390 px)', async () => {
 
   test('fecha o navegador', { skip: pular }, async () => {
     await navegador.close();
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Ciclo de correção 1: avisos da leitura, XMLs não lidos, alertas ao operador
+// ---------------------------------------------------------------------------
+
+describe('avisos da leitura e alertas (correções #2 e #4)', () => {
+  const errosXml = [{ arquivo: 'quebrado<b>.xml', mensagem: 'XML malformado na linha 1: <script>x</script>' }];
+  const avisos = ['nf-880.xml: sem protocolo de autorização: confira na SEFAZ se a nota foi autorizada', 'pedidos.csv estava em ANSI & foi convertido'];
+
+  test('seção "Avisos da leitura" logo depois dos cartões, tudo escapado, cartão de notas com XML não lido', () => {
+    const h = montarPainelHtml(montarDados(), montarConferencia(), montarCobranca(), { hoje: HOJE, geradoEm: GERADO, avisos, errosXml });
+    const pos = ['class="cartoes"', 'id="avisos"', 'id="divergencias"'].map((s) => h.indexOf(s));
+    assert.ok(pos.every((p) => p > 0));
+    assert.deepEqual([...pos].sort((a, b) => a - b), pos);
+    assert.match(h, /Avisos da leitura <span class="cont">3<\/span>/);
+    assert.match(h, /1 XML não foi lido/);
+    assert.ok(h.includes('quebrado&lt;b&gt;.xml'));
+    assert.ok(h.includes('&lt;script&gt;x&lt;/script&gt;'));
+    assert.equal((h.match(/<script>/g) ?? []).length, 1, 'só o script do próprio painel');
+    assert.match(h, /sem protocolo de autorização/);
+    assert.ok(h.includes('ANSI &amp; foi convertido'));
+    assert.match(h, /1 XML não lido/);
+  });
+
+  test('sem avisos e sem erros a seção não aparece', () => {
+    const h = montarPainelHtml(montarDados(), montarConferencia(), montarCobranca(), { hoje: HOJE, geradoEm: GERADO });
+    assert.ok(!h.includes('id="avisos"'));
+    assert.ok(!h.includes('XML não lido'));
+  });
+
+  test('gerarSaidas repassa avisos/errosXml ao painel', async () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'comprador-painel-av-'));
+    try {
+      const { arquivos } = await gerarSaidas(montarDados(), montarConferencia(), montarCobranca(), { saida: dir, hoje: HOJE, avisos, errosXml });
+      assert.match(readFileSync(arquivos[0], 'utf8'), /id="avisos"/);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  test('alertas da mensagem: destacados no cartão (acima dos botões) e no mensagens.md fora do bloco de texto', () => {
+    const cob = montarCobranca();
+    const alvo = cob.mensagens.length - 1;
+    cob.mensagens[alvo].alertas = ['Atenção: NF 77 emitida por 99.200.002/0002-72 cita este pedido: confira com o fornecedor antes de cobrar <já>.'];
+    const h = montarPainelHtml(montarDados(), montarConferencia(), cob, { hoje: HOJE, geradoEm: GERADO });
+    const iAlerta = h.indexOf('class="alertas"');
+    assert.ok(iAlerta > 0);
+    assert.ok(iAlerta < h.indexOf('class="botoes"', iAlerta));
+    assert.ok(h.includes('antes de cobrar &lt;já&gt;.'));
+    assert.equal((h.match(/class="alertas"/g) ?? []).length, 1);
+
+    const md = markdownMensagens(montarDados(), cob, { hoje: HOJE });
+    const linha = '- **Atenção:** NF 77 emitida por 99.200.002/0002-72 cita este pedido: confira com o fornecedor antes de cobrar \\<já\\>.';
+    assert.ok(md.includes(linha), md);
+    // fora de qualquer bloco ```text
+    const blocos = md.match(/```text[\s\S]*?```/g) ?? [];
+    assert.ok(blocos.every((b) => !b.includes('NF 77 emitida')));
+  });
+
+  test('mensagem sem o campo alertas (versão antiga) continua funcionando', () => {
+    const cob = montarCobranca();
+    for (const m of cob.mensagens) delete m.alertas;
+    assert.doesNotThrow(() => montarPainelHtml(montarDados(), montarConferencia(), cob, { hoje: HOJE }));
+    assert.doesNotMatch(markdownMensagens(montarDados(), cob, { hoje: HOJE }), /Atenção:/);
   });
 });

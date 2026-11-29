@@ -212,7 +212,7 @@ describe('lerNfe — erros claros', () => {
     assert.match(m, /^quebrado\.xml: XML malformado na linha 4, coluna \d+ — tag <infNFe> \(aberta na linha 3\) não foi fechada antes de <\/NFe>/);
     assert.doesNotMatch(m, /Expected|instead of|closing tag/);
     const cortado = erroDe(() => lerNfe('<NFe><infNFe>', 'cortado.xml'));
-    assert.match(cortado, /tag <[A-Za-z]+> não fechada/);
+    assert.match(cortado, /tags <NFe>, <infNFe> não fechadas/);
     assert.match(erroDe(() => lerNfe('<NFe>A & B</NFe>', 'amp.xml')), /caractere "&" inesperado.*&amp;/);
     assert.match(erroDe(() => lerNfe('<NFe x="1" x="2"></NFe>', 'attr.xml')), /atributo "x" repetido/);
   });

@@ -66,6 +66,11 @@ export function linkEmailSeguro(link) {
  * Ação sugerida por tipo de divergência (português simples, para o comprador).
  * @type {Record<import('../contratos.js').TipoDivergencia, string>}
  */
+/** Tira um "Atenção:" do começo do alerta (o painel e o .md já põem o rótulo). */
+export function textoAlerta(a) {
+  return String(a ?? '').replace(/^\s*aten[çc][ãa]o\s*[:\-–—]\s*/i, '');
+}
+
 export const ACAO_SUGERIDA = Object.freeze({
   NOTA_DUPLICADA: 'Não lance nem pague esta cópia: a mesma nota já foi lida em outro arquivo.',
   NOTA_SEM_PEDIDO: 'Não lance. Pergunte ao fornecedor qual pedido esta nota atende ou recuse a nota.',

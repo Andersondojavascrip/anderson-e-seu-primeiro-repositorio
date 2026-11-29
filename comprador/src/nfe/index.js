@@ -133,7 +133,7 @@ export function traduzirErroXml(msg) {
     [/^Invalid '\[([\s\S]*)\]' found/, (r) => {
       const tags = [...r[1].matchAll(/"([^"]+)"/g)].map((x) => `<${x[1]}>`);
       return tags.length
-        ? `tag ${tags.join(', ')} não fechada (o arquivo parece cortado no meio)`
+        ? `${tags.length > 1 ? 'tags' : 'tag'} ${tags.join(', ')} ${tags.length > 1 ? 'não fechadas' : 'não fechada'} (o arquivo parece cortado no meio)`
         : 'tag aberta e não fechada (o arquivo parece cortado no meio)';
     }],
     [/^Invalid space after '<'/, () => 'espaço inválido depois de "<"'],

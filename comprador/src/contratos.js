@@ -213,7 +213,7 @@ export const ROTULO_STATUS = Object.freeze({
  * @typedef {Object} ItemPedido
  * @property {string} numeroPedido       Como escrito na planilha ("PC-2026-101").
  * @property {number} itemSeq            inteiro ≥ 1, único dentro do pedido (casa com nItemPed da nota).
- * @property {string} codigoItem         Código INTERNO da fábrica.
+ * @property {string} codigoItem         Código INTERNO da empresa.
  * @property {string|null} codigoFornecedor Código do item NO fornecedor (cProd que vem na nota), se conhecido.
  * @property {string} descricao
  * @property {string} unidade            Canônica (normalizarUnidade): "UN", "M3", "KG", "L", "PAR"...
@@ -275,7 +275,7 @@ export const ROTULO_STATUS = Object.freeze({
  * @property {Pedido[]} pedidos
  * @property {Fornecedor[]} fornecedores
  * @property {Recebimento[]} recebimentos  [] se recebimentos.csv não existir.
- * @property {string} pasta                Pasta da fábrica (absoluta).
+ * @property {string} pasta                Pasta da empresa (absoluta).
  * @property {string} pastaXml             <pasta>/xml (absoluta; pode não existir — o CLI avisa).
  * @property {string} slug                 slugificar(fabrica.nome) → "fabrica-exemplo-moveis"
  * @property {string[]} avisos             Avisos do leitor (não impedem rodar).

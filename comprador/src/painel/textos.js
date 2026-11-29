@@ -7,7 +7,7 @@ import { montarCsv } from '../comum/csv-seguro.js';
 import { formatarDataBr } from '../comum/datas.js';
 import { formatarCnpj } from '../comum/normalizar.js';
 import { MARCA, PRODUTO, ROTULO_SEVERIDADE, ROTULO_DIVERGENCIA, ROTULO_STATUS } from '../contratos.js';
-import { arred, linkWhatsappSeguro, linkEmailSeguro } from './formatos.js';
+import { arred, linkWhatsappSeguro, linkEmailSeguro, textoAlerta } from './formatos.js';
 
 export const COLUNAS_DIVERGENCIAS = Object.freeze([
   'id', 'severidade', 'tipo', 'tipo_descricao', 'fornecedor', 'fornecedor_cnpj', 'pedido', 'item_pedido',
@@ -159,7 +159,7 @@ export function markdownMensagens(dados, cobranca, opcoes) {
     if (m.email) out.push(`- E-mail: ${mdLinha(m.email)}${mail ? ` (<${mail}>)` : ''}`);
     else out.push('- E-mail: sem e-mail cadastrado');
     out.push(`- Assunto do e-mail: ${mdLinha(m.assuntoEmail)}`);
-    for (const a of m.alertas ?? []) out.push(`- **Atenção:** ${mdLinha(a)}`);
+    for (const a of m.alertas ?? []) out.push(`- **Atenção:** ${mdLinha(textoAlerta(a))}`);
     out.push('');
     const cerca = cercaPara(m.texto ?? '');
     out.push(`${cerca}text`);

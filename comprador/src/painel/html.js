@@ -10,7 +10,7 @@ import {
 } from '../contratos.js';
 import {
   brl, qtd, pct, textoDias, plural, ordenarPorSeveridade, linkWhatsappSeguro, linkEmailSeguro,
-  ACAO_SUGERIDA, valorDaDivergencia,
+  ACAO_SUGERIDA, valorDaDivergencia, textoAlerta,
 } from './formatos.js';
 
 const e = escaparHtml;
@@ -188,7 +188,7 @@ function cartaoMensagem(m, i, pedidosPorNumero) {
 <h3>${e(m.fornecedorNome)}</h3>
 <p class="meta">${seloStatus(m.piorStatus)} ${cnpj(m.fornecedorCnpj)}${m.contatoNome ? ` · contato: ${e(m.contatoNome)}` : ''}</p>
 <ul class="peds">${linhasPedidos}</ul>
-${(m.alertas ?? []).length ? `<div class="alertas" role="note"><strong>Atenção antes de enviar:</strong><ul>${m.alertas.map((a) => `<li>${e(a)}</li>`).join('')}</ul></div>` : ''}
+${(m.alertas ?? []).length ? `<div class="alertas" role="note"><strong>Atenção antes de enviar:</strong><ul>${m.alertas.map((a) => `<li>${e(textoAlerta(a))}</li>`).join('')}</ul></div>` : ''}
 <div class="botoes">${botoes} <span class="copiado" role="status" aria-live="polite"></span></div>
 <details><summary>Ver a mensagem</summary>
 <pre id="${id}" class="texto-msg">${e(m.texto)}</pre>
