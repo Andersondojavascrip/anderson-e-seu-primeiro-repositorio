@@ -130,7 +130,12 @@ export function traduzirErroXml(msg) {
     [/^Extra text at the end/, () => 'há texto sobrando depois do fim do XML'],
     [/^XML declaration allowed only at the start/, () => 'a declaração <?xml ...?> só pode aparecer no início do arquivo'],
     [/^char '(.)' is not expected/, (r) => `caractere "${r[1]}" inesperado (se for "&" no texto, deveria estar escrito "&amp;")`],
-    [/^Invalid '\[ *\]' found/, () => 'sequência "[ ]" inválida'],
+    [/^Invalid '\[([\s\S]*)\]' found/, (r) => {
+      const tags = [...r[1].matchAll(/"([^"]+)"/g)].map((x) => `<${x[1]}>`);
+      return tags.length
+        ? `tag ${tags.join(', ')} não fechada (o arquivo parece cortado no meio)`
+        : 'tag aberta e não fechada (o arquivo parece cortado no meio)';
+    }],
     [/^Invalid space after '<'/, () => 'espaço inválido depois de "<"'],
     [/^Invalid tag|^Tags are not closed|is not closed/i, () => 'tag aberta e não fechada'],
   ];
@@ -164,13 +169,13 @@ export function lerNfe(xmlTexto, nomeArquivo) {
   const val = XMLValidator.validate(xmlTexto);
   if (val !== true) {
     const e = val.err ?? {};
-    throw new ErroNfe(arquivo, `XML malformado ${ondeErro(e)} — ${traduzirErroXml(e.msg)} (o arquivo pode estar corrompido, incompleto ou ter sido editado à mão)`);
+    throw new ErroNfe(arquivo, `XML malformado ${ondeErro(e)} — ${traduzirErroXml(e.msg)}. Peça o XML de novo ao fornecedor (o arquivo pode estar corrompido ou incompleto).`);
   }
   let doc;
   try {
     doc = parser.parse(xmlTexto);
   } catch (e) {
-    throw new ErroNfe(arquivo, `XML malformado — ${traduzirErroXml(e?.message)} (o arquivo pode estar corrompido ou incompleto)`);
+    throw new ErroNfe(arquivo, `XML malformado — ${traduzirErroXml(e?.message)}. Peça o XML de novo ao fornecedor (o arquivo pode estar corrompido ou incompleto).`);
   }
 
   // 3. Raiz

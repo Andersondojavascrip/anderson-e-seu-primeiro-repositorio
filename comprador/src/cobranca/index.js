@@ -13,6 +13,10 @@
 //   - Atraso acima de LIMITE_TOM_FIRME dias: tom mais firme, pede plano de entrega com data firme.
 //   - Pedido parcial: pede a data do saldo que falta.
 //   - Só vencendo: pede confirmação de que o prazo está mantido.
+//
+// Alertas (PedidoClassificado.alertas / MensagemCobranca.alertas): avisos ao OPERADOR, fora do
+// texto enviado. Vêm das divergências FORNECEDOR_DIFERENTE e PEDIDO_CANCELADO do pedido.
+// Links: codificarUrl (encodeURIComponent + !'()*) para apóstrofo não quebrar o mailto.
 
 import { STATUS_COBRANCA, STATUS_QUE_COBRAM } from '../contratos.js';
 import { diasEntre, dataIsoValida, formatarDataBr } from '../comum/datas.js';

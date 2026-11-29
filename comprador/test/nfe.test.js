@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { lerNfe, lerPastaNfe, AVISO_LIMITE_NFE, TAMANHO_MAXIMO_XML } from '../src/nfe/index.js';
+import { lerNfe, lerPastaNfe, AVISO_LIMITE_NFE, AVISO_SEM_NOTAS, TAMANHO_MAXIMO_XML, traduzirErroXml } from '../src/nfe/index.js';
 import { ErroNfe } from '../src/comum/erros.js';
 import { completarChaveNfe, completarCnpj } from '../src/comum/normalizar.js';
 
@@ -207,9 +207,21 @@ describe('lerNfe — erros claros', () => {
     assert.match(m, /^ruim\.xml: XML com DOCTYPE não é NF-e/);
   });
 
-  test('XML malformado → mensagem com a linha', () => {
+  test('XML malformado → mensagem em português com linha e coluna (sem texto cru da biblioteca)', () => {
     const m = erroDe(() => lerNfe('<?xml version="1.0"?>\n<NFe>\n<infNFe>\n</NFe>', 'quebrado.xml'));
-    assert.match(m, /^quebrado\.xml: XML malformado na linha \d+/);
+    assert.match(m, /^quebrado\.xml: XML malformado na linha 4, coluna \d+ — tag <infNFe> \(aberta na linha 3\) não foi fechada antes de <\/NFe>/);
+    assert.doesNotMatch(m, /Expected|instead of|closing tag/);
+    const cortado = erroDe(() => lerNfe('<NFe><infNFe>', 'cortado.xml'));
+    assert.match(cortado, /tag <[A-Za-z]+> não fechada/);
+    assert.match(erroDe(() => lerNfe('<NFe>A & B</NFe>', 'amp.xml')), /caractere "&" inesperado.*&amp;/);
+    assert.match(erroDe(() => lerNfe('<NFe x="1" x="2"></NFe>', 'attr.xml')), /atributo "x" repetido/);
+  });
+
+  test('traduzirErroXml: mensagens conhecidas em PT; desconhecida vira texto genérico com o detalhe', () => {
+    assert.equal(traduzirErroXml("Unclosed tag 'NFe'."), 'tag <NFe> não fechada (o arquivo parece cortado no meio)');
+    assert.match(traduzirErroXml('Multiple possible root nodes found.'), /mais de um elemento principal/);
+    assert.match(traduzirErroXml("char 't' is not expected."), /caractere "t" inesperado/);
+    assert.match(traduzirErroXml('algo novo'), /^estrutura XML inválida \[detalhe técnico: algo novo\]$/);
   });
 
   test('arquivo vazio', () => {
@@ -279,12 +291,30 @@ describe('lerPastaNfe', () => {
     assert.ok(!r.avisos.some((a) => /homologação/.test(a)), 'notas de produção não geram aviso de homologação');
   });
 
-  test('pasta inexistente → notas [] + 1 aviso', () => {
+  test('pasta inexistente → notas [] + 1 aviso destacado (não cobrar sem os XMLs)', () => {
     const r = lerPastaNfe(path.join(tmpdir(), 'nao-existe-comprador-xyz'));
     assert.deepEqual(r.notas, []);
     assert.deepEqual(r.erros, []);
     assert.equal(r.avisos.length, 1);
-    assert.match(r.avisos[0], /não encontrada/);
+    assert.match(r.avisos[0], /^ATENÇÃO: pasta de XMLs não encontrada/);
+    assert.ok(r.avisos[0].includes(AVISO_SEM_NOTAS));
+  });
+
+  test('pasta xml/ vazia → 1 aviso destacado: NÃO envie cobranças antes de juntar os XMLs', () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'comprador-nfe-vazia-'));
+    writeFileSync(path.join(dir, 'leia.txt'), 'sem xml');
+    const r = lerPastaNfe(dir);
+    assert.deepEqual(r.notas, []);
+    assert.equal(r.avisos.length, 1);
+    assert.match(r.avisos[0], /^ATENÇÃO: nenhuma nota XML encontrada em xml\/\. .*'sem nota'.*NÃO envie cobranças antes de juntar os XMLs/);
+  });
+
+  test('só XMLs ruins (0 notas lidas) → mesmo aviso, citando os arquivos com erro', () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'comprador-nfe-ruins-'));
+    writeFileSync(path.join(dir, 'a.xml'), '<NFe>');
+    const r = lerPastaNfe(dir);
+    assert.equal(r.erros.length, 1);
+    assert.equal(r.avisos.filter((a) => a.startsWith('ATENÇÃO: nenhuma nota XML pôde ser lida em xml/ (1 arquivo(s)')).length, 1);
   });
 
   test('não remove duplicadas (isso é da conferência)', () => {

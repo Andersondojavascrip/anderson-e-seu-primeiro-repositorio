@@ -426,6 +426,22 @@ describe('conferir — cada tipo de divergência', () => {
     assert.deepEqual(tipos(r), ['ITEM_NAO_PEDIDO']);
   });
 
+  test('nItemPed errado: item apontado não bate (código nem descrição) mas outro do pedido bate → vínculo provável com aviso, sem cascata', () => {
+    // corrediça (FOR-02/arruela no PED) — aqui: item 2 da nota aponta nItemPed=1 por engano
+    const r = conferir(dados([PED()]), [nota({ itens: [{ ...ITEM1 }, { ...ITEM2, nItemPed: '1' }] })], { hoje: '2026-11-21' });
+    assert.deepEqual(tipos(r), ['VINCULO_PROVAVEL']);
+    const v = r.divergencias[0];
+    assert.deepEqual([v.nItemNota, v.itemSeq, v.numeroPedido], [2, 2, 'PC-1']);
+    assert.match(v.mensagem, /nItemPed=1\) parece errado/);
+    assert.deepEqual(r.resultados.map((x) => [x.quantidadeFaturada, x.entregas[0].vinculo]), [[100, 'pedido'], [200, 'provavel']]);
+  });
+
+  test('nItemPed sem conferência possível (nenhum outro item bate) continua valendo o nItemPed', () => {
+    const r = conferir(dados([PED()]), [nota({ itens: [{ ...ITEM1, cProd: 'OUTRO', xProd: 'Nome diferente' }, ITEM2] })], { hoje: '2026-11-21' });
+    assert.deepEqual(tipos(r), []);
+    assert.equal(r.resultados[0].entregas[0].vinculo, 'pedido');
+  });
+
   test('xPed sem hífen / com zeros casa com o pedido da planilha (chavePedido)', () => {
     const r = conferir(dados([PED()]), [nota({ xPedCab: 'pc 1', itens: [{ ...ITEM1, xPed: null }, { ...ITEM2, xPed: null }] })], { hoje: '2026-11-21' });
     assert.deepEqual(tipos(r), []);

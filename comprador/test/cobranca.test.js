@@ -13,6 +13,7 @@ import {
   trocarMarcadores,
   formatarQuantidade,
   numeroWhatsapp,
+  codificarUrl,
   LIMITE_TOM_FIRME,
 } from '../src/cobranca/index.js';
 import { lerPastaFabrica } from '../src/entrada/index.js';
@@ -337,15 +338,59 @@ describe('gerarMensagens (§6.3)', () => {
     assert.equal(m.whatsapp, '5511988887777');
     assert.ok(m.linkWhatsapp.startsWith('https://wa.me/5511988887777?text='));
     const codificado = m.linkWhatsapp.slice('https://wa.me/5511988887777?text='.length);
-    assert.equal(codificado, encodeURIComponent(m.texto));
+    assert.equal(codificado, codificarUrl(m.texto));
     assert.equal(decodeURIComponent(codificado), m.texto);
     assert.doesNotMatch(codificado, /[ \n&#%](?![0-9A-F]{2})/); // nada cru
     assert.match(codificado, /%26/); // &
     assert.match(codificado, /%0A/); // quebra de linha
     assert.equal(
       m.linkEmail,
-      `mailto:vendas@fornecedor.example?subject=${encodeURIComponent(m.assuntoEmail)}&body=${encodeURIComponent(m.corpoEmail)}`,
+      `mailto:vendas@fornecedor.example?subject=${codificarUrl(m.assuntoEmail)}&body=${codificarUrl(m.corpoEmail)}`,
     );
+  });
+
+  test("apóstrofo (d'água, D'Ávila) e !()* codificados nos links wa.me e mailto", () => {
+    const { mensagens } = rodar(
+      [pedido('P-1', A, [item('P-1', 1, '2026-11-27', { descricao: "Caixa d'água 500 L (tampa)*!" })])],
+      [fornecedor(A, { contatoNome: "D'Ávila" })],
+    );
+    const m = mensagens[0];
+    assert.match(m.texto, /Caixa d'água 500 L/);
+    for (const link of [m.linkWhatsapp, m.linkEmail]) {
+      assert.doesNotMatch(link, /['()*!]/, link);
+      assert.match(link, /%27/);
+    }
+    assert.match(m.linkEmail, /^mailto:[^\s<>"']+$/); // o mesmo filtro do painel
+    const corpo = m.linkEmail.split('&body=')[1];
+    assert.equal(decodeURIComponent(corpo), m.corpoEmail);
+    assert.equal(codificarUrl("d'água (1)!*"), 'd%27%C3%A1gua%20%281%29%21%2A');
+  });
+
+  test('alertas para o operador vêm das divergências e NÃO entram no texto', () => {
+    const dados = dadosDe(
+      [
+        pedido('P-1', A, [item('P-1', 1, '2026-11-30')]),
+        pedido('P-2', A, [item('P-2', 1, '2026-11-27'), item('P-2', 2, '2026-12-27', { statusManual: 'cancelado' })]),
+        pedido('P-3', B, [item('P-3', 1, '2026-11-27')]),
+      ],
+      [fornecedor(A), fornecedor(B)],
+    );
+    const conf = conferenciaDe(dados);
+    conf.notas = [{ chave: 'K77', numero: '77', serie: '2', arquivo: 'nf-77.xml', dataEmissao: '2026-11-25', emitenteCnpj: '99200002000272', emitenteNome: 'Filial X', valorTotal: 1, itens: 1, itensVinculados: 0, pedidos: [], situacao: 'com_divergencia' }];
+    conf.divergencias = [
+      { id: 'D001', tipo: 'FORNECEDOR_DIFERENTE', numeroPedido: 'P-1', itemSeq: null, chaveNfe: 'K77', numeroNota: '77' },
+      { id: 'D002', tipo: 'PEDIDO_CANCELADO', numeroPedido: 'P-2', itemSeq: 2, chaveNfe: 'K9', numeroNota: '9' },
+      { id: 'D003', tipo: 'PRECO_ACIMA', numeroPedido: 'P-3', itemSeq: 1, chaveNfe: 'K5', numeroNota: '5' },
+    ];
+    const cls = classificarPedidos(dados, conf, { hoje: HOJE });
+    assert.equal(cls.pedidos.find((p) => p.numero === 'P-3').alertas.length, 0);
+    const { mensagens } = gerarMensagens(dados, cls);
+    const a = mensagens.find((m) => m.fornecedorCnpj === A);
+    assert.equal(a.alertas.length, 2);
+    assert.match(a.alertas.find((x) => x.includes('P-1')), /^Atenção: a NF 77, emitida por 99\.200\.002\/0002-72 \(Filial X\), cita o pedido P-1 .*antes de cobrar/);
+    assert.match(a.alertas.find((x) => x.includes('P-2')), /NF 9 faturou item cancelado do pedido P-2 \(item 2\)/);
+    assert.doesNotMatch(a.texto, /Atenção|NF 77|cancelad/);
+    assert.deepEqual(mensagens.find((m) => m.fornecedorCnpj === B).alertas, []);
   });
 
   test('fornecedor sem celular → só e-mail + aviso', () => {
@@ -549,6 +594,15 @@ describe('gabarito do exemplo (§8)', () => {
       if (e instanceof ErroNaoImplementado) return t.skip('nfe/conferência ainda não implementadas');
       throw e;
     }
-    conferirGabarito(dados, classificarPedidos(dados, conf, { hoje: HOJE }));
+    const real = conferirGabarito(dados, classificarPedidos(dados, conf, { hoje: HOJE }));
+    // Os TEXTOS são os mesmos da conferência montada à mão (os alertas não entram no texto).
+    const manual = gerarMensagens(dados, classificarPedidos(dados, conferenciaDe(dados, FATURADO_EXEMPLO), { hoje: HOJE }));
+    assert.deepEqual(real.mensagens.map((m) => m.texto), manual.mensagens.map((m) => m.texto));
+    const [quimica, serraria, ferragens] = real.mensagens;
+    assert.deepEqual(quimica.alertas, []);
+    assert.deepEqual(serraria.alertas, []);
+    assert.equal(ferragens.alertas.length, 1);
+    assert.match(ferragens.alertas[0], /NF 77.*99\.200\.002\/0002-72.*PC-2026-106.*antes de cobrar/);
+    assert.doesNotMatch(ferragens.texto, /NF 77|Atenção/);
   });
 });

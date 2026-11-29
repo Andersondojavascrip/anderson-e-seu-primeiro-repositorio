@@ -23,7 +23,8 @@ export { csvDivergencias, csvCobrancas, markdownMensagens, COLUNAS_DIVERGENCIAS,
  * @param {import('../contratos.js').Dados} dados
  * @param {import('../contratos.js').ResultadoConferencia} conferencia
  * @param {import('../contratos.js').ResultadoCobranca} cobranca
- * @param {{saida: string, hoje: string, geradoEm?: Date}} opcoes
+ * @param {{saida: string, hoje: string, geradoEm?: Date, avisos?: string[], errosXml?: {arquivo: string, mensagem: string}[]}} opcoes
+ *   avisos/errosXml vão para a seção "Avisos da leitura" do painel (contrato GerarSaidas).
  * @returns {Promise<{arquivos: string[], avisos: string[]}>}
  */
 export async function gerarSaidas(dados, conferencia, cobranca, opcoes) {

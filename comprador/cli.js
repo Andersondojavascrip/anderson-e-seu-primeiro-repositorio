@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// Comprador Assistente — Sem Filtro Export.
+// Comprador Assistente — Sem Filtro Compras.
 //
 // Uso:
 //   node cli.js rodar <pastaEmpresa> [--saida <pasta>] [--hoje AAAA-MM-DD]
 //
 // Fluxo: ler planilha → ler XMLs de NF-e → conferir pedido × nota → classificar
-// prazos + mensagens de cobrança → painel/CSVs → resumo em português.
+// prazos + mensagens de acompanhamento → painel/CSVs → resumo em português.
 // As etapas são encadeadas: se uma falha, as que dependem dela são puladas
 // (com o motivo) e o código de saída é 1.
 
@@ -25,7 +25,7 @@ import { hojeLocal, dataIsoValida, formatarDataBr } from './src/comum/datas.js';
 const PASTA_COMPRADOR = path.dirname(fileURLToPath(import.meta.url));
 
 const AJUDA = `
-${PRODUTO} (${MARCA}) — confere pedido × NF-e, lista cobranças e gera um painel
+${PRODUTO} (${MARCA}) — confere pedido × NF-e, acompanha prazos de entrega e gera um painel
 
 Uso:
   node cli.js rodar <pastaEmpresa> [--saida <pasta>] [--hoje AAAA-MM-DD]
@@ -147,16 +147,16 @@ export async function executar(argv, io = {}) {
   else pular('conferência', ['a leitura das NF-e']);
 
   // 4. Cobrança --------------------------------------------------------------
-  log('\n[4/5] Classificando prazos e montando mensagens de cobrança ...');
+  log('\n[4/5] Classificando prazos e montando mensagens de acompanhamento ...');
   let classificacao;
   let mensagens;
   if (conferencia) {
     classificacao = await etapa('classificação de prazos', () => classificarPedidos(dados, conferencia, { hoje }));
-    if (classificacao) mensagens = await etapa('mensagens de cobrança', () => gerarMensagens(dados, classificacao));
-    else pular('mensagens de cobrança', ['a classificação de prazos']);
+    if (classificacao) mensagens = await etapa('mensagens de acompanhamento', () => gerarMensagens(dados, classificacao));
+    else pular('mensagens de acompanhamento', ['a classificação de prazos']);
   } else {
     pular('classificação de prazos', ['a conferência']);
-    pular('mensagens de cobrança', ['a conferência']);
+    pular('mensagens de acompanhamento', ['a conferência']);
   }
 
   // 5. Saídas ----------------------------------------------------------------
@@ -164,11 +164,17 @@ export async function executar(argv, io = {}) {
   let saidas;
   if (conferencia && classificacao && mensagens) {
     mkdirSync(saida, { recursive: true });
+    const avisosAteAqui = [...new Set(Object.values(avisosPor).flat())];
     saidas = await etapa('painel', () =>
-      gerarSaidas(dados, conferencia, { pedidos: classificacao.pedidos, mensagens: mensagens.mensagens }, { saida, hoje }),
+      gerarSaidas(dados, conferencia, { pedidos: classificacao.pedidos, mensagens: mensagens.mensagens }, {
+        saida,
+        hoje,
+        avisos: avisosAteAqui,
+        errosXml: leitura?.erros ?? [],
+      }),
     );
   } else {
-    pular('painel', [!conferencia ? 'a conferência' : !classificacao ? 'a classificação de prazos' : 'as mensagens de cobrança']);
+    pular('painel', [!conferencia ? 'a conferência' : !classificacao ? 'a classificação de prazos' : 'as mensagens de acompanhamento']);
   }
 
   // Resumo -------------------------------------------------------------------
@@ -185,9 +191,18 @@ export async function executar(argv, io = {}) {
   }
   if (classificacao) {
     const n = (st) => classificacao.pedidos.filter((p) => p.status === st).length;
-    log(`Pedidos: ${n('atrasado')} atrasado(s) · ${n('vence_em_breve')} vencendo em breve · ${n('entregue_parcial')} parcial(is) · ${n('em_dia')} em dia · ${n('entregue')} entregue(s)`);
+    log(
+      `Pedidos (${classificacao.pedidos.length}): ${n('atrasado')} atrasado(s) · ${n('vence_em_breve')} vencendo em breve · ` +
+        `${n('entregue_parcial')} parcial(is) · ${n('em_dia')} em dia · ${n('entregue')} entregue(s) · ${n('cancelado')} cancelado(s)`,
+    );
   }
-  if (mensagens) log(`Mensagens de cobrança prontas: ${mensagens.mensagens.length} (nada foi enviado — você revisa e clica)`);
+  if (mensagens) {
+    const comAlerta = mensagens.mensagens.filter((m) => (m.alertas ?? []).length > 0).length;
+    log(
+      `Mensagens de acompanhamento prontas: ${mensagens.mensagens.length} (nada foi enviado — você revisa e clica)` +
+        (comAlerta ? `; ${comAlerta} com alerta para conferir antes de enviar` : ''),
+    );
+  }
   if (saidas) {
     log(`\nPasta de saída: ${saida}`);
     log(`Arquivos gerados (${saidas.arquivos.length}):`);
@@ -202,7 +217,12 @@ export async function executar(argv, io = {}) {
     for (const f of falhas) log(`  - ${f.etapa}: ${f.mensagem}`);
     return 1;
   }
-  log('\nTudo gerado. Abra o painel.html no navegador.');
+  const xmlComErro = leitura?.erros.length ?? 0;
+  if (xmlComErro > 0) {
+    log(`\nGerado, mas ${xmlComErro} XML(s) não foram lidos: veja a lista acima e no painel (seção "Avisos da leitura"). Confira antes de usar.`);
+  } else {
+    log('\nTudo gerado. Abra o painel.html no navegador.');
+  }
   return 0;
 }
 

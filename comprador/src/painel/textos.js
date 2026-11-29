@@ -133,7 +133,7 @@ function mdLinha(s) {
  */
 export function markdownMensagens(dados, cobranca, opcoes) {
   const out = [];
-  out.push(`# Mensagens de cobrança — ${mdLinha(dados.fabrica?.nome)}`);
+  out.push(`# Acompanhamento de pedidos — ${mdLinha(dados.fabrica?.nome)}`);
   out.push('');
   out.push(`Data de referência: ${formatarDataBr(opcoes.hoje)} · ${PRODUTO} (${MARCA})`);
   out.push('');
@@ -141,7 +141,7 @@ export function markdownMensagens(dados, cobranca, opcoes) {
   out.push('');
   const msgs = cobranca.mensagens ?? [];
   if (msgs.length === 0) {
-    out.push('Nenhum pedido para cobrar hoje.');
+    out.push('Nenhum pedido para acompanhar hoje.');
     out.push('');
     return out.join('\n');
   }
@@ -159,6 +159,7 @@ export function markdownMensagens(dados, cobranca, opcoes) {
     if (m.email) out.push(`- E-mail: ${mdLinha(m.email)}${mail ? ` (<${mail}>)` : ''}`);
     else out.push('- E-mail: sem e-mail cadastrado');
     out.push(`- Assunto do e-mail: ${mdLinha(m.assuntoEmail)}`);
+    for (const a of m.alertas ?? []) out.push(`- **Atenção:** ${mdLinha(a)}`);
     out.push('');
     const cerca = cercaPara(m.texto ?? '');
     out.push(`${cerca}text`);

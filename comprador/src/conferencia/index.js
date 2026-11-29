@@ -243,10 +243,23 @@ export function conferir(dados, notas, opcoes) {
         if (p) {
           pedidoCitado = p;
           const doPedido = p.itens.map((i) => estadoDoItem.get(i));
+          const peloNItem = it.itemPedido != null ? doPedido.find((e) => e.item.itemSeq === it.itemPedido) ?? null : null;
           alvo =
-            (it.itemPedido != null ? doPedido.find((e) => e.item.itemSeq === it.itemPedido) : null) ??
+            peloNItem ??
             escolher(doPedido.filter((e) => casaCodigo(it, e))) ??
             escolher(doPedido.filter((e) => casaDescricao(it, e)));
+          // nItemPed parece errado: o item apontado não bate nem por código nem por descrição,
+          // mas outro item do mesmo pedido bate → usa esse (vínculo provável, com aviso).
+          if (peloNItem && !casaCodigo(it, peloNItem) && !casaDescricao(it, peloNItem)) {
+            const outro =
+              escolher(doPedido.filter((e) => e !== peloNItem && casaCodigo(it, e))) ??
+              escolher(doPedido.filter((e) => e !== peloNItem && casaDescricao(it, e)));
+            if (outro) {
+              alvo = outro;
+              vinculo = 'provavel';
+              criterio = `${casaCodigo(it, outro) ? 'pelo código' : 'pela descrição'} do item, porque o nº do item do pedido na nota (nItemPed=${it.itemPedido}) parece errado: o item ${it.itemPedido} do pedido é "${peloNItem.item.descricao}"`;
+            }
+          }
           if (!alvo) {
             itensNaoPedidos.push(
               baseNota(n, p, {
@@ -327,7 +340,7 @@ export function conferir(dados, notas, opcoes) {
       if (vinculo === 'provavel') {
         div('VINCULO_PROVAVEL', {
           ...campos,
-          mensagem: `${rotuloNota(n, nomeP)}: item ${it.nItem} "${it.descricao}" foi ligado ao pedido ${pedido.numero} item ${item.itemSeq} (${item.descricao}) ${criterio}, porque a nota não traz o número do pedido${pedidosNaoEncontrados.has(it.numeroPedido) ? ' válido' : ''}. Confirme antes de lançar.`,
+          mensagem: `${rotuloNota(n, nomeP)}: item ${it.nItem} "${it.descricao}" foi ligado ao pedido ${pedido.numero} item ${item.itemSeq} (${item.descricao}) ${criterio}${pedidoCitado ? '' : `, porque a nota não traz o número do pedido${pedidosNaoEncontrados.has(it.numeroPedido) ? ' válido' : ''}`}. Confirme antes de lançar${pedidoCitado ? ' e peça ao fornecedor para corrigir o nItemPed nas próximas notas' : ''}.`,
         });
       }
 

@@ -75,7 +75,7 @@ function fraseDoDia(n) {
       `<strong>${n.porSeveridade.alta} ${plural(n.porSeveridade.alta, 'problema grave', 'problemas graves')}</strong> nas notas: não pague antes de resolver`,
     );
   }
-  if (n.atrasados > 0) partes.push(`<strong>${n.atrasados} ${plural(n.atrasados, 'pedido atrasado', 'pedidos atrasados')}</strong> para cobrar`);
+  if (n.atrasados > 0) partes.push(`<strong>${n.atrasados} ${plural(n.atrasados, 'pedido atrasado', 'pedidos atrasados')}</strong> para acompanhar com o fornecedor`);
   if (n.vencendo > 0) partes.push(`${n.vencendo} ${plural(n.vencendo, 'pedido vence', 'pedidos vencem')} nos próximos dias`);
   if (partes.length === 0) return 'Tudo em ordem hoje: nenhuma divergência grave e nenhum pedido atrasado.';
   return `Hoje: ${partes.join('; ')}.`;
@@ -87,14 +87,15 @@ function cartao(numero, rotulo, classe = '', detalhe = '') {
   }</div>`;
 }
 
-function secaoCartoes(n) {
+function secaoCartoes(n, errosXml = []) {
   const sev = SEVERIDADES.map((s) => `${SIMBOLO_SEV[s]} ${ROTULO_SEVERIDADE[s]} ${n.porSeveridade[s]}`).join(' · ');
   const detNotas = [
     n.notasComDivergencia ? `${n.notasComDivergencia} com divergência` : '',
     n.notasDuplicadas ? `${n.notasDuplicadas} ${plural(n.notasDuplicadas, 'duplicada', 'duplicadas')}` : '',
+    errosXml.length ? `${errosXml.length} XML não ${plural(errosXml.length, 'lido', 'lidos')}` : '',
   ].filter(Boolean).join(' · ');
   return `<section aria-label="Resumo em números" class="cartoes">
-${cartao(n.notasLidas, plural(n.notasLidas, 'nota lida', 'notas lidas'), '', e(detNotas))}
+${cartao(n.notasLidas, plural(n.notasLidas, 'nota lida', 'notas lidas'), errosXml.length ? 'c-vermelho' : '', e(detNotas))}
 ${cartao(n.porSeveridade.alta, 'divergências graves', n.porSeveridade.alta ? 'c-vermelho' : 'c-verde', e(`${n.divergencias} no total: ${sev}`))}
 ${cartao(n.porSeveridade.media, 'divergências médias', n.porSeveridade.media ? 'c-ambar' : '')}
 ${cartao(n.atrasados, plural(n.atrasados, 'pedido atrasado', 'pedidos atrasados'), n.atrasados ? 'c-vermelho' : 'c-verde')}
@@ -102,6 +103,26 @@ ${cartao(n.vencendo, 'vencendo em breve', n.vencendo ? 'c-ambar' : '')}
 ${cartao(e(brl(n.valorEmDivergencia)), 'em divergência', n.valorEmDivergencia > 0 ? 'dinheiro c-vermelho' : 'dinheiro', 'o que pode ser pago a mais')}
 ${cartao(n.mensagens, plural(n.mensagens, 'mensagem pronta', 'mensagens prontas'), '', 'nada foi enviado')}
 </section>`;
+}
+
+/**
+ * Seção "Avisos da leitura": XMLs não lidos (vermelho) + demais avisos (lista).
+ * Sem nada a mostrar, devolve '' (a seção não aparece).
+ * @param {string[]} avisos
+ * @param {{arquivo: string, mensagem: string}[]} errosXml
+ */
+export function secaoAvisos(avisos = [], errosXml = []) {
+  if (avisos.length === 0 && errosXml.length === 0) return '';
+  const erros = errosXml.length
+    ? `<div class="aviso-erros"><p><strong>${errosXml.length} ${plural(errosXml.length, 'XML não foi lido', 'XMLs não foram lidos')}</strong>: as notas abaixo ficaram fora da conferência. Baixe o XML de novo e rode outra vez.</p>
+<ul>${errosXml.map((x) => `<li><span class="arq">${e(x.arquivo)}</span>: ${e(x.mensagem)}</li>`).join('')}</ul></div>`
+    : '';
+  const lista = avisos.length
+    ? `<ul class="lista-avisos">${avisos.map((a) => `<li>${e(a)}</li>`).join('')}</ul>`
+    : '';
+  return `<section id="avisos"><h2>Avisos da leitura <span class="cont">${errosXml.length + avisos.length}</span></h2>
+<p class="ajuda">Problemas encontrados ao ler a planilha e os XMLs. Confira antes de confiar nos números acima.</p>
+${erros}${lista}</section>`;
 }
 
 /** @param {import('../contratos.js').Divergencia} d */
@@ -167,6 +188,7 @@ function cartaoMensagem(m, i, pedidosPorNumero) {
 <h3>${e(m.fornecedorNome)}</h3>
 <p class="meta">${seloStatus(m.piorStatus)} ${cnpj(m.fornecedorCnpj)}${m.contatoNome ? ` · contato: ${e(m.contatoNome)}` : ''}</p>
 <ul class="peds">${linhasPedidos}</ul>
+${(m.alertas ?? []).length ? `<div class="alertas" role="note"><strong>Atenção antes de enviar:</strong><ul>${m.alertas.map((a) => `<li>${e(a)}</li>`).join('')}</ul></div>` : ''}
 <div class="botoes">${botoes} <span class="copiado" role="status" aria-live="polite"></span></div>
 <details><summary>Ver a mensagem</summary>
 <pre id="${id}" class="texto-msg">${e(m.texto)}</pre>
@@ -180,8 +202,8 @@ function secaoCobrancas(cobranca) {
   const pedidosPorNumero = new Map(cobranca.pedidos.map((p) => [p.numero, p]));
   const corpo = msgs.length
     ? msgs.map((m, i) => cartaoMensagem(m, i, pedidosPorNumero)).join('\n')
-    : '<p class="vazio">Nenhum pedido para cobrar hoje.</p>';
-  return `<section id="cobrancas"><h2>Cobranças <span class="cont">${msgs.length}</span></h2>
+    : '<p class="vazio">Nenhum pedido para acompanhar hoje.</p>';
+  return `<section id="cobrancas"><h2>Acompanhamento de pedidos <span class="cont">${msgs.length}</span></h2>
 <p class="ajuda">Uma mensagem por fornecedor, juntando os pedidos atrasados ou perto do prazo. <strong>Nada foi enviado</strong>: revise e clique para enviar.</p>
 ${corpo}</section>`;
 }
@@ -312,6 +334,12 @@ html:not(.js) .so-js{display:none!important}
 .botao.whats{background:var(--whats);color:#fff;border-color:var(--whats)}
 .sem-link{color:var(--suave);font-size:.9rem}
 .copiado{color:var(--verde-t);font-size:.9rem;font-weight:600}
+.alertas{background:var(--ambar-f);color:var(--ambar-t);border:1px solid var(--ambar-b);border-radius:8px;padding:8px 10px;margin:8px 0}
+.alertas ul{margin:4px 0 0;padding-left:18px}
+.aviso-erros{background:var(--vermelho-f);color:var(--vermelho-t);border:1px solid var(--vermelho-b);border-radius:10px;padding:8px 12px;margin:0 0 10px}
+.aviso-erros p{margin:0}.aviso-erros ul{margin:6px 0 0;padding-left:18px}.aviso-erros .arq{color:inherit}
+.lista-avisos{background:var(--papel);border:1px solid var(--borda);border-radius:10px;margin:0;padding:10px 12px 10px 30px}
+.lista-avisos li{margin:3px 0}
 details{margin:6px 0}summary{cursor:pointer;font-weight:600;padding:6px 0;min-height:32px}
 .texto-msg{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--fundo);border:1px solid var(--borda);border-radius:8px;padding:10px;font:14px/1.45 ui-monospace,Menlo,Consolas,monospace;margin:6px 0}
 .rolagem{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--borda);border-radius:10px;background:var(--papel)}
@@ -383,7 +411,7 @@ const JS = `
  * @param {import('../contratos.js').Dados} dados
  * @param {import('../contratos.js').ResultadoConferencia} conferencia
  * @param {import('../contratos.js').ResultadoCobranca} cobranca
- * @param {{hoje: string, geradoEm?: Date}} opcoes
+ * @param {{hoje: string, geradoEm?: Date, avisos?: string[], errosXml?: {arquivo: string, mensagem: string}[]}} opcoes
  * @returns {string}
  */
 export function montarPainelHtml(dados, conferencia, cobranca, opcoes) {
@@ -409,7 +437,8 @@ export function montarPainelHtml(dados, conferencia, cobranca, opcoes) {
 <p class="frase${n.porSeveridade.alta || n.atrasados ? ' grave' : ''}">${fraseDoDia(n)}</p>
 </header>
 <main>
-${secaoCartoes(n)}
+${secaoCartoes(n, opcoes.errosXml ?? [])}
+${secaoAvisos(opcoes.avisos ?? [], opcoes.errosXml ?? [])}
 ${secaoDivergencias(conferencia, n)}
 ${secaoCobrancas(cobranca)}
 ${secaoPedidos(cobranca)}
