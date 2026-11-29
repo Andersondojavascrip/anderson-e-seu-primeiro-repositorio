@@ -21,7 +21,7 @@ export class ErroEntrada extends Error {
   /** @param {Problema[]} problemas */
   constructor(problemas) {
     const linhas = problemas.map(formatarProblema);
-    super(`A planilha da fábrica tem ${problemas.length} problema(s):\n` + linhas.map((l) => `  - ${l}`).join('\n'));
+    super(`A planilha da empresa tem ${problemas.length} problema(s):\n` + linhas.map((l) => `  - ${l}`).join('\n'));
     this.name = 'ErroEntrada';
     this.problemas = problemas;
   }

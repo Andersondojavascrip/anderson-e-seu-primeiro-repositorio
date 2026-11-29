@@ -515,7 +515,7 @@ export const ROTULO_STATUS = Object.freeze({
  * @property {string|null} whatsapp      Número (Fornecedor.whatsapp) ou null
  * @property {string|null} linkWhatsapp  `https://wa.me/${whatsapp}?text=${encodeURIComponent(texto)}` ou null
  * @property {string|null} email
- * @property {string} assuntoEmail       Ex.: "Pedidos PC-2026-105 e PC-2026-103 — previsão de entrega (Fábrica Exemplo Móveis)"
+ * @property {string} assuntoEmail       Ex.: "Pedidos PC-0001 e PC-0002 — previsão de entrega (Nome da Empresa)"
  * @property {string} corpoEmail         Texto puro (\n), pode ser = texto com assinatura completa
  * @property {string|null} linkEmail     `mailto:${email}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}` ou null
  */
