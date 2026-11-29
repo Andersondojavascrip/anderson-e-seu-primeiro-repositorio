@@ -9,7 +9,7 @@
 
 ## Critérios
 
-Cada segmento leva nota de 1 a 5 em cinco critérios, todos com o mesmo peso. O total máximo é 25.
+Cada segmento leva nota de 1 a 5 em **sete critérios**, todos com o mesmo peso. O total máximo é 35. Os cinco primeiros formam a **nota-base (/25)**. Os dois últimos entraram no ciclo de correção 1 (`90-revisao.md`, correção #3): **Concorrência local** (o motivo do descarte da Ideia 6 em 28/11, "Sienge domina SC") e **Quem decide/paga** (critério pedido no `00-plano.md`). A nota oficial é o **total /35**.
 
 | Critério | 1 = | 5 = |
 |---|---|---|
@@ -17,7 +17,9 @@ Cada segmento leva nota de 1 a 5 em cinco critérios, todos com o mesmo peso. O 
 | **Frequência** | Algumas notas por semana | Dezenas de NF de entrada por dia, vários fornecedores por pedido |
 | **Capacidade de pagar** | Margem apertada e ticket baixo. Dono faz tudo. | Margem permite pagar R$ 1–3 mil/mês por serviço [faixa HIPÓTESE, a validar no `04-produto.md`]. Já paga um assistente CLT. |
 | **Facilidade de alcançar** | Sem entidade local, decisor distante (matriz fora, rede grande) | Associação ou sindicato local, feira na região, dono acessível, presença em São Bento do Sul (SBS) ou Joinville |
-| **Aderência ao `comprador/`** | Exige outro documento ou fluxo (TISS, CT-e, PDV) | O módulo atual já cobre: leitura de NF-e (`src/nfe`), conferência pedido × NF-e (`src/conferencia`), lista de cobrança de **fornecedor** atrasado com mensagem pronta (`src/cobranca`), painel HTML (`src/painel`) |
+| **Aderência ao `comprador/`** | Exige outro documento ou fluxo (TISS, CT-e, PDV) | O módulo atual já cobre, sem módulo novo: leitura de NF-e (`src/nfe`), conferência pedido × NF-e (`src/conferencia`), lista de cobrança de **fornecedor** atrasado com mensagem pronta (`src/cobranca`), painel HTML (`src/painel`). O exemplo do `comprador/` é uma fábrica de móveis (`comprador/ARQUITETURA.md`). |
+| **Concorrência local** | O líder já ocupa o nicho, com produto para PME desse segmento | Vazio: nenhum produto vertical para PME do segmento com compras, conferência e follow-up |
+| **Quem decide/paga** | Comitê, conselho ou matriz fora da região; quem usa não é quem paga | Um dono acessível decide sozinho e paga do caixa, sem ciclo de aprovação |
 
 Observação sobre aderência. A `cobranca` do `comprador/` é cobrança de **entrega de fornecedor** (follow-up), não cobrança de cliente inadimplente. Contas a receber seria um módulo novo, com o risco de política do WhatsApp já mapeado em `2026-11-28.../01-pesquisador-receita.md`.
 
@@ -52,7 +54,8 @@ Observação sobre aderência. A `cobranca` do `comprador/` é cobrança de **en
 A dor mais aguda é a **conferência no canteiro**. O material chega na obra, quem recebe é mestre ou almoxarife, e a NF chega por e-mail ao escritório. Juntar "o que chegou" com "o que foi pedido" e "o que foi faturado" é exatamente a vaga da construtora de SBS (emissão e lançamento de notas, acompanhamento de pedidos, conferência recebimento × pedido × documento fiscal). Fontes de mercado descrevem o mesmo: compradores lidam com cotações à mão, requisições por e-mail e WhatsApp e cobrança manual de resposta ([Sienge](https://sienge.com.br/blog/como-integrar-construcompras-e-sienge/), com viés de fornecedor). O recebimento é ponto de controle técnico: quantidade, estado físico e documentação fiscal × requisição ([Sienge](https://sienge.com.br/blog/fluxograma-do-processo-de-compras/)).
 Particularidades que dão valor ao serviço [HIPÓTESE, validar com contador]: entrega em endereço de obra diferente do CNPJ; frete FOB; NFS-e de empreiteiros com retenções (INSS, ISS) quando há cessão de mão de obra; rateio de custo por obra; muitas entregas parciais.
 Capacidade de pagar: boa quando há obra em andamento. Risco cíclico com juro alto [HIPÓTESE].
-Quem já atende: Sienge (Softplan) domina o ERP de construtora médio. A PME pequena usa planilha e Excel, como pede a própria vaga ("Excel") [HIPÓTESE de que a construtora da vaga não usa ERP].
+Quem já atende: Sienge (Softplan) domina o ERP de construtora médio e **já desceu para a construtora pequena** com o **Sienge GO (Gestor Obras)**, que tem módulos de Financeiro, Compras e Engenharia, conferência de entregas, alerta de preço acima do pago e um "funcionário digital" (material do fornecedor: [Sienge, funcionário digital do GO](https://sienge.com.br/blog/funcionario-digital-sienge-go/), [Sienge, ERP para pequenas construtoras](https://sienge.com.br/blog/erp-para-pequenas-construtoras/)). O Sienge Construcompras cobre do pedido à entrega ([Sienge](https://sienge.com.br/sienge-construcompras/)). "Construtora sem ERP" é, portanto, um nicho que o líder disputa ativamente, não um vazio. Parte das PME pequenas ainda usa planilha e Excel, como pede a própria vaga ("Excel") [HIPÓTESE de que a construtora da vaga não usa ERP].
+Aderência real: precisa do módulo Obra (rateio por obra, entrega em endereço de obra) e da foto do mestre no canteiro, que o `comprador/` não tem hoje.
 
 **2. Metalúrgicas, usinagem, caldeiraria, ferramentarias.**
 Dor específica e cara: **remessa para industrialização e retorno**. A peça sai para tratamento ou pintura com NF de remessa e volta com NF de retorno mais NF de serviço. Controlar o saldo em poder de terceiros e cobrar o retorno no prazo é follow-up puro [HIPÓTESE operacional comum no setor, confirmar em entrevista]. O aço tem preço volátil, e a conferência de peso × NF importa. Atraso de fornecedor para a máquina.
@@ -119,32 +122,59 @@ O perfil de dor se parece com o da metalúrgica (resina volátil, remessa de mol
 
 ## Ranking e Top 3
 
-| # | Segmento | Dor | Freq. | Pagar | Alcance | Aderência | **Total /25** |
-|---|---|---|---|---|---|---|---|
-| 1 | **Construtoras e incorporadoras PME** | 5 | 5 | 4 | 4 | 5 | **23** |
-| 2 | **Metalúrgicas, usinagem e caldeiraria** | 4 | 5 | 4 | 4 | 4 | **21** |
-| 3 | **Indústria de móveis (polo SBS)** | 4 | 5 | 3 | 5 | 4 | **21** |
-| 4 | Escritórios de contabilidade (canal) | 4 | 5 | 3 | 5 | 4 | 21 (canal, fora da disputa) |
-| 5 | Indústria plástica e embalagens | 4 | 5 | 4 | 3 | 4 | 20 |
-| 6 | Lojas de materiais de construção | 4 | 5 | 3 | 4 | 4 | 20 |
-| 7 | Distribuidoras e atacados | 5 | 5 | 4 | 3 | 3 | 20 |
-| 8 | Supermercados regionais | 5 | 5 | 3 | 2 | 2 | 17 |
-| 9 | Transportadoras | 4 | 5 | 3 | 3 | 2 | 17 |
-| 10 | Oficinas e autopeças | 3 | 4 | 2 | 3 | 3 | 15 |
-| 11 | Restaurantes e food service | 3 | 5 | 2 | 3 | 2 | 15 |
-| 12 | Agroindústria e cooperativas | 3 | 4 | 4 | 1 | 2 | 14 |
-| 13 | Clínicas e laboratórios | 2 | 4 | 3 | 3 | 1 | 13 |
-| 7b | Contabilidade como cliente direto | 3 | 5 | 2 | 5 | 3 | 18 |
+Ranking refeito no ciclo de correção 1 (`90-revisao.md`, correções #1, #2 e #3). Mudanças em relação à versão anterior:
+- **Construtora, Aderência de 5 para 4:** precisa do módulo Obra e da foto do canteiro (v0.2).
+- **Móveis, Aderência de 4 para 5:** o exemplo do `comprador/` é uma fábrica de móveis, e a rotina de fábrica roda sem módulo novo.
+- **Construtora, Alcance de 4 para 3:** o Sinduscon Joinville cobre só Araquari, Balneário Barra do Sul, Garuva, Itapoá, Joinville e São Francisco do Sul ([CBIC](https://cbic.org.br/sinduscon-joinville-elege-nova-diretoria/)). Não há entidade de construção confirmada no Planalto Norte nem contagem de construtoras em SBS, Mafra ou Rio Negrinho.
+- **Duas colunas novas:** Concorrência local e Quem decide/paga.
+
+| # | Segmento | Dor | Freq. | Pagar | Alcance | Aderência | Base /25 | Concorrência local | Decide/paga | **Total /35** |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Indústria de móveis (polo SBS)** | 4 | 5 | 3 | 5 | 5 | 22 | 3 | 4 | **29** |
+| 2 | **Metalúrgicas, usinagem e caldeiraria** | 4 | 5 | 4 | 4 | 4 | 21 | 3 | 4 | **28** |
+| 3 | **Construtoras e incorporadoras PME** | 5 | 5 | 4 | 3 | 4 | 21 | 2 | 4 | **27** |
+| 4 | Indústria plástica e embalagens | 4 | 5 | 4 | 3 | 4 | 20 | 3 | 4 | 27 |
+| 5 | Lojas de materiais de construção | 4 | 5 | 3 | 4 | 4 | 20 | 2 | 5 | 27 |
+| — | Escritórios de contabilidade (canal) | 4 | 5 | 3 | 5 | 4 | 21 | 3 | 3 | 27 (canal, fora da disputa) |
+| 6 | Distribuidoras e atacados | 5 | 5 | 4 | 3 | 3 | 20 | 2 | 3 | 25 |
+| 7 | Transportadoras | 4 | 5 | 3 | 3 | 2 | 17 | 2 | 4 | 23 |
+| — | Contabilidade como cliente direto | 3 | 5 | 2 | 5 | 3 | 18 | 1 | 4 | 23 |
+| 8 | Oficinas e autopeças | 3 | 4 | 2 | 3 | 3 | 15 | 2 | 5 | 22 |
+| 9 | Restaurantes e food service | 3 | 5 | 2 | 3 | 2 | 15 | 2 | 5 | 22 |
+| 10 | Supermercados regionais | 5 | 5 | 3 | 2 | 2 | 17 | 1 | 2 | 20 |
+| 11 | Clínicas e laboratórios | 2 | 4 | 3 | 3 | 1 | 13 | 2 | 3 | 18 |
+| 12 | Agroindústria e cooperativas | 3 | 4 | 4 | 1 | 2 | 14 | 2 | 1 | 17 |
+
+**Desempate.** No total /35, a primeira regra é a maior Dor, porque reflete a prova de demanda. A segunda é o maior Alcance. Pela primeira regra, a construtora (Dor 5) fica à frente de plástico e materiais de construção (Dor 4), todos com 27. Na nota-base /25, construtora e metalúrgica empatam em 21. A construtora fica à frente pela Dor (5 × 4), e a ordem bate com a esperada pelo crítico (1º Móveis 22, 2º Construtora 21, 3º Metalúrgica 21). Quando entra a Concorrência local, a construtora cai para 3º no total /35 por causa do Sienge GO.
+
+**Evidência por nota nas duas colunas novas** (o que não tem link é [HIPÓTESE]):
+
+| Segmento | Concorrência local | Decide/paga |
+|---|---|---|
+| Móveis | **3.** ERPs genéricos e capturadores de XML (Qive, SIEG: `2026-11-28.../02`). Não achei produto vertical de compras e follow-up para fábrica de móveis PME, mas não fiz busca dedicada [HIPÓTESE]. | **4.** Dono ou família, local. Desconto de 1 porque decisões familiares envolvem mais de um sócio [HIPÓTESE]. |
+| Metalúrgica | **3.** Mesmo quadro de ERP genérico. Remessa e retorno de industrialização costuma ficar no ERP ou na planilha [HIPÓTESE]. | **4.** Dono ou gerente industrial. |
+| Construtora | **2.** O Sienge GO mira a construtora pequena com Compras e conferência de entrega. Construcompras e DGenny estão na cotação (`03-concorrencia.md`). | **4.** Dono ou engenheiro-sócio. |
+| Plástico | **3.** Igual à metalúrgica [HIPÓTESE]. | **4.** |
+| Materiais de construção | **2.** ERPs de varejo de material de construção com entrada de XML [HIPÓTESE]. | **5.** Dono único, em 69,5% das lojas com até 4 funcionários. |
+| Contabilidade (canal) | **3.** Já tem Qive, SIEG e Jettax para XML, mas não BPO operado por terceiro na região [HIPÓTESE]. | **3.** O contador recomenda e a empresa paga: dois decisores. |
+| Distribuidoras | **2.** ERP robusto e time interno [HIPÓTESE]. | **3.** Diretoria. |
+| Transportadoras | **2.** TMS com CT-e [HIPÓTESE]. | **4.** |
+| Contabilidade como cliente direto | **1.** Qive, SIEG e Jettax já ocupam o nicho (`2026-11-28.../02`). | **4.** |
+| Oficinas | **2.** Softwares verticais de oficina [HIPÓTESE]. | **5.** |
+| Restaurantes | **2.** Sistemas de PDV e gestão de food service [HIPÓTESE]. | **5.** |
+| Supermercados | **1.** As redes têm ERP e centro de distribuição. | **2.** Diretoria. |
+| Clínicas | **2.** Sistemas de gestão de clínica e TISS [HIPÓTESE]. | **3.** |
+| Agro e cooperativas | **2.** ERP corporativo [HIPÓTESE]. | **1.** Diretoria e conselho. |
 
 As notas são julgamento do analista sobre as evidências acima. Elas não substituem entrevistas.
 
 ### Top 3 justificado
 
-1. **Construtoras e incorporadoras PME: 23.** É o único segmento com **evidência local direta**: uma vaga real em SBS descreve, tarefa por tarefa, o que o `comprador/` já faz (pedido × NF-e × recebimento, follow-up). Tem entidade organizada (Sinduscon Joinville, ~1.500 empresas representadas) e decisor acessível (dono ou engenheiro). O erro custa caro e é visível (material pago e não entregue, obra parada). **Por que ganha:** é aderência 5 com prova de demanda já em mãos.
-2. **Metalúrgicas, usinagem e caldeiraria: 21.** É o maior contingente industrial de Joinville, com follow-up crítico (atraso de fornecedor para a máquina) e uma dor fiscal específica (remessa e retorno de industrialização) que nenhum capturador de XML resolve sozinho [HIPÓTESE a validar]. Tem feira-âncora (Intermach 2027) e núcleos de associação. Desempata com o móvel pela **capacidade de pagar** (não está sob o tarifaço dos EUA da mesma forma) [HIPÓTESE].
-3. **Indústria de móveis do polo de SBS: 21.** É o segmento de **alcance máximo**: são ~200 fábricas na cidade do fundador, rede de confiança local e grupos já organizados pelo Sebrae (IG). A capacidade de pagar é o ponto fraco por causa do tarifaço. Daí a sinergia com o `motor/` (Europa-Ready): uma conversa só para a mesma empresa ("diversificar mercado + cortar custo administrativo") [HIPÓTESE].
+1. **Indústria de móveis do polo de SBS: 29/35 (base 22).** É o segmento de **alcance máximo**: são ~200 fábricas na cidade do fundador, com rede de confiança local e grupos já organizados pelo Sebrae (IG). A **aderência é a maior**: o exemplo do `comprador/` já é uma fábrica de móveis, e a rotina de fábrica (insumo, pedido, NF-e, recebimento, follow-up) roda sem módulo novo. As visitas são as mesmas do Europa-Ready (`motor/`), então o custo de venda marginal fica perto de zero [HIPÓTESE]. O ponto fraco é a capacidade de pagar, pressionada pelo tarifaço dos EUA (62% das vendas). O argumento de venda deve ser "cortar custo administrativo", não "investir".
+2. **Metalúrgicas, usinagem e caldeiraria: 28/35 (base 21).** É o maior contingente industrial de Joinville, com follow-up crítico (atraso de fornecedor para a máquina) e a dor de remessa e retorno de industrialização [HIPÓTESE a validar]. A concorrência é menos direta que na construção, e a capacidade de pagar é melhor que a do móvel [HIPÓTESE]. **Ressalva de alcance:** o mercado fica em Joinville (longe de SBS), a feira-âncora só acontece em jul/2027 e o sindicato patronal não foi identificado com certeza. Ficou em 2º na nota, mas o momento de entrar é decisão do `04-produto.md`. O crítico sugere depois do dia 45.
+3. **Construtoras e incorporadoras PME: 27/35 (base 21).** Tem a **maior Dor** e é o único segmento com evidência local direta: a vaga da construtora de SBS descreve, tarefa por tarefa, o que o `comprador/` faz. Mas caiu do 1º para o 3º lugar por três motivos: (a) **concorrência**, porque o Sienge GO disputa justamente a construtora pequena, com Compras e conferência de entrega; (b) **alcance**, porque não há entidade de construção no Planalto Norte; (c) **aderência**, porque precisa do módulo Obra e da foto do canteiro. É candidato a teste tático barato (resposta a vagas abertas), não a 1º segmento de ataque. A decisão de go-to-market é do `04`.
 
-**Leitura para o estrategista (sem invadir o escopo dele).** Os três primeiros têm o **mesmo fluxo central**: compra de material com pedido, NF-e de entrada, recebimento físico e follow-up de fornecedor. Um núcleo único ("pedido × NF × recebimento + follow-up") serve aos três. Só mudam os módulos e o vocabulário: "obra" em construtora; "remessa e retorno" em metalúrgica; "insumo e exportação" em móveis. **Contabilidade não entra como cliente, entra como canal** em todos os três.
+**Leitura para o estrategista (sem invadir o escopo dele).** Os três primeiros têm o **mesmo fluxo central**: compra de material com pedido, NF-e de entrada, recebimento físico e follow-up de fornecedor. Um núcleo único ("pedido × NF × recebimento + follow-up") serve aos três. Só mudam os módulos e o vocabulário: "insumo e exportação" em móveis (sem módulo novo); "remessa e retorno" em metalúrgica; "obra" em construtora (módulo v0.2). **Contabilidade não entra como cliente, entra como canal** em todos os três.
 
 ---
 
@@ -186,6 +216,7 @@ As notas são julgamento do analista sobre as evidências acima. Elas não subst
 - NSC, feira de móveis de Rio Negrinho: https://www.nsctotal.com.br/?p=2411047
 - NSC, nova loja de supermercado em SBS: https://www.nsctotal.com.br/?p=7789461
 - CBIC / Sinduscon Joinville: https://cbic.org.br/sinduscon-joinville-reune-250-convidados-para-posse-da-nova-diretoria/ · https://cbic.org.br/sinduscon-joinville-elege-nova-diretoria/ · https://cbic.org.br/sinduscon-joinville-realiza-rodada-de-negocios-no-dia-22-de-novembro/ · https://cbic.org.br/sinduscon-joinville-realiza-1a-feira-de-emprego-da-construcao-civil/
+- Sienge GO para construtora pequena (material do fornecedor): https://sienge.com.br/blog/funcionario-digital-sienge-go/ · https://sienge.com.br/blog/erp-para-pequenas-construtoras/ · https://sienge.com.br/sienge-construcompras/
 - Sienge, dores do comprador de obra (viés de fornecedor): https://sienge.com.br/blog/como-integrar-construcompras-e-sienge/ · https://sienge.com.br/blog/fluxograma-do-processo-de-compras/
 - NSC, indústria de Joinville (6º do país em trabalhadores; setores líderes): https://www.nsctotal.com.br/?p=6943600 · https://www.nsctotal.com.br/?p=5341471
 - Joinville Cidade em Dados 2025: https://www.joinville.sc.gov.br/wp-content/uploads/2025/12/Joinville-Cidade-em-Dados-2025-–-Desenvolvimento-Economico.pdf
