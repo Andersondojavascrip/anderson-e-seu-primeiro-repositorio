@@ -433,8 +433,9 @@ export const ROTULO_STATUS = Object.freeze({
  * @property {string[]} pedidos          Pedido.numero dos pedidos atendidos (sem repetir)
  * @property {'ok'|'com_divergencia'|'duplicada'} situacao
  *           duplicada = esta ocorrência foi ignorada por NOTA_DUPLICADA; com_divergencia = há
- *           divergência de severidade ≠ 'info' com chaveNfe === chave (logo, não conta as
- *           agregadas); senão ok. A 1ª ocorrência de uma nota duplicada NÃO vira 'duplicada'.
+ *           divergência de severidade ≠ 'info' com arquivo === este arquivo (logo, não conta as
+ *           agregadas, que têm arquivo null); senão ok. A NOTA_DUPLICADA tem o arquivo da cópia
+ *           ignorada, então a 1ª ocorrência continua 'ok' (se não tiver outras divergências).
  */
 
 /**
