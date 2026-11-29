@@ -77,12 +77,12 @@ export const ACAO_SUGERIDA = Object.freeze({
   QUANTIDADE_MAIOR: 'Confira se o excedente foi combinado; se não, devolva ou peça abatimento.',
   QUANTIDADE_MENOR: 'Confirme com o fornecedor quando chega o saldo que falta.',
   PEDIDO_NAO_ENCONTRADO: 'Confira o número do pedido com o fornecedor e corrija a planilha se foi erro de digitação.',
-  DESTINATARIO_DIFERENTE: 'Confira se a nota foi emitida para o CNPJ certo da fábrica antes de lançar.',
+  DESTINATARIO_DIFERENTE: 'Confira se a nota foi emitida para o CNPJ certo da empresa antes de lançar.',
   RECEBIDO_MENOR: 'Pague só o que chegou: peça ao fornecedor o complemento ou o abatimento da falta.',
   RECEBIDO_MAIOR: 'Reconte; se confirmar, avise o fornecedor do excedente.',
   RECEBIMENTO_SEM_NOTA: 'Coloque o XML dessa nota na pasta xml/ ou corrija a linha em recebimentos.csv.',
   UNIDADE_DIFERENTE: 'Confira se a unidade da nota (ex.: caixa × unidade) é a mesma do pedido antes de comparar quantidades.',
-  PEDIDO_SEM_NOTA_VENCIDO: 'Cobre o fornecedor: a mensagem pronta está na seção Cobranças.',
+  PEDIDO_SEM_NOTA_VENCIDO: 'Fale com o fornecedor: a mensagem pronta está na seção Acompanhamento de pedidos.',
   VINCULO_PROVAVEL: 'Confirme que a nota é deste pedido e peça ao fornecedor para informar o nº do pedido nas próximas notas.',
 });
 

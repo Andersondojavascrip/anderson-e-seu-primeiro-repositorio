@@ -16,7 +16,46 @@
 
 import { STATUS_COBRANCA, STATUS_QUE_COBRAM } from '../contratos.js';
 import { diasEntre, dataIsoValida, formatarDataBr } from '../comum/datas.js';
-import { celularWhatsapp } from '../comum/normalizar.js';
+import { celularWhatsapp, formatarCnpj } from '../comum/normalizar.js';
+
+/**
+ * Codifica para URL (wa.me / mailto) como encodeURIComponent, mas também ! ' ( ) *.
+ * Sem isso, um apóstrofo ("Caixa d'água", "D'Ávila") fica cru no link e o painel o rejeita.
+ */
+export function codificarUrl(s) {
+  return encodeURIComponent(s).replace(/[!'()*]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase());
+}
+
+/** Divergências da conferência que viram alerta para o operador antes de cobrar o pedido. */
+const TIPOS_QUE_ALERTAM = new Set(['FORNECEDOR_DIFERENTE', 'PEDIDO_CANCELADO']);
+
+/**
+ * Alertas para o OPERADOR (nunca entram no texto enviado), por número de pedido.
+ * @returns {Map<string, string[]>}
+ */
+function alertasPorPedido(conferencia) {
+  const notaPorChave = new Map((conferencia?.notas ?? []).map((n) => [n.chave, n]));
+  const mapa = new Map();
+  const vistos = new Set();
+  for (const d of conferencia?.divergencias ?? []) {
+    if (!TIPOS_QUE_ALERTAM.has(d.tipo) || !d.numeroPedido) continue;
+    const nota = d.chaveNfe ? notaPorChave.get(d.chaveNfe) : null;
+    const nf = d.numeroNota ? `a NF ${d.numeroNota}` : 'uma nota';
+    let alerta;
+    if (d.tipo === 'FORNECEDOR_DIFERENTE') {
+      const emit = nota?.emitenteCnpj ? `, emitida por ${formatarCnpj(nota.emitenteCnpj)}${nota.emitenteNome ? ` (${nota.emitenteNome})` : ''},` : ' de outro CNPJ';
+      alerta = `Atenção: ${nf}${emit} cita o pedido ${d.numeroPedido} (outro CNPJ, ex.: filial). Confira com o fornecedor antes de cobrar${d.id ? ` (ver ${d.id})` : ''}.`;
+    } else {
+      alerta = `Atenção: ${nf} faturou item cancelado do pedido ${d.numeroPedido}${d.itemSeq ? ` (item ${d.itemSeq})` : ''}. Confira antes de cobrar${d.id ? ` (ver ${d.id})` : ''}.`;
+    }
+    const k = `${d.numeroPedido}\u0000${alerta}`;
+    if (vistos.has(k)) continue;
+    vistos.add(k);
+    if (!mapa.has(d.numeroPedido)) mapa.set(d.numeroPedido, []);
+    mapa.get(d.numeroPedido).push(alerta);
+  }
+  return mapa;
+}
 
 /** Acima deste atraso (dias corridos) a mensagem fica mais firme e pede plano de entrega. */
 export const LIMITE_TOM_FIRME = 7;
@@ -69,6 +108,7 @@ export function classificarPedidos(dados, conferencia, opcoes) {
   const avisos = [];
 
   const fornecedorPorCnpj = new Map(dados.fornecedores.map((f) => [f.cnpj, f]));
+  const alertas = alertasPorPedido(conferencia);
   const resultadoPorItem = new Map();
   for (const r of conferencia?.resultados ?? []) resultadoPorItem.set(`${r.numeroPedido}\u0000${r.itemSeq}`, r);
 
@@ -131,6 +171,7 @@ export function classificarPedidos(dados, conferencia, opcoes) {
       diasParaPrazo: prazoReferencia ? diasEntre(hoje, prazoReferencia) : null,
       valorPendente,
       itens,
+      alertas: alertas.get(pedido.numero) ?? [],
     };
   });
 
@@ -299,9 +340,9 @@ export function gerarMensagens(dados, classificacao) {
 
     const { numero: whatsapp, motivo } = numeroWhatsapp(fornecedor);
     const email = fornecedor?.email || null;
-    const linkWhatsapp = whatsapp ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(texto)}` : null;
+    const linkWhatsapp = whatsapp ? `https://wa.me/${whatsapp}?text=${codificarUrl(texto)}` : null;
     const linkEmail = email
-      ? `mailto:${email}?subject=${encodeURIComponent(assuntoEmail)}&body=${encodeURIComponent(corpoEmail)}`
+      ? `mailto:${email}?subject=${codificarUrl(assuntoEmail)}&body=${codificarUrl(corpoEmail)}`
       : null;
 
     if (fornecedor) {
@@ -334,6 +375,7 @@ export function gerarMensagens(dados, classificacao) {
       assuntoEmail,
       corpoEmail,
       linkEmail,
+      alertas: pedidos.flatMap((p) => p.alertas ?? []),
     });
   }
 

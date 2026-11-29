@@ -1,7 +1,7 @@
 {
   "name": "comprador-assistente",
   "version": "0.1.0",
-  "description": "Comprador Assistente (Sem Filtro Export): confere pedido de compra × NF-e, lista cobranças de fornecedores com mensagem pronta e gera um painel HTML.",
+  "description": "Comprador Assistente (Sem Filtro Compras): confere pedido de compra × NF-e, acompanha prazos de entrega com mensagem pronta por fornecedor e gera um painel HTML.",
   "private": true,
   "type": "module",
   "bin": {

@@ -28,6 +28,10 @@ export const AVISO_LIMITE_NFE =
   'A leitura dos XMLs não confere a assinatura digital nem consulta a SEFAZ: ' +
   'confirme no portal da SEFAZ (ou no seu ERP) se cada nota está autorizada e não foi cancelada.';
 
+/** Frase fixa do aviso de "0 notas lidas" (pasta ausente, vazia ou só com arquivos ruins). */
+export const AVISO_SEM_NOTAS =
+  "Os pedidos aparecem como 'sem nota', mas podem já ter sido entregues — NÃO envie cobranças antes de juntar os XMLs das notas recebidas nessa pasta.";
+
 const parser = new XMLParser({
   ignoreAttributes: false,
   attributeNamePrefix: '@_',
@@ -95,6 +99,48 @@ function nomeRaiz(doc) {
   return Object.keys(doc).find((k) => !k.startsWith('?') && !k.startsWith('#')) ?? null;
 }
 
+/** "na linha 3, coluna 7" (o que houver). */
+function ondeErro(e) {
+  if (e?.line == null) return 'em posição desconhecida';
+  return `na linha ${e.line}${e.col != null ? `, coluna ${e.col}` : ''}`;
+}
+
+/**
+ * Traduz a mensagem do XMLValidator (fast-xml-parser, em inglês) para português simples.
+ * Mensagem desconhecida → texto genérico (o original vai entre colchetes, para suporte).
+ * @param {string|undefined} msg
+ * @returns {string}
+ */
+export function traduzirErroXml(msg) {
+  const m = String(msg ?? '');
+  const regras = [
+    [/^Expected closing tag '([^']*)' \(opened in line (\d+)(?:, col (\d+))?\) instead of closing tag '([^']*)'/, (r) => `tag <${r[1]}> (aberta na linha ${r[2]}) não foi fechada antes de </${r[4]}>`],
+    [/^Unclosed tag '([^']*)'/, (r) => `tag <${r[1]}> não fechada (o arquivo parece cortado no meio)`],
+    [/^Closing tag '([^']*)' doesn't have proper closing/, (r) => `fechamento </${r[1]}> incompleto (falta o ">")`],
+    [/^Closing tag '([^']*)' can't have attributes/, (r) => `fechamento </${r[1]}> não pode ter atributos`],
+    [/^Closing tag '([^']*)' has not been opened/, (r) => `fechamento </${r[1]}> sem a tag de abertura correspondente`],
+    [/^Tag '([^']*)' is an invalid name/, (r) => `nome de tag inválido: <${r[1]}>`],
+    [/^Attribute '([^']*)' is without value/, (r) => `atributo "${r[1]}" sem valor entre aspas`],
+    [/^Attribute '([^']*)' is repeated/, (r) => `atributo "${r[1]}" repetido na mesma tag`],
+    [/^Attribute '([^']*)' is an invalid name/, (r) => `nome de atributo inválido: "${r[1]}"`],
+    [/^Attribute '([^']*)' has no space in starting/, (r) => `falta espaço antes do atributo "${r[1]}"`],
+    [/^Boolean attribute '([^']*)' is not allowed/, (r) => `atributo "${r[1]}" sem valor`],
+    [/^Multiple possible root nodes found/, () => 'há mais de um elemento principal (o arquivo pode ter duas notas coladas ou lixo no final)'],
+    [/^Start tag expected/, () => 'o arquivo não começa com uma tag XML'],
+    [/^Extra text at the end/, () => 'há texto sobrando depois do fim do XML'],
+    [/^XML declaration allowed only at the start/, () => 'a declaração <?xml ...?> só pode aparecer no início do arquivo'],
+    [/^char '(.)' is not expected/, (r) => `caractere "${r[1]}" inesperado (se for "&" no texto, deveria estar escrito "&amp;")`],
+    [/^Invalid '\[ *\]' found/, () => 'sequência "[ ]" inválida'],
+    [/^Invalid space after '<'/, () => 'espaço inválido depois de "<"'],
+    [/^Invalid tag|^Tags are not closed|is not closed/i, () => 'tag aberta e não fechada'],
+  ];
+  for (const [re, fn] of regras) {
+    const r = re.exec(m);
+    if (r) return fn(r);
+  }
+  return `estrutura XML inválida${m ? ` [detalhe técnico: ${m}]` : ''}`;
+}
+
 // ---------------------------------------------------------------------------
 // lerNfe
 
@@ -118,13 +164,13 @@ export function lerNfe(xmlTexto, nomeArquivo) {
   const val = XMLValidator.validate(xmlTexto);
   if (val !== true) {
     const e = val.err ?? {};
-    throw new ErroNfe(arquivo, `XML malformado na linha ${e.line ?? '?'}: ${e.msg ?? 'erro de estrutura'} (o arquivo pode estar corrompido ou incompleto)`);
+    throw new ErroNfe(arquivo, `XML malformado ${ondeErro(e)} — ${traduzirErroXml(e.msg)} (o arquivo pode estar corrompido, incompleto ou ter sido editado à mão)`);
   }
   let doc;
   try {
     doc = parser.parse(xmlTexto);
   } catch (e) {
-    throw new ErroNfe(arquivo, `XML malformado: ${e.message}`);
+    throw new ErroNfe(arquivo, `XML malformado — ${traduzirErroXml(e?.message)} (o arquivo pode estar corrompido ou incompleto)`);
   }
 
   // 3. Raiz
@@ -321,7 +367,7 @@ export function lerPastaNfe(pasta) {
     existe = false;
   }
   if (!existe) {
-    avisos.push(`Pasta de XMLs não encontrada (${pasta}): nenhuma nota foi lida. Coloque os XMLs das NF-e recebidas em xml/.`);
+    avisos.push(`ATENÇÃO: pasta de XMLs não encontrada (${pasta}). ${AVISO_SEM_NOTAS}`);
     return { notas, erros, avisos };
   }
 
@@ -350,6 +396,11 @@ export function lerPastaNfe(pasta) {
         erros.push({ arquivo: rel, mensagem: `não foi possível ler o arquivo (${e?.message ?? e})` });
       }
     }
+  }
+  if (notas.length === 0) {
+    avisos.push(
+      `ATENÇÃO: nenhuma nota XML ${arquivos.length === 0 ? 'encontrada' : 'pôde ser lida'} em xml/${arquivos.length > 0 ? ` (${arquivos.length} arquivo(s) .xml com erro ou ignorado(s))` : ''}. ${AVISO_SEM_NOTAS}`,
+    );
   }
   if (homologacao.length > 0) {
     avisos.push(`${homologacao.length} nota(s) em ambiente de homologação (sem valor fiscal): ${homologacao.join(', ')}`);

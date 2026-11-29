@@ -13,7 +13,7 @@
 // =============================================================================
 
 /** Marca que assina as saídas (rodapé do painel, mensagens.md). */
-export const MARCA = 'Sem Filtro Export';
+export const MARCA = 'Sem Filtro Compras';
 
 /** Nome do produto (cabeçalho do painel e do resumo do CLI). */
 export const PRODUTO = 'Comprador Assistente';
@@ -485,6 +485,10 @@ export const ROTULO_STATUS = Object.freeze({
  * @property {number|null} diasParaPrazo   diasEntre(hoje, prazoReferencia); null se prazoReferencia null.
  * @property {number} valorPendente      Σ saldo × precoUnitario dos itens com saldo.
  * @property {ItemClassificado[]} itens  Todos os itens, na ordem de itemSeq.
+ * @property {string[]} alertas          Alertas ao OPERADOR (nunca vão para o fornecedor). 1 por divergência
+ *                                       FORNECEDOR_DIFERENTE ou PEDIDO_CANCELADO com numeroPedido === numero, ex.:
+ *                                       "NF 77 emitida por 99.200.002/0002-72 cita este pedido: confira com o
+ *                                       fornecedor antes de cobrar." [] se nenhum.
  */
 
 /**
@@ -517,7 +521,11 @@ export const ROTULO_STATUS = Object.freeze({
  * @property {string|null} email
  * @property {string} assuntoEmail       Ex.: "Pedidos PC-0001 e PC-0002 — previsão de entrega (Nome da Empresa)"
  * @property {string} corpoEmail         Texto puro (\n), pode ser = texto com assinatura completa
- * @property {string|null} linkEmail     `mailto:${email}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}` ou null
+ * @property {string|null} linkEmail     `mailto:${email}?subject=${codificar(assunto)}&body=${codificar(corpo)}` ou null
+ *                                       (codificar = encodeURIComponent + escape de ! ' ( ) * — o link não pode ter ' cru)
+ * @property {string[]} alertas          Alertas ao OPERADOR, FORA de `texto`/`corpoEmail` (não são enviados):
+ *                                       união sem repetição dos `alertas` dos pedidos desta mensagem, na ordem
+ *                                       dos pedidos. O painel e o mensagens.md mostram em destaque. [] se nenhum.
  */
 
 /**
@@ -544,7 +552,11 @@ export const ROTULO_STATUS = Object.freeze({
  * @param {Dados} dados
  * @param {ResultadoConferencia} conferencia
  * @param {ResultadoCobranca} cobranca
- * @param {{saida: string, hoje: string}} opcoes   saida = pasta absoluta (o CLI já criou)
+ * @param {{saida: string, hoje: string, avisos?: string[], errosXml?: {arquivo: string, mensagem: string}[]}} opcoes
+ *   saida = pasta absoluta (o CLI já criou).
+ *   avisos = avisos de leitura/NF-e/conferência/cobrança, sem repetição (o CLI junta); padrão [].
+ *   errosXml = lerPastaNfe().erros (XMLs que não foram lidos); padrão [].
+ *   O painel mostra os dois na seção "Avisos da leitura" (§7).
  * @returns {Promise<{arquivos: string[], avisos: string[]}>}  arquivos = caminhos ABSOLUTOS gravados,
  *   na ordem de ARQUIVOS_SAIDA. Formatos e colunas: ARQUITETURA.md §7.
  */
