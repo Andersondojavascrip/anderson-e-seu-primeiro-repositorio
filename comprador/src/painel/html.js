@@ -99,7 +99,7 @@ ${cartao(n.porSeveridade.alta, 'divergências graves', n.porSeveridade.alta ? 'c
 ${cartao(n.porSeveridade.media, 'divergências médias', n.porSeveridade.media ? 'c-ambar' : '')}
 ${cartao(n.atrasados, plural(n.atrasados, 'pedido atrasado', 'pedidos atrasados'), n.atrasados ? 'c-vermelho' : 'c-verde')}
 ${cartao(n.vencendo, 'vencendo em breve', n.vencendo ? 'c-ambar' : '')}
-${cartao(e(brl(n.valorEmDivergencia)), 'em divergência', n.valorEmDivergencia > 0 ? 'c-vermelho' : '', 'o que pode ser pago a mais')}
+${cartao(e(brl(n.valorEmDivergencia)), 'em divergência', n.valorEmDivergencia > 0 ? 'dinheiro c-vermelho' : 'dinheiro', 'o que pode ser pago a mais')}
 ${cartao(n.mensagens, plural(n.mensagens, 'mensagem pronta', 'mensagens prontas'), '', 'nada foi enviado')}
 </section>`;
 }
@@ -268,7 +268,8 @@ header .quando{margin:.15rem 0 0;color:var(--suave);font-size:.9rem}
 .frase.grave{border-left-color:var(--vermelho-b)}
 .cartoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
 .cartao{background:var(--papel);border:1px solid var(--borda);border-radius:12px;padding:12px;min-width:0}
-.cartao .num{font-size:2rem;font-weight:800;line-height:1.1}
+.cartao .num{font-size:2rem;font-weight:800;line-height:1.1;white-space:nowrap;overflow-wrap:normal}
+.cartao.dinheiro .num{font-size:1.45rem}
 .cartao .rot{font-weight:600}
 .cartao .det{color:var(--suave);font-size:.8rem;margin-top:2px}
 .c-vermelho{border-left:6px solid var(--vermelho-b)}.c-vermelho .num{color:var(--vermelho-t)}
@@ -300,7 +301,7 @@ h2 .cont{font-size:.85rem;background:var(--cinza-f);color:var(--cinza-t);border-
 .filtros button[aria-pressed="true"]{background:var(--texto);color:var(--papel);border-color:var(--texto)}
 .lista-div[data-ver="alta"] .div:not([data-sev="alta"]),.lista-div[data-ver="media"] .div:not([data-sev="media"]),
 .lista-div[data-ver="baixa"] .div:not([data-sev="baixa"]),.lista-div[data-ver="info"] .div:not([data-sev="info"]){display:none}
-.so-js{display:none}.js .so-js{display:flex}.js button.so-js{display:inline-flex}
+html:not(.js) .so-js{display:none!important}
 .msg-card{background:var(--papel);border:1px solid var(--borda);border-left:6px solid var(--ambar-b);border-radius:12px;padding:12px;margin:0 0 10px}
 .msg-card.st-atrasado{border-left-color:var(--vermelho-b)}
 .msg-card h3{margin:0;font-size:1.1rem}
@@ -325,7 +326,7 @@ footer{margin:28px 0 8px;padding-top:12px;border-top:1px solid var(--borda);colo
 footer strong{color:var(--texto)}
 a{color:var(--link)}
 :focus-visible{outline:3px solid var(--azul-b);outline-offset:2px}
-@media (max-width:420px){.cartao .num{font-size:1.7rem}header h1{font-size:1.3rem}}
+@media (max-width:420px){.cartao .num{font-size:1.7rem}.cartao.dinheiro .num{font-size:1.3rem}header h1{font-size:1.3rem}}
 @media print{:root{--fundo:#fff;--papel:#fff;--texto:#000;--suave:#333;--borda:#999;--vermelho-t:#7a0000;--ambar-t:#5a3a00;--verde-t:#0b4020;--azul-t:#0a3366;--cinza-t:#222}
 body{font-size:11pt}.pagina{max-width:none;padding:0}.so-js,.botoes{display:none!important}
 .rolagem{overflow:visible;border:0}table{min-width:0}.cartao,.div,.msg-card{break-inside:avoid}
