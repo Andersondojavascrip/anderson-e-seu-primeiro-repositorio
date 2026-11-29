@@ -306,7 +306,7 @@ export const ROTULO_STATUS = Object.freeze({
 /**
  * NF-e lida. Valores numéricos do XML (ponto decimal) já convertidos para number.
  * @typedef {Object} NotaFiscal
- * @property {string} arquivo            Caminho RELATIVO à pasta xml/ ("2026-11/nf-1201.xml"), para mensagens.
+ * @property {string} arquivo            Caminho RELATIVO à pasta xml/, sempre com "/" ("2026-11/nf-1201.xml"). lerNfe usa nomeArquivo como veio.
  * @property {string} chave              44 caracteres: infNFe/@Id sem o prefixo "NFe".
  * @property {boolean} chaveDvValido     chaveNfeDvValido(chave). false → aviso (não impede).
  * @property {string} numero             ide/nNF sem zeros à esquerda ("1201")
@@ -373,9 +373,10 @@ export const ROTULO_STATUS = Object.freeze({
  * @property {string|null} fornecedorNome
  * @property {string|null} numeroPedido  Pedido.numero (como escrito na planilha)
  * @property {number|null} itemSeq
- * @property {string|null} chaveNfe
- * @property {string|null} numeroNota
- * @property {string|null} arquivo       NotaFiscal.arquivo
+ * @property {string|null} chaveNfe      null nos tipos AGREGADOS por item de pedido (QUANTIDADE_MAIOR,
+ *                                      QUANTIDADE_MENOR, PEDIDO_SEM_NOTA_VENCIDO): a mensagem cita as notas.
+ * @property {string|null} numeroNota    idem
+ * @property {string|null} arquivo       NotaFiscal.arquivo (idem)
  * @property {number|null} nItemNota
  * @property {string|null} codigoItem    codigoItem do pedido; sem vínculo → cProd da nota
  * @property {string|null} descricao
@@ -431,8 +432,9 @@ export const ROTULO_STATUS = Object.freeze({
  * @property {number} itensVinculados    Nº de itens ligados a pedido
  * @property {string[]} pedidos          Pedido.numero dos pedidos atendidos (sem repetir)
  * @property {'ok'|'com_divergencia'|'duplicada'} situacao
- *           duplicada = ignorada por NOTA_DUPLICADA; com_divergencia = tem divergência
- *           de severidade ≠ 'info' ligada à chave; senão ok.
+ *           duplicada = esta ocorrência foi ignorada por NOTA_DUPLICADA; com_divergencia = há
+ *           divergência de severidade ≠ 'info' com chaveNfe === chave (logo, não conta as
+ *           agregadas); senão ok. A 1ª ocorrência de uma nota duplicada NÃO vira 'duplicada'.
  */
 
 /**
