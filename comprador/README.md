@@ -62,7 +62,7 @@ Abra `saida/fabrica-exemplo-moveis/painel.html` no navegador. O exemplo tem 6 no
 - **Não substitui o contador nem o ERP.** Não escritura, não apura imposto, não faz manifestação do destinatário.
 - **Não paga nada.** A decisão e o clique de pagamento são sempre da empresa.
 - O vínculo "provável" (por código ou descrição parecida) precisa de olho humano.
-- As mensagens tratam **só de prazo de entrega e envio do XML**, nunca de boleto ou dívida. Antes de qualquer envio automático pela API do WhatsApp, confirme a política com um provedor oficial (BSP).
+- As mensagens tratam **só de prazo de entrega** (data, saldo e plano de entrega), nunca de boleto ou dívida. Antes de qualquer envio automático pela API do WhatsApp, confirme a política com um provedor oficial (BSP).
 - Os dados ficam no computador de quem roda. Trate-os conforme a LGPD e o contrato com o cliente.
 
 ## 6. Para quem for mexer no código

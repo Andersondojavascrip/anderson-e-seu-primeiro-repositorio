@@ -2,7 +2,7 @@
 
 - **Slug:** 2026-11-29-comprador-v01
 - **Pedido original:** "Agora pode criar o sistema depois do de móveis" (Ideia 2 do ranking: Comprador assistente, plano B vendido às mesmas fábricas)
-- **Status:** em execução
+- **Status:** entregue
 - **Base:** missoes/2026-11-28-advogado-do-diabo-ideias/ENTREGA.md (Ideia 2), padrões de código de `motor/`
 
 ## Objetivo final
