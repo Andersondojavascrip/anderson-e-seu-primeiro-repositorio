@@ -1,0 +1,17 @@
+{
+  "nome": "Nome da sua empresa",
+  "cidade": "Sua cidade",
+  "uf": "SP",
+  "cnpj": "",
+  "comprador": {
+    "nome": "Seu nome",
+    "cargo": "Comprador(a)",
+    "email": "compras@suaempresa.example",
+    "telefone": ""
+  },
+  "assinatura": "{comprador}\n{cargo} — {fabrica}",
+  "toleranciaPrecoPct": 2,
+  "toleranciaQuantidadePct": 0,
+  "diasVenceEmBreve": 3,
+  "saudacao": "Olá, {contato}, tudo bem?"
+}

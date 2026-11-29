@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- EXEMPLO FICTICIO: empresas, CNPJs e chave inventados; ambiente de homologacao; sem assinatura digital. -->
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00">
+  <NFe xmlns="http://www.portalfiscal.inf.br/nfe">
+    <infNFe versao="4.00" Id="NFe42261199100001000175550010000012011100000017">
+      <ide>
+        <cUF>42</cUF>
+        <cNF>10000001</cNF>
+        <natOp>VENDA DE MERCADORIA</natOp>
+        <mod>55</mod>
+        <serie>1</serie>
+        <nNF>1201</nNF>
+        <dhEmi>2026-11-18T09:15:00-03:00</dhEmi>
+        <dhSaiEnt>2026-11-18T09:15:00-03:00</dhSaiEnt>
+        <tpNF>1</tpNF>
+        <idDest>1</idDest>
+        <cMunFG>4215802</cMunFG>
+        <tpImp>1</tpImp>
+        <tpEmis>1</tpEmis>
+        <cDV>7</cDV>
+        <tpAmb>2</tpAmb>
+        <finNFe>1</finNFe>
+        <indFinal>0</indFinal>
+        <indPres>9</indPres>
+        <procEmi>0</procEmi>
+        <verProc>EXEMPLO-FICTICIO 1.0</verProc>
+      </ide>
+      <emit>
+        <CNPJ>99100001000175</CNPJ>
+        <xNome>SERRARIA PINHEIRO ALTO LTDA (FICTICIA)</xNome>
+        <xFant>SERRARIA PINHEIRO ALTO</xFant>
+        <enderEmit>
+          <xLgr>RUA EXEMPLO</xLgr>
+          <nro>100</nro>
+          <xBairro>DISTRITO INDUSTRIAL</xBairro>
+          <cMun>4215802</cMun>
+          <xMun>SAO BENTO DO SUL</xMun>
+          <UF>SC</UF>
+          <CEP>89280000</CEP>
+          <cPais>1058</cPais>
+          <xPais>BRASIL</xPais>
+        </enderEmit>
+        <IE>ISENTO</IE>
+        <CRT>1</CRT>
+      </emit>
+      <dest>
+        <CNPJ>99000000000159</CNPJ>
+        <xNome>NF-E EMITIDA EM AMBIENTE DE HOMOLOGACAO - SEM VALOR FISCAL</xNome>
+        <enderDest>
+          <xLgr>RUA DA FABRICA EXEMPLO</xLgr>
+          <nro>1</nro>
+          <xBairro>CENTRO</xBairro>
+          <cMun>4215802</cMun>
+          <xMun>SAO BENTO DO SUL</xMun>
+          <UF>SC</UF>
+          <CEP>89280000</CEP>
+          <cPais>1058</cPais>
+          <xPais>BRASIL</xPais>
+        </enderDest>
+        <indIEDest>9</indIEDest>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>PIN-2510</cProd>
+          <cEAN>SEM GTIN</cEAN>
+          <xProd>PINUS SERRADO SECO 2,5X10X300CM</xProd>
+          <NCM>44071100</NCM>
+          <CFOP>5101</CFOP>
+          <uCom>M3</uCom>
+          <qCom>12.0000</qCom>
+          <vUnCom>1450.00</vUnCom>
+          <vProd>17400.00</vProd>
+          <cEANTrib>SEM GTIN</cEANTrib>
+          <uTrib>M3</uTrib>
+          <qTrib>12.0000</qTrib>
+          <vUnTrib>1450.00</vUnTrib>
+          <indTot>1</indTot>
+          <xPed>PC-2026-101</xPed>
+          <nItemPed>1</nItemPed>
+        </prod>
+        <imposto>
+          <ICMS>
+            <ICMSSN102>
+              <orig>0</orig>
+              <CSOSN>102</CSOSN>
+            </ICMSSN102>
+          </ICMS>
+          <PIS>
+            <PISNT>
+              <CST>07</CST>
+            </PISNT>
+          </PIS>
+          <COFINS>
+            <COFINSNT>
+              <CST>07</CST>
+            </COFINSNT>
+          </COFINS>
+        </imposto>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>EUC-2510</cProd>
+          <cEAN>SEM GTIN</cEAN>
+          <xProd>EUCALIPTO SERRADO SECO 2,5X10X300CM</xProd>
+          <NCM>44079990</NCM>
+          <CFOP>5101</CFOP>
+          <uCom>M3</uCom>
+          <qCom>8.0000</qCom>
+          <vUnCom>1800.00</vUnCom>
+          <vProd>14400.00</vProd>
+          <cEANTrib>SEM GTIN</cEANTrib>
+          <uTrib>M3</uTrib>
+          <qTrib>8.0000</qTrib>
+          <vUnTrib>1800.00</vUnTrib>
+          <indTot>1</indTot>
+          <xPed>PC-2026-101</xPed>
+          <nItemPed>2</nItemPed>
+        </prod>
+        <imposto>
+          <ICMS>
+            <ICMSSN102>
+              <orig>0</orig>
+              <CSOSN>102</CSOSN>
+            </ICMSSN102>
+          </ICMS>
+          <PIS>
+            <PISNT>
+              <CST>07</CST>
+            </PISNT>
+          </PIS>
+          <COFINS>
+            <COFINSNT>
+              <CST>07</CST>
+            </COFINSNT>
+          </COFINS>
+        </imposto>
+      </det>
+      <total>
+        <ICMSTot>
+          <vBC>0.00</vBC>
+          <vICMS>0.00</vICMS>
+          <vICMSDeson>0.00</vICMSDeson>
+          <vFCP>0.00</vFCP>
+          <vBCST>0.00</vBCST>
+          <vST>0.00</vST>
+          <vFCPST>0.00</vFCPST>
+          <vFCPSTRet>0.00</vFCPSTRet>
+          <vProd>31800.00</vProd>
+          <vFrete>0.00</vFrete>
+          <vSeg>0.00</vSeg>
+          <vDesc>0.00</vDesc>
+          <vII>0.00</vII>
+          <vIPI>0.00</vIPI>
+          <vIPIDevol>0.00</vIPIDevol>
+          <vPIS>0.00</vPIS>
+          <vCOFINS>0.00</vCOFINS>
+          <vOutro>0.00</vOutro>
+          <vNF>31800.00</vNF>
+        </ICMSTot>
+      </total>
+      <transp>
+        <modFrete>0</modFrete>
+      </transp>
+      <pag>
+        <detPag>
+          <tPag>15</tPag>
+          <vPag>31800.00</vPag>
+        </detPag>
+      </pag>
+      <infAdic>
+        <infCpl>EXEMPLO FICTICIO PARA TESTE DO COMPRADOR ASSISTENTE - SEM VALOR FISCAL.</infCpl>
+      </infAdic>
+    </infNFe>
+  </NFe>
+  <protNFe versao="4.00">
+    <infProt>
+      <tpAmb>2</tpAmb>
+      <verAplic>EXEMPLO</verAplic>
+      <chNFe>42261199100001000175550010000012011100000017</chNFe>
+      <dhRecbto>2026-11-18T09:15:00-03:00</dhRecbto>
+      <nProt>900000000001201</nProt>
+      <digVal>RVhFTVBMTyBGSUNUSUNJTyBTRU0gVkFMT1I=</digVal>
+      <cStat>100</cStat>
+      <xMotivo>Autorizado o uso da NF-e</xMotivo>
+    </infProt>
+  </protNFe>
+</nfeProc>

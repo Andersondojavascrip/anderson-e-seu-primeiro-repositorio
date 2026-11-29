@@ -1,0 +1,4 @@
+chave_nfe;numero_nf;fornecedor_cnpj;codigo_item;quantidade_recebida;data_recebimento;observacao
+# OPCIONAL. Contagem física no recebimento. Identifique a nota pela chave de 44 dígitos OU por numero_nf + fornecedor_cnpj.;;;;;;
+# codigo_item = código do item como vem NA NOTA, ou o seu código interno do pedido.;;;;;;
+# ;1201;12.345.678/0001-95;MAT-001;98;27/11/2026;2 unidades avariadas

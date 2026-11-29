@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- EXEMPLO FICTICIO: empresas, CNPJs e chave inventados; ambiente de homologacao; sem assinatura digital. -->
+<NFe xmlns="http://www.portalfiscal.inf.br/nfe">
+  <infNFe versao="4.00" Id="NFe42261199300003000108550010000008801100000033">
+    <ide>
+      <cUF>42</cUF>
+      <cNF>10000003</cNF>
+      <natOp>VENDA DE MERCADORIA</natOp>
+      <mod>55</mod>
+      <serie>1</serie>
+      <nNF>880</nNF>
+      <dhEmi>2026-11-24T08:40:00-03:00</dhEmi>
+      <dhSaiEnt>2026-11-24T08:40:00-03:00</dhSaiEnt>
+      <tpNF>1</tpNF>
+      <idDest>1</idDest>
+      <cMunFG>4215802</cMunFG>
+      <tpImp>1</tpImp>
+      <tpEmis>1</tpEmis>
+      <cDV>3</cDV>
+      <tpAmb>2</tpAmb>
+      <finNFe>1</finNFe>
+      <indFinal>0</indFinal>
+      <indPres>9</indPres>
+      <procEmi>0</procEmi>
+      <verProc>EXEMPLO-FICTICIO 1.0</verProc>
+    </ide>
+    <emit>
+      <CNPJ>99300003000108</CNPJ>
+      <xNome>QUIMICA VERNIZ BOM LTDA (FICTICIA)</xNome>
+      <xFant>VERNIZ BOM</xFant>
+      <enderEmit>
+        <xLgr>RUA EXEMPLO</xLgr>
+        <nro>100</nro>
+        <xBairro>DISTRITO INDUSTRIAL</xBairro>
+        <cMun>4215802</cMun>
+        <xMun>SAO BENTO DO SUL</xMun>
+        <UF>SC</UF>
+        <CEP>89280000</CEP>
+        <cPais>1058</cPais>
+        <xPais>BRASIL</xPais>
+      </enderEmit>
+      <IE>ISENTO</IE>
+      <CRT>1</CRT>
+    </emit>
+    <dest>
+      <CNPJ>99000000000159</CNPJ>
+      <xNome>NF-E EMITIDA EM AMBIENTE DE HOMOLOGACAO - SEM VALOR FISCAL</xNome>
+      <enderDest>
+        <xLgr>RUA DA FABRICA EXEMPLO</xLgr>
+        <nro>1</nro>
+        <xBairro>CENTRO</xBairro>
+        <cMun>4215802</cMun>
+        <xMun>SAO BENTO DO SUL</xMun>
+        <UF>SC</UF>
+        <CEP>89280000</CEP>
+        <cPais>1058</cPais>
+        <xPais>BRASIL</xPais>
+      </enderDest>
+      <indIEDest>9</indIEDest>
+    </dest>
+    <det nItem="1">
+      <prod>
+        <cProd>COLA-PVA20</cProd>
+        <cEAN>SEM GTIN</cEAN>
+        <xProd>COLA PVA PARA MADEIRA BALDE 20KG</xProd>
+        <NCM>35069190</NCM>
+        <CFOP>5101</CFOP>
+        <uCom>KG</uCom>
+        <qCom>400.0000</qCom>
+        <vUnCom>9.80</vUnCom>
+        <vProd>3920.00</vProd>
+        <cEANTrib>SEM GTIN</cEANTrib>
+        <uTrib>KG</uTrib>
+        <qTrib>400.0000</qTrib>
+        <vUnTrib>9.80</vUnTrib>
+        <indTot>1</indTot>
+      </prod>
+      <imposto>
+        <ICMS>
+          <ICMSSN102>
+            <orig>0</orig>
+            <CSOSN>102</CSOSN>
+          </ICMSSN102>
+        </ICMS>
+        <PIS>
+          <PISNT>
+            <CST>07</CST>
+          </PISNT>
+        </PIS>
+        <COFINS>
+          <COFINSNT>
+            <CST>07</CST>
+          </COFINSNT>
+        </COFINS>
+      </imposto>
+    </det>
+    <det nItem="2">
+      <prod>
+        <cProd>VPU-F-3600</cProd>
+        <cEAN>SEM GTIN</cEAN>
+        <xProd>VERNIZ PU FOSCO</xProd>
+        <NCM>32089010</NCM>
+        <CFOP>5101</CFOP>
+        <uCom>LT</uCom>
+        <qCom>180.0000</qCom>
+        <vUnCom>38.50</vUnCom>
+        <vProd>6930.00</vProd>
+        <cEANTrib>SEM GTIN</cEANTrib>
+        <uTrib>LT</uTrib>
+        <qTrib>180.0000</qTrib>
+        <vUnTrib>38.50</vUnTrib>
+        <indTot>1</indTot>
+      </prod>
+      <imposto>
+        <ICMS>
+          <ICMSSN102>
+            <orig>0</orig>
+            <CSOSN>102</CSOSN>
+          </ICMSSN102>
+        </ICMS>
+        <PIS>
+          <PISNT>
+            <CST>07</CST>
+          </PISNT>
+        </PIS>
+        <COFINS>
+          <COFINSNT>
+            <CST>07</CST>
+          </COFINSNT>
+        </COFINS>
+      </imposto>
+    </det>
+    <total>
+      <ICMSTot>
+        <vBC>0.00</vBC>
+        <vICMS>0.00</vICMS>
+        <vICMSDeson>0.00</vICMSDeson>
+        <vFCP>0.00</vFCP>
+        <vBCST>0.00</vBCST>
+        <vST>0.00</vST>
+        <vFCPST>0.00</vFCPST>
+        <vFCPSTRet>0.00</vFCPSTRet>
+        <vProd>10850.00</vProd>
+        <vFrete>0.00</vFrete>
+        <vSeg>0.00</vSeg>
+        <vDesc>0.00</vDesc>
+        <vII>0.00</vII>
+        <vIPI>0.00</vIPI>
+        <vIPIDevol>0.00</vIPIDevol>
+        <vPIS>0.00</vPIS>
+        <vCOFINS>0.00</vCOFINS>
+        <vOutro>0.00</vOutro>
+        <vNF>10850.00</vNF>
+      </ICMSTot>
+    </total>
+    <transp>
+      <modFrete>0</modFrete>
+    </transp>
+    <pag>
+      <detPag>
+        <tPag>15</tPag>
+        <vPag>10850.00</vPag>
+      </detPag>
+    </pag>
+    <infAdic>
+      <infCpl>EXEMPLO FICTICIO PARA TESTE DO COMPRADOR ASSISTENTE - SEM VALOR FISCAL.</infCpl>
+    </infAdic>
+  </infNFe>
+</NFe>

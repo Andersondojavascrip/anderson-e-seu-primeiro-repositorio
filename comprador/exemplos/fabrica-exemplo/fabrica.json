@@ -1,0 +1,17 @@
+{
+  "nome": "Fábrica Exemplo Móveis",
+  "cidade": "São Bento do Sul",
+  "uf": "SC",
+  "cnpj": "99.000.000/0001-59",
+  "comprador": {
+    "nome": "Marta Exemplo",
+    "cargo": "Compradora",
+    "email": "compras@fabrica-exemplo.example",
+    "telefone": "(47) 3000-0000"
+  },
+  "assinatura": "{comprador}\n{cargo} — {fabrica}",
+  "toleranciaPrecoPct": 2,
+  "toleranciaQuantidadePct": 0,
+  "diasVenceEmBreve": 3,
+  "saudacao": "Olá, {contato}, tudo bem?"
+}

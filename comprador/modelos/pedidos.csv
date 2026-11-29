@@ -1,0 +1,5 @@
+numero_pedido;data_pedido;fornecedor_cnpj;fornecedor_nome;item_seq;codigo_item;codigo_fornecedor;descricao;unidade;quantidade;preco_unitario;prazo_entrega;status_manual;observacao
+# Linhas que começam com # são ignoradas. Apague estes exemplos e preencha 1 linha por ITEM do pedido.;;;;;;;;;;;;;
+# Obrigatórias: numero_pedido, data_pedido, fornecedor_cnpj, fornecedor_nome, item_seq, codigo_item, descricao, unidade, quantidade, preco_unitario, prazo_entrega.;;;;;;;;;;;;;
+# status_manual: deixe vazio, ou escreva cancelado / entregue. codigo_fornecedor (opcional) = código do item como vem na nota do fornecedor.;;;;;;;;;;;;;
+# PC-0001;25/11/2026;12.345.678/0001-95;Fornecedor Exemplo;1;MAT-001;ABC-10;Material exemplo;un;100;12,50;10/12/2026;;;

@@ -1,0 +1,14 @@
+numero_pedido;data_pedido;fornecedor_cnpj;fornecedor_nome;item_seq;codigo_item;codigo_fornecedor;descricao;unidade;quantidade;preco_unitario;prazo_entrega;status_manual;observacao
+PC-2026-101;03/11/2026;99.100.001/0001-75;Serraria Pinheiro Alto (fictícia);1;MP-0101;PIN-2510;Pinus serrado seco 2,5x10x300 cm;m³;12;1.450,00;20/11/2026;;
+PC-2026-101;03/11/2026;99.100.001/0001-75;Serraria Pinheiro Alto (fictícia);2;MP-0102;EUC-2510;Eucalipto serrado seco 2,5x10x300 cm;m³;8;1.800,00;20/11/2026;;
+PC-2026-102;05/11/2026;99.200.002/0001-91;Ferragens Modelo (fictícia);1;FE-0035;DOB-35;Dobradiça caneca 35 mm com amortecedor;un;2000;1,85;25/11/2026;;
+PC-2026-102;05/11/2026;99.200.002/0001-91;Ferragens Modelo (fictícia);2;FE-0450;COR-450;Corrediça telescópica 450 mm;par;500;14,90;25/11/2026;;
+PC-2026-102;05/11/2026;99.200.002/0001-91;Ferragens Modelo (fictícia);3;FE-0440;PAR-440;Parafuso chipboard 4x40 (caixa c/ 500);cx;100;22,00;25/11/2026;;
+PC-2026-103;10/11/2026;99.300.003/0001-08;Química Verniz Bom (fictícia);1;QU-0020;COLA-PVA20;Cola PVA para madeira (balde 20 kg);kg;400;9,80;24/11/2026;;
+PC-2026-103;10/11/2026;99.300.003/0001-08;Química Verniz Bom (fictícia);2;QU-0031;;Verniz PU fosco;L;200;38,50;24/11/2026;;
+PC-2026-104;12/11/2026;99.400.004/0001-24;Embalagens Caixa Forte (fictícia);1;EM-1206;CX-1206015;Caixa papelão onda dupla 120x60x15 cm;un;1000;6,40;10/12/2026;;entrega combinada em 2 lotes
+PC-2026-104;12/11/2026;99.400.004/0001-24;Embalagens Caixa Forte (fictícia);2;EM-0604;CX-604040;Caixa papelão onda simples 60x40x40 cm;un;500;4,10;10/12/2026;;
+PC-2026-105;10/11/2026;99.100.001/0001-75;Serraria Pinheiro Alto (fictícia);1;MP-0110;PIN-AP-2512;Tábua de pinus aparelhada 2,5x12x300 cm;m³;6;1.650,00;23/11/2026;;
+PC-2026-106;18/11/2026;99.200.002/0001-91;Ferragens Modelo (fictícia);1;FE-0128;PUX-128;Puxador alumínio 128 mm;un;800;7,20;01/12/2026;;
+PC-2026-107;20/11/2026;99.300.003/0001-08;Química Verniz Bom (fictícia);1;QU-0040;SEL-NC-18;Seladora nitrocelulose;L;100;24,00;15/12/2026;;
+PC-2026-108;01/11/2026;99.400.004/0001-24;Embalagens Caixa Forte (fictícia);1;EM-0090;CANT-50;Cantoneira de papelão 50x50 mm;un;2000;0,35;15/11/2026;cancelado;cancelado por troca de fornecedor

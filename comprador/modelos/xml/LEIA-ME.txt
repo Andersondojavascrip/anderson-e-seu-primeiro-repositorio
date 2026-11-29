@@ -1,0 +1,2 @@
+Coloque aqui os arquivos .xml das NF-e recebidas (pode criar subpastas, ex.: 2026-11/).
+Veja onde conseguir os XMLs em ../COMO-PREENCHER.md.
