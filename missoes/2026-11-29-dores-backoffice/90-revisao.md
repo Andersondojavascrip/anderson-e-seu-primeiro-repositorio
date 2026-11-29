@@ -1,102 +1,108 @@
-# 90 — Revisão do Controle de Qualidade (ciclo 1)
+# 90 — Revisão do Controle de Qualidade
 
-- **Revisor:** critico (QC) · **Data:** 29/11/2026
-- **Lido:** `00-plano.md`, `01-dores.md`, `02-segmentos.md`, `03-concorrencia.md`, `04-produto.md`, `../2026-11-28-advogado-do-diabo-ideias/ENTREGA.md`, `comprador/ARQUITETURA.md` (cabeçalho), `comprador/src/contratos.js` (MARCA).
-- **Executado:** `npm test` em `comprador/` deu **65 testes, 65 passam**. `node cli.js rodar exemplos/fabrica-exemplo --hoje 2026-11-29` roda as 5 etapas e gera `painel.html`, `divergencias.csv`, `cobrancas.csv` e `mensagens.md` (10 divergências e 3 mensagens). Contei os caracteres das 4 mensagens de WhatsApp do 04 com script: 335, 356, 330 e 367. **As contagens do 04 estão corretas.**
-- **Checagens na web (3):**
-  1. Fim da 6x1: a EC 141/2026 foi **promulgada em 16/10/2026**. A jornada cai para 42 h 60 dias depois e para 40 h 12 meses após essa primeira etapa ([Movimento Econômico](https://movimentoeconomico.com.br/trabalho/2026/10/16/congresso-promulga-emenda-do-fim-da-6x1-e-escala-5x2-comeca-em-60-dias/), [Canal Rural](https://www.canalrural.com.br/politica/congresso-promulga-fim-da-6x1-novas-regras-comecam-a-valer-em-60-dias/)).
-  2. A política do WhatsApp Business lista **"debt collection" como categoria de negócio proibida** ([business.whatsapp.com/policy](https://business.whatsapp.com/policy); [guia de violações da Meta](https://developers.facebook.com/documentation/business-messaging/whatsapp/policy-enforcement-violations)).
-  3. O **Sienge GO (Gestor Obras)** é vendido para **construtoras pequenas**, com módulos Financeiro, Compras e Engenharia, conferência de entregas, alerta de preço acima do pago e um "funcionário digital" ([Sienge, funcionário digital do GO](https://sienge.com.br/blog/funcionario-digital-sienge-go/), [Sienge, ERP para pequenas construtoras](https://sienge.com.br/blog/erp-para-pequenas-construtoras/)). A fonte é material do próprio fornecedor.
+- **Revisor:** critico (QC) · **Data:** 29/11/2026 · **Ciclos:** 2 (o 2º é o final)
+- **Lido no ciclo 2:** `01-dores.md`, `02-segmentos.md`, `03-concorrencia.md` e `04-produto.md`, versões corrigidas.
+- **Executado no ciclo 2:**
+  - `npm test` em `comprador/`: **147 testes, 147 passam, 0 falham**. Confere com o 04.
+  - Contagem de caracteres por script nas mensagens do 04: móveis 357, roteiro construtora 389, metalúrgica 373, contador 367. Todas conferem com o declarado e ficam abaixo de 450.
+  - Conferência das somas da tabela /35 do 02, linha a linha: **todas corretas**.
 
 ---
 
 ## Veredito
-**REPROVADO.** Quatro critérios ficam abaixo de 8 (C2, C4, C5 e C6), e C3 fica em 7.
+**APROVADO.** No ciclo 2, todas as notas ficaram em 8 ou mais.
 
-A pesquisa (01 e 03) é boa. A reprovação vem de três falhas: a escolha do 1º segmento, a conta de capacidade e as mensagens que afirmam clientes que não existem.
+Ficaram 4 pendências menores de coerência e 5 validações externas. Elas estão declaradas no fim deste arquivo e devem constar na ENTREGA.
 
 ---
 
-## Notas por critério
+## Ciclo 1 (resumo)
+
+**Veredito: REPROVADO.**
+
+| Critério | Nota |
+|---|---|
+| C1. Dores com fonte | 8 |
+| C2. Segmentos com critério | 6 |
+| C3. Concorrentes e gaps | 7 |
+| C4. Núcleo, módulos e v0.1 | 7 |
+| C5. Anúncios e mensagens | 6 |
+| C6. Coerência com a validação | 6 |
+
+**Problemas centrais:**
+1. **Construtora em 1º sem base.** O Sienge GO já disputa a construtora pequena, o Planalto Norte não tem entidade de construção e a aderência estava inflada.
+2. **Carga subestimada.** O 04 previa 6–10 h/mês por cliente, e a conta com as tarefas descritas dá 25–40 h. O teto de 5 mensais contradizia o teto de 28/11.
+3. **Clientes inventados nas mensagens.** Frases como "Trabalho com indústrias da região" e "Ajudo fábricas" falavam de clientes que não existem, e a prospecção era por WhatsApp frio.
+4. **Estado do código desatualizado no 04.**
+5. **Contradições entre agentes:** 6x1 e âncora CLT.
+
+Foram emitidas 15 correções obrigatórias: #1–#14 para os agentes e #15 para o Diretor.
+
+**Checagens na web do ciclo 1:**
+- EC 141/2026 promulgada em 16/10/2026: [Movimento Econômico](https://movimentoeconomico.com.br/trabalho/2026/10/16/congresso-promulga-emenda-do-fim-da-6x1-e-escala-5x2-comeca-em-60-dias/) e [Canal Rural](https://www.canalrural.com.br/politica/congresso-promulga-fim-da-6x1-novas-regras-comecam-a-valer-em-60-dias/).
+- "Debt collection" é categoria proibida na política do WhatsApp Business: [business.whatsapp.com/policy](https://business.whatsapp.com/policy).
+- Sienge GO para construtora pequena: [Sienge](https://sienge.com.br/blog/funcionario-digital-sienge-go/) e [Sienge](https://sienge.com.br/blog/erp-para-pequenas-construtoras/).
+
+---
+
+## Ciclo 2: verificação das correções
+
+| # | Arquivo | Correção | Status | Evidência |
+|---|---|---|---|---|
+| 1 | 02 | Aderência: construtora 4, móveis 5 | Feita | Tabela /35 e notas de mudança (linhas 125–129) |
+| 2 | 02 | Alcance da construtora 3; refazer ranking | Feita | Móveis 29, Metalúrgica 28, Construtora 27. Desempate escrito (Dor, depois Alcance) |
+| 3 | 02 | Colunas Concorrência local e Quem decide/paga | Feita | Critérios com escala de 1 a 5 e tabela de evidência por nota. A construtora leva Concorrência 2 por causa do Sienge GO |
+| 4 | 03 | Sienge GO com link; ajustar gap 2 e ameaças | Feita | Linha na categoria 3, leitura atualizada e "Exceção em construção" no gap 2 |
+| 5 | 03 | EC 141/2026 promulgada | Feita | Linha 113: 42 h em 60 dias, 40 h 12 meses depois |
+| 6 | 01 | 76% marcado; 15.022 descartado; contagem corrigida | Feita | Linha 26 com "[dado antigo... não usar como argumento central]". 15.022 riscado como "NÃO USAR". Lançamento = 5, e a nota * explica a vaga 1 |
+| 7 | 04 | Estado real do código; semana 1 = testar com XML real | Feita | "Estado verificado" com 147 testes; v0.1 marcada como "existe" |
+| 8 | 04 | Móveis em 1º, construtora tática, metalúrgica depois do dia 45 | Feita | "Ordem de ataque"; nota explícita sobre o descarte de 28/11 e o Sienge GO; teste de até 5 contatos com critério de parada |
+| 9 | 04 | Carga de 25–40 h, teto de 2 mensais, sem Ampliado, abatimento ou desconto | Feita | Tabela de horas por tarefa; teto ligado ao teto de 28/11; faixa acima de 250 só com operador júnior; regra de "nunca os dois" com contas |
+| 10 | 04 | Meta de 2 Raio-X; anúncios só depois do 1º Raio-X | Feita | Critério de validação e sequência de 30 dias |
+| 11 | 04 | Sem clientes inventados | Feita | Todas as peças dizem "Estou começando" ou "É um serviço novo". Remessa e retorno: "ainda não oferecemos" |
+| 12 | 04 | Tirar "quase sempre" e "Nenhum" | Feita | "Analisei trechos de 16 anúncios... Nas 5 vagas..."; "Não encontrei nenhum anunciando..." |
+| 13 | 04 | Número separado; sem WhatsApp frio | Feita | "Regras de WhatsApp (escritas, não opcionais)"; construtora vira roteiro de ligação ou e-mail |
+| 14 | 04 | Prazo do Raio-X e limite de responsabilidade | Feita | "a partir do recebimento dos XMLs e dos pedidos"; cláusula de limite no valor do mês, a validar com advogado |
+| 15 | ENTREGA (Diretor) | Âncora CLT única | **Pendente (integração)** | O 01, o 03 e o 04 já usam R$ 3.500–4.500. **O 02 ainda traz o fator 1,7–2× e "~R$ 4–5 mil/mês"** (linha 26, "Âncora de custo") |
+
+---
+
+## Notas por critério (ciclo 2)
 
 | Critério | Nota | Evidência |
 |---|---|---|
-| **C1. Cada dor tem fonte ou [HIPÓTESE]** | **8** | No 01, as 12 tarefas têm link ou [HIPÓTESE], há 16 vagas com URL e os custos dos erros dizem o status de cada evidência (ex.: "Exposição potencial, não perda confirmada"; "Dado antigo (2016)"). Três falhas: (a) "76% das PMEs não usam sistema de gestão (Gartner via Sebrae)" aparece sem data no 01 (linha 26), e o 04 faz dele o 1º argumento de defesa contra os ERPs ("Defesa contra os ERPs", item 1). O dado é antigo e não está marcado; (b) "15.022 vagas abertas ... em 69 empresas de Joinville" dá ~218 vagas por empresa, número implausível, citado sem ressalva além de "data não confirmada"; (c) na contagem "Lançar NF de entrada: 6", a vaga 15 entra pela conferência, não pelo lançamento, e a vaga 1 (Implantec) não está indexada. |
-| **C2. ≥ 8 segmentos com critério explícito** | **6** | São 13 segmentos, com escala de 1 a 5 definida, o que é bom. Mas a nota que define o 1º lugar não se sustenta: (a) **Aderência:** construtora leva 5 e móveis 4, embora o exemplo do `comprador/` seja uma fábrica de móveis (`ARQUITETURA.md`: "O exemplo ... é uma fábrica de móveis") e o próprio 04 diga que construtora precisa do módulo Obra (v0.2) e da foto do mestre no canteiro; (b) **Alcance:** construtora leva 4 sem entidade no Planalto Norte. O próprio 02 diz que o Sinduscon Joinville cobre "Araquari, Barra do Sul, Garuva, Itapoá, Joinville e São Francisco do Sul" e que não confirmou nenhum Sinduscon no Planalto Norte; (c) **não há critério de concorrência ou saturação**, que foi justamente o motivo do descarte da Ideia 6 na ENTREGA de 28/11 ("Sienge domina SC"); (d) o plano pede "quem decide/paga" como critério, e o 02 trocou por "Aderência" (quem decide aparece só como coluna, sem nota). Corrigindo só (a) e (b), construtora fica com 21 (5+5+4+3+4) e móveis com 22 (4+5+3+5+5): **o ranking se inverte**. |
-| **C3. Concorrentes reais com link e gap para PME** | **7** | O 03 é sólido: ERPs com preço e link, DGenny, Construcompras, PlayBPO, escada de ancoragem e 7 gaps com evidência. Duas falhas: (a) **o Sienge GO**, o produto da Sienge para construtora *pequena*, com Compras e conferência de entrega, não é analisado. O 03 só remete à pesquisa anterior (linha 48), e isso enfraquece o gap 2 justamente no segmento que o 04 põe em 1º; (b) a linha 112 diz que a promulgação do fim da 6x1 "não estava confirmada", o que contradiz o 01 ("A EC 141/2026 foi promulgada") e está desatualizado (promulgada em 16/10/2026). |
-| **C4. Núcleo comum + módulos + v0.1 sobre `comprador/` e `motor/`** | **7** | O núcleo N1–N5 é claro e amarrado às dores 1 a 4 do 01, e os módulos por segmento têm versão. Mas o **estado do código no 04 está errado hoje**: o 04 diz que "O `ARQUITETURA.md` ... **não existe**", que há "33 testes" e que `nfe`/`conferencia` ainda não estão prontos. Na verdade `comprador/ARQUITETURA.md` existe (28,7 KB), há 65 testes passando e o pipeline completo roda no exemplo. Com isso a semana 1 do plano ("construir `nfe.lerPastaNfe` + `conferencia.conferir`") está obsoleta, e o corte v0.1/v0.1b precisa ser refeito. A ponte com o `motor/` (o `dossie-lacunas.csv`) é vaga. |
-| **C5. Anúncios e mensagens prontos, sem promessa vazia nem dado inventado** | **6** | A estrutura está completa (gancho, dor, oferta e CTA, nos 3 segmentos e para o contador), os números têm fonte e as contagens de caracteres estão certas. Mas há **afirmações falsas para quem tem zero clientes**: o WhatsApp da metalúrgica diz "**Trabalho com indústrias da região** na parte de compras"; o de móveis diz "**Ajudo fábricas de móveis da cidade** na parte de compras"; e o discurso da metalúrgica diz que remessa e retorno está "**em desenvolvimento com os primeiros clientes**". O post de construtora no LinkedIn diz "Li 16 anúncios ... A vaga de assistente de compras é **quase sempre o mesmo pacote**", mas no 01 só 5 das 16 vagas são de compras, o follow-up aparece em 3 e o pacote completo só na Implantec, que não foi lida no anúncio. O post da metalúrgica afirma "**Nenhum** liga para o vendedor do fornecedor", quando o 03 só diz que não encontrou anúncio disso. Além disso, a mensagem (b) de construtoras é WhatsApp frio para o contato de uma vaga de emprego, com risco de política e de LGPD (ver correção 04-5). |
-| **C6. Coerência com o plano de validação (MVP mínimo + critério)** | **6** | O MVP mínimo, o critério passa/revisa/para e o encaixe com o checkpoint do dia 45 estão escritos, o que é bom. Mas: (a) **a carga de 6–10 h/mês por cliente não fecha** com as tarefas que o 04 põe no operador (detalhe abaixo); (b) o **teto de 5 mensais junto com o Europa-Ready** contradiz a ENTREGA de 28/11 ("no máximo 4 clientes de funil + 1 projeto por mês", que já era a capacidade inteira do fundador); (c) a meta de 30 dias (20+ conversas, 3 Raio-X pagos + 1 grátis, 8 contadores, anúncios e 3 posts, em dezembro) não cabe em 40% do tempo; (d) exigir "**2 segmentos ou mais**" no critério de passa força dispersão justamente quando o fundador tem 40% do tempo; (e) a volta da construtora, descartada em 28/11, se apoia em "construtora sem Sienge", sem tratar o Sienge GO. |
+| **C1. Cada dor tem fonte ou [HIPÓTESE]** | **9** | As 12 tarefas têm link ou [HIPÓTESE]. Os dados frágeis agora estão sinalizados: o 76% como antigo, o 15.022 como "NÃO USAR" e a vaga da Implantec como não indexada, com a contagem sem ela. Âncora e 6x1 estão alinhadas com o 03. Resta algo cosmético: a nota * foi inserida no meio da tabela de contagem, o que quebra a renderização das linhas seguintes em Markdown. E o item 2 de "O que isso mostra" ainda chama a vaga de compras de "pacote fixo", mais forte que a evidência. |
+| **C2. ≥ 8 segmentos com critério explícito** | **8** | São 13 segmentos e 7 critérios com escala definida, incluindo os dois que faltavam (Concorrência local e Quem decide/paga). As somas conferem e o desempate está escrito. O Top 3 explica por que a construtora caiu. Muitas notas de Concorrência local são [HIPÓTESE] (marcadas). A linha 26 mantém a âncora de R$ 4–5 mil, o que contradiz o 03 (pendência P1). |
+| **C3. Concorrentes reais com link e gap para PME** | **9** | O Sienge GO entrou com 2 links e muda a leitura do gap 2 para construtora. A 6x1 está corrigida com fonte. A âncora usa o fator 1,27 e explica por quê. A ressalva de que todas as fontes do GO são do próprio fornecedor está declarada. Falta o preço do GO ("não público"), o que é aceitável. |
+| **C4. Núcleo comum + módulos + v0.1 sobre `comprador/` e `motor/`** | **8** | Núcleo N1–N5 claro. O estado do código foi verificado e confere com a minha execução (147/147). A v0.1 é declarada pronta e a semana 1 é de teste com dado real, o que é coerente. A ponte com o `motor/` agora diz qual arquivo vira qual mensagem. Resíduo: a tabela "Módulos por segmento" ainda cita as notas antigas do 02 (Móveis 21, Construtoras 23, Metalúrgica 21, Plástico 20) em vez do total /35 (pendência P2). |
+| **C5. Anúncios e mensagens prontos, sem promessa vazia nem dado inventado** | **8** | Os 3 segmentos têm gancho, dor, oferta e CTA. Os textos estão no presente honesto ("Estou começando", "É um serviço novo"), sem % de economia, com fontes listadas e caracteres conferidos. Não há WhatsApp frio: a construtora usa roteiro de ligação, e as mensagens de móveis e metalúrgica só saem depois de visita ou indicação. O post de móveis ("Nas conversas que tenho tido") só é liberado depois do 1º Raio-X, quando será verdade. Resíduo: em "Defesa contra os ERPs", o item 1 ainda abre com o 76%, que o 01 manda não usar como argumento central (pendência P3). É texto interno, não peça de anúncio, por isso não derruba a nota. |
+| **C6. Coerência com o plano de validação (MVP mínimo + critério)** | **8** | O MVP mínimo e o critério passa/confirma/para estão escritos, e nada novo é construído antes da venda. A capacidade agora fecha: 2 Raio-X (~24–40 h) mais ~12 conversas, a maioria dentro das visitas do Europa-Ready, cabem em ~40% do mês. O teto de 2 mensais está amarrado ao teto de 28/11, e o checkpoint do dia 45 do Europa-Ready é preservado. O risco "Compras dilui o Europa-Ready" está declarado com mitigação. Ressalva: a divisão 60/40 e a produtividade em dezembro (Natal) seguem como [HIPÓTESE], com plano de estender até 10/01/2027 sem baixar a meta. |
 
-### Conta de horas (estimativa do revisor [HIPÓTESE], com as premissas do próprio 01)
-
-Cliente "Padrão" (250 notas/mês, 60 fornecedores), com as tarefas que o 04 atribui ao operador:
-
-| Tarefa do operador (04, "Como funciona") | Premissa | h/mês |
-|---|---|---|
-| Lançar pedidos vindos de PDF, print e áudio (IA extrai, operador revisa) | ~150 pedidos × 3–5 min | 7–12 |
-| Registrar recebimentos a partir de fotos e mensagens | ~250 notas × 2 min | 8 |
-| Tratar divergência alta com o fornecedor | 5–10% de 250 × 10–15 min (01: 5–15 min) | 2–6 |
-| Follow-up manual (o sistema não envia) e tratar as respostas | o 01 estima 30–90 min/dia sem sistema; com a lista pronta, ~1/3 disso | 5–10 |
-| Rodar a rotina, resumo 2x/semana, pasta do contador, cobrar fotos do recebedor | — | 3–5 |
-| **Total** | | **~25–40 h/mês** |
-
-São **3 a 4 vezes** os 6–10 h do 04. Com 5 clientes, dariam 125–200 h/mês, mais que um mês inteiro de trabalho, sem contar o Europa-Ready. Com 40% do tempo (~64 h/mês), o teto realista é de **1 a 2 mensais** até medir. O Raio-X (até 300 notas, 80 pedidos transcritos, relatório e reunião) pede ~12–20 h, ou R$ 75–125/h a R$ 1.500. **O preço do Raio-X se sustenta; a capacidade, não.**
-
-**Preço versus âncora:** Essencial e Padrão (R$ 1.490 e R$ 2.290) ficam bem abaixo da âncora CLT do 03 (R$ 3.500–4.500) e na faixa do BPO, o que é coerente. O **Ampliado (R$ 3.290 por 500 notas)** quase empata com o CLT, não cobre as tarefas físicas e, pela conta acima, consumiria 50+ h/mês do fundador. Não deve ser oferecido antes de contratar um operador. Há ainda um efeito de caixa não declarado: o Raio-X de R$ 1.500 abatido de uma 1ª mensalidade Essencial com 30% de desconto de fundador (R$ 1.043) **zera o mês 1 e sobra crédito**.
-
-**Contradição de âncora entre agentes:** o 01 e o 02 usam fator de 1,7–2,0 (CLT de "R$ 4–5 mil"); o 03 usa 1,27 no Simples (R$ 3.500–4.500, com fonte). O 04 usa o 03, que é o correto, mas a ENTREGA precisa fixar um número só.
-
-### Construtora em 1º: se sustenta?
-
-**Não, como 1º segmento de ataque.** Os argumentos do 04 ("não é gestão de obra nem cotação; atacar construtora sem Sienge") acertam o produto, porque DGenny e Construcompras estão de fato na cotação (03). Mas deixam de fora o que mais pesa:
-1. **O Sienge GO mira a construtora pequena com módulo de Compras e conferência de entrega** (checagem 3). "Construtora sem Sienge" é um nicho que o líder está ativamente ocupando, não um vazio.
-2. **Não há base de alcance no Planalto Norte:** nenhum Sinduscon local e nenhuma contagem de construtoras em SBS, Mafra ou Rio Negrinho (02, Dúvidas 1 e 3). A ENTREGA de 28/11 já dizia "mercado local pequeno e em aperto".
-3. **A conferência física depende do mestre de obras mandar foto do canteiro**, o risco que o próprio 04 lista, e o módulo Obra só existe na v0.2.
-4. **A prova de demanda é uma vaga** (Implantec), que nem foi encontrada indexada.
-
-**O 1º segmento deve ser a indústria de móveis do polo de SBS**: alcance 5, mesmas visitas do Europa-Ready (custo de venda marginal perto de zero), exemplo do `comprador/` já é uma fábrica de móveis e não há módulo a construir. **Construtora entra só como teste tático e barato**, respondendo a vagas abertas por canal adequado (ver 04-5), sem anúncio pago. **Metalúrgica vai para depois do dia 45**: Joinville fica longe, a feira é só em jul/2027 e o sindicato não foi identificado.
-
-### Risco WhatsApp
-
-- **Follow-up de entrega ao fornecedor:** o risco de cair em "debt collection" é **baixo**. Quem deve dinheiro é o cliente (ao fornecedor); a mensagem pede prazo de mercadoria. O texto gerado em `mensagens.md` só pede data de entrega. O 04 trata isso com prudência suficiente ("só prazo de entrega; app manual na v0.1; BSP antes da API"). Dois ajustes: o título interno "Mensagens de cobrança" e os anúncios que dizem "cobra o fornecedor" não devem virar texto enviado ao fornecedor; e a mensagem **nunca** deve tratar de boleto ou pagamento (no máximo pedir o XML).
-- **Risco maior, não tratado:** **prospecção fria por WhatsApp** e o uso do **mesmo número** para prospectar e operar. A política exige opt-in para mensagens iniciadas pela empresa, e denúncias de spam derrubam o número. Se o número cair, a operação dos clientes cai junto. Escrever para o contato de uma vaga de emprego tem também o problema de LGPD: o contato foi publicado para candidatos, não para venda.
+**Resposta direta aos focos do Diretor (ciclo 2):**
+- **Construtora em 1º:** resolvido. A construtora agora é teste tático limitado e com critério de parada, e o descarte de 28/11 foi reconhecido por escrito.
+- **Preço e horas:** coerentes. O Raio-X sai a R$ 75–125/h e o Padrão a R$ 57–92/h, abaixo da âncora CLT de R$ 3.500–4.500. O Ampliado saiu.
+- **WhatsApp:** tratado com prudência. Números separados, texto ao fornecedor só sobre prazo e XML, BSP antes da API.
+- **Peças:** prontas e sem cliente inventado.
+- **Dados sem fonte:** marcados.
+- **Foco do fundador:** realista para 30 dias, porque Compras anda dentro das visitas do Europa-Ready.
 
 ---
 
-## Correções obrigatórias
+## Pendências declaradas (para a ENTREGA)
 
-| # | Agente responsável | Problema | Correção exata esperada |
+| # | Responsável | Pendência | O que fazer na integração |
 |---|---|---|---|
-| 1 | pesquisador-segmentos (02) | Aderência construtora 5 > móveis 4, contra o exemplo do `comprador/` (fábrica de móveis) e contra o módulo Obra ser v0.2 | Construtora: Aderência 4, com a justificativa "precisa do módulo Obra e da foto do canteiro". Móveis: Aderência 5, com a justificativa "exemplo do `comprador/` e rotina de fábrica sem módulo novo". Recalcular os totais |
-| 2 | pesquisador-segmentos (02) | Alcance 4 para construtora sem entidade no Planalto Norte (o Sinduscon Joinville não cobre SBS) | Construtora: Alcance 3, com a justificativa citando a cobertura do Sinduscon Joinville listada no próprio 02. Refazer o Ranking e o Top 3 (esperado: 1º Móveis 22, 2º Construtora 21, 3º Metalúrgica 21, com desempate escrito) |
-| 3 | pesquisador-segmentos (02) | Falta critério de concorrência/saturação, o motivo do descarte da Ideia 6 em 28/11; "quem decide/paga" pedido no plano não é pontuado | Adicionar a coluna "Concorrência local (1 = líder ocupa o nicho; 5 = vazio)" com nota e evidência por segmento (construtora: citar Sienge GO e Construcompras) **ou** declarar explicitamente que ela foi absorvida em "Dor", com o desconto aplicado. Pontuar "Quem decide/paga" ou justificar por escrito a troca por "Aderência" |
-| 4 | pesquisador-concorrencia (03) | Sienge GO (Compras para construtora pequena, conferência de entrega, "funcionário digital") ausente | Adicionar uma linha na categoria 3 com link (https://sienge.com.br/blog/funcionario-digital-sienge-go/ e https://sienge.com.br/blog/erp-para-pequenas-construtoras/), preço se achar (senão "não público") e a leitura: "o líder disputa a construtora pequena; o gap 2 vale para quem não adotou o GO e não inclui o follow-up ativo [HIPÓTESE]". Ajustar o gap 2 e a ameaça "DGenny e Sienge podem descer" (o Sienge **já desceu**) |
-| 5 | pesquisador-concorrencia (03) | A linha 112 diz que a promulgação da 6x1 não estava confirmada, o que contradiz o 01 e está desatualizado | Trocar por: "EC 141/2026 promulgada em 16/10/2026; 42 h a partir de 60 dias depois (meados de dez/2026, hora +4,8%) e 40 h 12 meses depois (hora +10%)", com link (Movimento Econômico de 16/10/2026) |
-| 6 | pesquisador-dores (01) | "76% das PMEs não usam sistema de gestão (Gartner via Sebrae)" sem data e usado como pilar no 04; "15.022 vagas em 69 empresas" implausível; contagem de lançamento infla com a vaga 15 | Pôr o ano da pesquisa ao lado do 76% ou marcar "[dado antigo, ano não confirmado]". Marcar o 15.022 como "[número provavelmente distorcido no trecho de busca; não usar]". Em "Lançar NF de entrada", contar só as vagas que citam lançamento (5) e pôr a vaga 15 apenas em conferência |
-| 7 | estrategista-produto (04) | O estado do código está errado: diz que `ARQUITETURA.md` não existe, que há 33 testes e que `nfe`/`conferencia` não estão prontos | Reescrever "Estado verificado": ARQUITETURA.md existe; 65 testes passam; `node cli.js rodar` gera painel, divergências, cobranças e mensagens no exemplo. Refazer a tabela de versões e a semana 1: trocar "construir `nfe` + `conferencia`" por "rodar com XMLs reais de 1 empresa conhecida (ou do contador parceiro), corrigir o que quebrar e trocar `MARCA`". O tempo liberado vai para a venda |
-| 8 | estrategista-produto (04) | O 1º segmento (construtora) não resiste ao Sienge GO nem à falta de alcance no Planalto Norte; o "Riscos" despacha o descarte de 28/11 em uma linha | Pôr **Móveis do polo em 1º** (mesmas visitas do Europa-Ready, sem módulo novo). Construtora vira **teste tático** (só resposta a vagas abertas, sem anúncio pago, até 5 contatos), com a nota "a ENTREGA de 28/11 descartou compras de obra; reabrimos só para a construtora sem ERP de obra, sabendo que o Sienge GO disputa esse nicho". Metalúrgica fica para depois do dia 45. Reordenar o go-to-market na mesma ordem |
-| 9 | estrategista-produto (04) | Carga de 6–10 h/mês por cliente subestimada (o revisor estima 25–40 h com as tarefas descritas); teto de 5 mensais incompatível com o teto de 28/11 (4 funil + 1 projeto) e com 40% do tempo | Trocar a carga para "[HIPÓTESE] 20–40 h/mês por cliente Padrão até medir", mostrando a conta por tarefa. Teto: **2 mensais até o dia 60**, com a regra de que cada mensal de Compras ocupa a vaga de 1 cliente de funil do teto da ENTREGA de 28/11. Retirar o **Ampliado** da oferta pública até haver operador júnior. Escrever o efeito de caixa do abatimento + desconto de fundador e limitar: abatimento só na faixa Padrão ou acima, **ou** desconto de fundador sem abatimento (não os dois) |
-| 10 | estrategista-produto (04) | A meta de 30 dias não cabe em 40% do tempo (20+ conversas, 3 Raio-X pagos + 1 grátis, 8 contadores, anúncios, 3 posts, em dezembro) e o "2 segmentos ou mais" dispersa | Meta do dia 30: **2 Raio-X pagos** (≥ 50% recebido), aceitando 1 segmento, em ≥ 12 conversas qualificadas, a maioria nas visitas do Europa-Ready. Anúncio pago e posts de LinkedIn só depois do 1º Raio-X entregue. O Raio-X grátis do contador conta dentro da capacidade (no máximo 1). Manter "Para: nenhum pago após 12–15 conversas" |
-| 11 | estrategista-produto (04) | Mensagens afirmam clientes que não existem: "Trabalho com indústrias da região", "Ajudo fábricas de móveis da cidade", "em desenvolvimento com os primeiros clientes" | Reescrever no presente honesto, por exemplo: "Estou começando, aqui em São Bento do Sul, um serviço para a parte de compras de fábricas: ..." e "remessa e retorno: ainda não oferecemos; queremos entender como vocês fazem hoje". Recontar os caracteres depois da troca |
-| 12 | estrategista-produto (04) | Post de construtora: "Li 16 anúncios ... quase sempre o mesmo pacote" exagera a evidência (5 vagas de compras, follow-up em 3, anúncios lidos por trecho). Post de metalúrgica: "Nenhum liga para o vendedor do fornecedor" é afirmação absoluta | Trocar por: "Analisei trechos de 16 anúncios de back-office em SC. Nas 5 vagas de assistente de compras, as tarefas se repetem: pedido, acompanhamento do fornecedor, conferência da nota e lançamento." E: "Não encontrei nenhum anunciando contato ativo com o fornecedor." |
-| 13 | estrategista-produto (04) | Prospecção fria por WhatsApp (mensagem (b) para quem abriu vaga) e mesmo número para prospectar e operar: risco de bloqueio por spam/opt-in e de LGPD (contato publicado para candidatos) | Regra escrita: (1) **número separado** para operação de clientes, que nunca prospecta; (2) o primeiro contato com empresa de vaga aberta vai por telefone fixo, e-mail comercial, LinkedIn ou visita, e WhatsApp só depois de resposta ou indicação; (3) a mensagem (b) de construtora passa a ser roteiro de ligação/e-mail; (4) os textos ao fornecedor tratam só de prazo de mercadoria e XML, nunca de boleto ou pagamento |
-| 14 | estrategista-produto (04) | Garantias sem condição: o prazo de 10 dias úteis do Raio-X depende do contador e do cliente entregarem os dados; "mês não cobrado" sem limite de responsabilidade | Prazo "10 dias úteis **a partir do recebimento dos XMLs e pedidos**". No contrato do mensal: "responsabilidade limitada ao valor da mensalidade do mês; a decisão e o clique de pagamento são do cliente" [validar com advogado na mesma consulta do P5 de 28/11] |
-| 15 | Diretor (ENTREGA) | Âncora CLT divergente: 01/02 com fator 1,7–2,0 ("R$ 4–5 mil") e 03 com 1,27 no Simples (R$ 3.500–4.500) | Na ENTREGA, usar só a âncora do 03 (com fonte) e uma nota de rodapé: "01 e 02 usaram fator 1,7–2,0 não verificado; substituído" |
-
----
+| P1 | Diretor (#15) | O 02 (linha 26) ainda usa fator 1,7–2× e "~R$ 4–5 mil/mês" | Na ENTREGA, usar só R$ 3.500–4.500 (03) com a nota: "01 e 02 usaram fator 1,7–2,0 não verificado; substituído". Se der tempo, corrigir a linha 26 do 02 |
+| P2 | Diretor | A tabela "Módulos por segmento" do 04 cita as notas antigas do 02 (21/23/21/20) | Na ENTREGA, citar o total /35 (Móveis 29, Metalúrgica 28, Construtora 27, Plástico 27) |
+| P3 | Diretor | O 04, em "Defesa contra os ERPs", item 1, abre com o 76% (dado antigo) | Na ENTREGA, abrir a defesa pelo item 2 (agentes só dentro do ERP, 03) e deixar o 76% como apoio com a ressalva "ano não confirmado" |
+| P4 | Diretor (cosmético) | A nota * quebra a tabela de contagem do 01; o 01 ainda diz "pacote fixo" | Ao copiar, mover a nota * para depois da tabela e trocar "pacote fixo" por "padrão recorrente nas 5 vagas de compras" |
+| V1 | Fundador | Enquadramento do acompanhamento a fornecedor na política do WhatsApp | Confirmar com um BSP antes de usar a API (P5 de 28/11) |
+| V2 | Fundador | Limite de responsabilidade, garantia e LGPD no contrato | Mesma consulta com advogado do P5 de 28/11 |
+| V3 | Fundador | Comissão a contador × Código de Ética (NBC PG 01) | Validar antes de pôr a proposta no papel |
+| V4 | Fundador | A carga de 25–40 h/mês por cliente é [HIPÓTESE] | Medir as horas dos 2 primeiros clientes e reprecificar se passar de 40 h |
+| V5 | Fundador | Volume real de construtoras e fábricas no Planalto Norte | Contagem CNAE × município pelos dados abertos de CNPJ (Dúvida 1 do 02) antes de anúncio pago fora de móveis |
 
 ## Melhorias opcionais
-- **01:** separar "notas desconhecidas/frias" (dor de manifestação e fraude) da dor 1 (3-way match). Hoje os R$ 1,6 bi são citados como evidência da conferência, o que mistura duas coisas.
-- **02:** a coluna Frequência dá 5 para quase todos e não discrimina nada. Trocar por "volume de NF de entrada por pessoa de back-office" quando houver entrevistas.
-- **02:** fazer a contagem CNAE × município pelos dados abertos da Receita (Dúvida 1) antes de investir em anúncio pago. Define se construtora no Planalto Norte tem volume.
-- **03:** registrar se o Sienge GO tem preço público e se o "funcionário digital" faz contato com fornecedor. Isso decide o tamanho do gap 1 em construtora.
-- **04:** a ponte com o `motor/` ("a mesma rotina de cobrar fornecedor aplicada ao `dossie-lacunas.csv`") é boa ideia, mas está vaga. Descrever em 2 linhas qual campo de qual arquivo alimenta qual mensagem.
-- **04:** a comissão de 15% ao contador por indicação deve passar pela mesma consulta jurídica (Código de Ética do Contador / NBC PG 01) antes de virar proposta escrita [HIPÓTESE de risco].
-- **04:** no roteiro das visitas do Europa-Ready, as 2 perguntas de Compras deveriam vir **depois** da conversa de exportação, para não diluir o Pacote, que é a prioridade 1.
-- **Código:** `mensagens.md` sai com o título "Mensagens de cobrança" e a marca "Sem Filtro Export". Trocar para "Acompanhamento de pedidos" e para a nova `MARCA` antes de mostrar a um cliente.
-
----
-
-## Foco do fundador (resposta direta)
-Duas frentes em 30 dias **só é realista se Compras andar dentro das visitas do Europa-Ready** (móveis primeiro), com teto de 2 Raio-X e 0–2 mensais, sem anúncio pago e sem um 3º segmento ativo. O plano atual do 04 (3 segmentos, 20+ conversas, 3+1 Raio-X, 8 contadores, anúncios e posts, até 5 mensais) é, na prática, uma terceira frente e põe em risco o checkpoint do dia 45 do Europa-Ready.
+- O 04 tem ~4.900 palavras. O tamanho não prejudica a clareza, porque as seções são escaneáveis e as peças estão separadas por segmento. Mesmo assim, na ENTREGA vale resumir "Defesa contra os ERPs" e o "Teste dos 30 dias" em 5 linhas.
+- Pedir o preço do Sienge GO como cliente oculto. Isso fecha o tamanho real do nicho "construtora sem ERP de obra".
+- Antes de mostrar a um cliente, trocar `MARCA` em `comprador/src/contratos.js` e o título "Mensagens de cobrança" do `mensagens.md`. O 04 já prevê isso na semana 1.

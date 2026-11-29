@@ -40,9 +40,9 @@ O núcleo é o fluxo **compra → entrega → nota → pagamento**: as dores 1 a
 
 | Módulo | Segmento (nota no 02) | O que acrescenta | Versão |
 |---|---|---|---|
-| **Móveis** | Polo SBS (21) | Nada novo para começar: o exemplo do `comprador/` já é uma fábrica de móveis. Depois, a ponte com o `motor/`: cada linha do `dossie-lacunas.csv` (fornecedor de madeira + documento que falta) vira uma mensagem de acompanhamento ao mesmo fornecedor, pelo mesmo gerador de mensagens | v0.1 / ponte na v0.3 |
-| **Obra** | Construtoras PME (23) | Pedido e nota por obra; foto do canhoto enviada pelo mestre; entregas parciais; NFS-e de empreiteiro sinalizada ao contador, sem tratar retenção | v0.2, só se o teste tático der sinal |
-| **Indústria** | Metalúrgica/usinagem (21), plástico (20) | Remessa e retorno de industrialização; peso (kg) × nota | v0.3, depois do dia 45 |
+| **Móveis** | Polo SBS (29/35) | Nada novo para começar: o exemplo do `comprador/` já é uma fábrica de móveis. Depois, a ponte com o `motor/`: cada linha do `dossie-lacunas.csv` (fornecedor de madeira + documento que falta) vira uma mensagem de acompanhamento ao mesmo fornecedor, pelo mesmo gerador de mensagens | v0.1 / ponte na v0.3 |
+| **Obra** | Construtoras PME (27/35) | Pedido e nota por obra; foto do canhoto enviada pelo mestre; entregas parciais; NFS-e de empreiteiro sinalizada ao contador, sem tratar retenção | v0.2, só se o teste tático der sinal |
+| **Indústria** | Metalúrgica/usinagem (28/35), plástico | Remessa e retorno de industrialização; peso (kg) × nota | v0.3, depois do dia 45 |
 | Reforma | Todos | Conferir IBS/CBS na NF-e do fornecedor (gap 7 do 03; Simples jan–mar/2027, 01) | v0.3, só se aparecer nas entrevistas |
 
 Fica fora: cobrança de cliente (política do WhatsApp para cobrança de dívida, ENTREGA de 28/11) e CT-e (transportadoras, 02).
@@ -61,7 +61,7 @@ O cliente **não usa software**. Usa o WhatsApp e o e-mail que já tem.
 **Regras de WhatsApp (escritas, não opcionais):**
 1. **Dois números.** O número de operação atende só clientes e fornecedores dos clientes e **nunca prospecta**. Se ele cair, a operação dos clientes não cai junto com a venda.
 2. **Nada de prospecção fria por WhatsApp.** O primeiro contato com uma empresa é por visita, telefone fixo, e-mail comercial ou LinkedIn. WhatsApp só depois de resposta ou indicação. Contato publicado em vaga de emprego foi dado a candidatos, não para venda (LGPD).
-3. **O texto ao fornecedor trata só de prazo de mercadoria e de envio do XML.** Nunca de boleto ou pagamento. Assinatura: "Anderson, compras da [cliente]", com autorização escrita do cliente. Confirme com um provedor oficial (BSP) antes de usar a API (P5 da ENTREGA de 28/11).
+3. **O texto ao fornecedor trata só de prazo de mercadoria e de envio do XML.** Nunca de boleto ou pagamento. Assinatura: "[Seu nome], compras da [cliente]", com autorização escrita do cliente. Confirme com um provedor oficial (BSP) antes de usar a API (P5 da ENTREGA de 28/11).
 
 **Quem opera e quanto custa em horas [HIPÓTESE]:** o fundador, como operador nomeado. A carga é de **20–40 h/mês por cliente Padrão** (~250 notas e ~150 pedidos) até ser medida:
 
@@ -155,8 +155,8 @@ A âncora CLT deste documento é só a do 03 (R$ 3.500–4.500, fator 1,27 no Si
 
 ### Por que Omie, Conta Azul e Senior não matam isso em 6 meses
 
-1. **Boa parte do cliente-alvo não usa ERP:** 76% das PMEs não usam sistema de gestão (Gartner via Sebrae, 01; ano do dado não confirmado), e a vaga da construtora pede "Excel" (02).
-2. **Os agentes trabalham dentro do ERP, quando o usuário pede** (03). Não encontrei nenhum anunciando contato ativo com fornecedor ou conferência com o recebimento físico.
+1. **Os agentes trabalham dentro do ERP, quando o usuário pede** (03). Não encontrei nenhum anunciando contato ativo com fornecedor ou conferência com o recebimento físico.
+2. **Parte do cliente-alvo trabalha em planilha:** a vaga da construtora pede "Excel" (02). (O dado "76% sem sistema de gestão" é antigo e sem data, 01: não usar como argumento.)
 3. **Tratar exceção é trabalho de gente** (ligar, decidir devolução, pedir carta de correção). Um ERP de R$ 309/mês não quer essa responsabilidade [HIPÓTESE].
 4. **Presença local:** a Conta Azul lista 1 parceiro de BPO para SBS e nenhum para Mafra e Rio Negrinho (03).
 
@@ -208,7 +208,7 @@ A âncora CLT deste documento é só a do 03 (R$ 3.500–4.500, fator 1,27 no Si
 - **CTA:** "Pedir o Raio-X".
 
 **(b) WhatsApp** (só depois da visita ou de indicação, pelo número de venda; 357 caracteres)
-> Olá, [nome], tudo bem? Aqui é o Anderson, da Sem Filtro, de São Bento do Sul. Obrigado pela conversa. Estou começando um serviço para a parte de compras das fábricas: acompanho o pedido de insumo com o fornecedor, confiro cada nota com o pedido e com o que chegou e aviso antes de pagar. Quer que eu faça o Raio-X das notas dos últimos 60 dias da [fábrica]?
+> Olá, [nome], tudo bem? Aqui é o [Seu nome], da Sem Filtro, de São Bento do Sul. Obrigado pela conversa. Estou começando um serviço para a parte de compras das fábricas: acompanho o pedido de insumo com o fornecedor, confiro cada nota com o pedido e com o que chegou e aviso antes de pagar. Quer que eu faça o Raio-X das notas dos últimos 60 dias da [fábrica]?
 
 **(c) Post de LinkedIn** (depois do 1º Raio-X)
 > São Bento do Sul tem cerca de 200 fábricas de móveis, que respondem por 36% da movimentação econômica da cidade.
@@ -233,7 +233,7 @@ Fontes: ~200 fábricas e 36% (Canal Rural, 02); 62% da exportação para os EUA 
 - **Dor na língua do cliente:** "A nota chega no escritório, o material chega na obra, e ninguém junta as duas coisas." / "Paguei material que não chegou."
 
 **(b) Roteiro de ligação / e-mail** (substitui a mensagem de WhatsApp; 389 caracteres)
-> Bom dia, aqui é o Anderson, de São Bento do Sul. Vi que vocês estão contratando assistente de compras. Estou começando um serviço que faz a parte de mesa dessa função: confiro cada nota com o pedido e com o que chegou na obra e acompanho o fornecedor atrasado. Não substitui quem vai à obra. Posso mandar por e-mail como funciona o Raio-X das notas dos últimos 60 dias? Para quem eu envio?
+> Bom dia, aqui é o [Seu nome], de São Bento do Sul. Vi que vocês estão contratando assistente de compras. Estou começando um serviço que faz a parte de mesa dessa função: confiro cada nota com o pedido e com o que chegou na obra e acompanho o fornecedor atrasado. Não substitui quem vai à obra. Posso mandar por e-mail como funciona o Raio-X das notas dos últimos 60 dias? Para quem eu envio?
 
 **(a) Anúncio** e **(c) post:** não se usam no teste tático. Se o teste der sinal, use o texto abaixo, só depois do 1º Raio-X entregue:
 > Analisei trechos de 16 anúncios de back-office em SC. Nas 5 vagas de assistente de compras, as tarefas se repetem: pedido, acompanhamento do fornecedor, conferência da nota e lançamento. Na construtora, o material chega na obra, a nota chega no escritório e o pedido está no WhatsApp de alguém. Num estudo de caso acadêmico, 5,32% das notas lançadas tinham divergência de valor ou quantidade. É um caso só, mas mostra por onde o dinheiro escapa. Estou começando um serviço que faz essa parte de mesa para construtoras da região. Começo com um Raio-X das notas dos últimos 60 dias.
@@ -257,7 +257,7 @@ Fontes: 16 vagas e as 5 de compras (01); 5,32% (Faccat, 01).
 - **CTA:** "Quero o Raio-X".
 
 **(b) WhatsApp** (só após indicação ou resposta; 373 caracteres)
-> Olá, [nome], tudo bem? Aqui é o Anderson, da Sem Filtro, de São Bento do Sul. O [quem indicou] me passou seu contato. Estou começando um serviço para a parte de compras de indústrias: acompanho pedido aberto com o fornecedor, confiro a nota com o pedido e com o que entrou na portaria e aviso antes de pagar. Posso te mostrar em 20 minutos como funciona o Raio-X das notas?
+> Olá, [nome], tudo bem? Aqui é o [Seu nome], da Sem Filtro, de São Bento do Sul. O [quem indicou] me passou seu contato. Estou começando um serviço para a parte de compras de indústrias: acompanho pedido aberto com o fornecedor, confiro a nota com o pedido e com o que entrou na portaria e aviso antes de pagar. Posso te mostrar em 20 minutos como funciona o Raio-X das notas?
 
 **(c) Post de LinkedIn**
 > Pergunta para quem toca uma metalúrgica ou usinagem: quem cobra o fornecedor quando o aço atrasa?
@@ -291,7 +291,7 @@ Fontes: desemprego em SC ~2,7% (01); agentes só dentro do ERP (03).
 5. **Acordo de 1 página:** confidencialidade e compromisso de não oferecer serviço contábil.
 
 **Texto para o contador** (e-mail ou visita; WhatsApp só depois de resposta; 367 caracteres):
-> Olá, [nome], tudo bem? Sou o Anderson, de São Bento do Sul. Estou começando um serviço para a parte de compras de PMEs: confiro nota × pedido × recebimento e acompanho o fornecedor atrasado. Não faço nada contábil. O cliente passa a te mandar os XMLs organizados e conferidos todo mês. Posso fazer um Raio-X grátis para um cliente seu, para você ver antes de indicar?
+> Olá, [nome], tudo bem? Sou o [Seu nome], de São Bento do Sul. Estou começando um serviço para a parte de compras de PMEs: confiro nota × pedido × recebimento e acompanho o fornecedor atrasado. Não faço nada contábil. O cliente passa a te mandar os XMLs organizados e conferidos todo mês. Posso fazer um Raio-X grátis para um cliente seu, para você ver antes de indicar?
 
 ---
 

@@ -23,7 +23,7 @@ Cada segmento leva nota de 1 a 5 em **sete critérios**, todos com o mesmo peso.
 
 Observação sobre aderência. A `cobranca` do `comprador/` é cobrança de **entrega de fornecedor** (follow-up), não cobrança de cliente inadimplente. Contas a receber seria um módulo novo, com o risco de política do WhatsApp já mapeado em `2026-11-28.../01-pesquisador-receita.md`.
 
-**Âncora de custo (por que o comprador pagaria).** A média salarial de Assistente de Compras (CBO 4110-10) em São Bento do Sul é de **R$ 2.445/mês** para 43 h semanais, segundo o CAGED dos últimos 12 meses (Portal Salário: https://www.salario.com.br/profissao/assistente-de-compras-cbo-411010/sao-bento-do-sul-sc/). Com encargos e benefícios, o custo total fica em torno de 1,7–2× o salário, ou seja, ~R$ 4–5 mil/mês [HIPÓTESE de multiplicador]. Com o fim da escala 6x1, a hora fica mais cara (contexto da missão). O serviço precisa custar bem menos que isso, ou liberar meio assistente.
+**Âncora de custo (por que o comprador pagaria).** A média salarial de Assistente de Compras (CBO 4110-10) em São Bento do Sul é de **R$ 2.445/mês** para 43 h semanais, segundo o CAGED dos últimos 12 meses (Portal Salário: https://www.salario.com.br/profissao/assistente-de-compras-cbo-411010/sao-bento-do-sul-sc/). Com encargos, o custo total fica em **R$ 3.500–4.500/mês** (fator ~1,27 no Simples, com fonte no 03). *Nota do Diretor: o fator 1,7–2× usado na primeira versão foi substituído por esta âncora única.* Com o fim da escala 6x1, a hora fica mais cara (contexto da missão). O serviço precisa custar bem menos que isso, ou liberar meio assistente.
 
 ---
 

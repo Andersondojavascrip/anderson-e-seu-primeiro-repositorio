@@ -2,7 +2,7 @@
 
 - **Slug:** 2026-11-29-dores-backoffice
 - **Pedido original:** "Faça uma busca minuciosa das dores desses clientes e quais outras empresas e trabalhos também sofrem com essas dores. A gente cria um sistema que consegue anunciar para todas elas."
-- **Status:** em execução
+- **Status:** entregue
 - **Contexto:** vaga de Assistente de Compras da Implantec (NF, follow-up de fornecedor, conferência de recebimento); Comprador Assistente v0.1 em construção em `comprador/`; Pacote Europa-Ready em `motor/`.
 
 ## Objetivo final
