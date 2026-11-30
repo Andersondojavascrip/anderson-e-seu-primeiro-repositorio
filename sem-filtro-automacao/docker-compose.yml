@@ -158,6 +158,23 @@ services:
       - ./config/rclone:/root/.config/rclone
     networks: [postiz-network]
 
+  # Vigia: lê canais.txt, baixa TODOS os vídeos de cada canal e a cada 6h baixa os novos.
+  vigia:
+    build: ./ferramentas
+    image: semfiltro-ferramentas
+    container_name: semfiltro-vigia
+    restart: always
+    command: ["espelhar.py", "--lista", "/canais.txt", "--repetir-horas", "${VIGIA_HORAS:-6}"]
+    env_file: .env
+    environment:
+      PASTA_VIDEOS: /videos
+      COOKIES_YOUTUBE: /config/cookies.txt
+    volumes:
+      - ${PASTA_LOCAL_VIDEOS:-./videos}:/videos
+      - ./canais.txt:/canais.txt:ro
+      - ./config:/config
+      - ./config/rclone:/root/.config/rclone
+
   agendador:
     build: ./ferramentas
     image: semfiltro-ferramentas

@@ -1,0 +1,5 @@
+# Cole aqui o link de cada canal (um por linha). Linhas com # são ignoradas.
+# O sistema baixa TODOS os vídeos de cada canal e, a cada 6 horas, baixa os novos.
+# Exemplos:
+# https://www.youtube.com/@SeuCanal
+# https://www.youtube.com/@SeuCanal/shorts

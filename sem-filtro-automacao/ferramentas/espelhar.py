@@ -22,6 +22,7 @@ import os
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 try:
@@ -74,9 +75,33 @@ def enviar_drive(saida: Path, destino: str) -> None:
     )
 
 
+def ler_lista(arquivo: Path) -> list[str]:
+    if not arquivo.is_file():
+        return []
+    linhas = arquivo.read_text(encoding="utf-8-sig").splitlines()
+    return [l.strip() for l in linhas if l.strip() and not l.strip().startswith("#")]
+
+
+def baixar(urls: list[str], saida: Path, limite, cookies, drive) -> None:
+    for url in urls:
+        print(f"[espelho] Origem: {url}\n[espelho] Destino: {saida}")
+        with yt_dlp.YoutubeDL(montar_opcoes(saida, limite, cookies)) as ydl:
+            if ydl.download([url]):
+                print("[espelho] Alguns vídeos falharam (privados, restritos ou bloqueados). "
+                      "Na próxima rodada ele tenta só os que faltam.")
+    total = len(list(saida.rglob("*.mp4")))
+    print(f"[espelho] Concluído. {total} vídeo(s) MP4 na pasta.")
+    if drive:
+        enviar_drive(saida, drive)
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description="Espelha um canal/playlist do YouTube.")
-    p.add_argument("url", help="Link do canal, playlist ou vídeo")
+    p.add_argument("url", nargs="?", help="Link do canal, playlist ou vídeo")
+    p.add_argument("--lista", default=None,
+                   help="Arquivo com um link de canal por linha (ex.: canais.txt)")
+    p.add_argument("--repetir-horas", type=float, default=0,
+                   help="Fica vigiando: repete a cada N horas e baixa os vídeos novos")
     p.add_argument("--saida", default=os.environ.get("PASTA_VIDEOS", "videos"),
                    help="Pasta onde salvar (padrão: ./videos)")
     p.add_argument("--limite", type=int, default=None, help="Baixar só os N mais recentes")
@@ -85,22 +110,23 @@ def main() -> None:
     p.add_argument("--cookies", default=os.environ.get("COOKIES_YOUTUBE") or None,
                    help="cookies.txt exportado do navegador (se o YouTube pedir login)")
     a = p.parse_args()
+    if not a.url and not a.lista:
+        p.error("informe um link ou --lista canais.txt")
 
     saida = Path(a.saida).resolve()
     saida.mkdir(parents=True, exist_ok=True)
     cookies = a.cookies if a.cookies and Path(a.cookies).is_file() else None
 
-    print(f"[espelho] Origem: {a.url}\n[espelho] Destino: {saida}")
-    with yt_dlp.YoutubeDL(montar_opcoes(saida, a.limite, cookies)) as ydl:
-        erro = ydl.download([a.url])
-
-    total = len(list(saida.rglob("*.mp4")))
-    print(f"[espelho] Concluído. {total} vídeo(s) MP4 na pasta.")
-    if erro:
-        print("[espelho] Alguns vídeos falharam (privados, restritos ou bloqueados). Rode de novo para tentar só os que faltam.")
-
-    if a.drive:
-        enviar_drive(saida, a.drive)
+    while True:
+        urls = [a.url] if a.url else ler_lista(Path(a.lista))
+        if urls:
+            baixar(urls, saida, a.limite, cookies, a.drive)
+        else:
+            print(f"[espelho] Nenhum link em {a.lista}. Coloque um link de canal por linha.")
+        if not a.repetir_horas:
+            break
+        print(f"[espelho] Vigiando. Próxima checagem em {a.repetir_horas}h.")
+        time.sleep(a.repetir_horas * 3600)
 
 
 if __name__ == "__main__":

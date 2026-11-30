@@ -4,7 +4,18 @@ Cola um link do YouTube → baixa o canal inteiro → salva na pasta/Drive → o
 
 > ⚠️ Use somente em conteúdo próprio, de clientes com autorização ou licenciado. Leia a seção 4 do [PLANEJAMENTO.md](PLANEJAMENTO.md).
 
-## Instalação (uma vez)
+## ⚡ Só quero baixar os vídeos (sem Docker, Windows)
+1. Dê dois cliques em **`BAIXAR_CANAL.bat`**.
+2. Cole o link do canal (ex.: `https://www.youtube.com/@Canal`) e aperte ENTER.
+3. Ele baixa **todos os vídeos do canal** para a pasta `videos`. Rodar de novo baixa só os novos.
+
+**Automático, para sempre:** coloque os links dos canais em `canais.txt` (um por linha) e dê dois cliques em **`VIGIAR_CANAIS_AUTOMATICO.bat`**. Dali em diante, o Windows baixa os vídeos novos a cada 6 horas, sem você fazer nada.
+
+**Para ir direto ao Google Drive:** instale o *Google Drive para Desktop* e, na linha `set "PASTA=..."` do `BAIXAR_CANAL.bat`, troque o caminho por `G:\Meu Drive\SemFiltro\Videos`.
+
+---
+
+## Instalação completa com postagem automática (Docker)
 1. Instale o **Docker Desktop**.
 2. Nesta pasta: copie `.env.example` → `.env` e preencha no mínimo `JWT_SECRET` e `ENCRYPTION_KEY` (qualquer texto aleatório longo).
 3. Dê dois cliques em **`INICIAR.bat`** (Windows) ou rode `./iniciar.sh` (Mac/Linux).
