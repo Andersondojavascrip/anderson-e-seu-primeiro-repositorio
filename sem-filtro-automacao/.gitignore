@@ -1,3 +1,4 @@
 .env
 videos/
 config/
+__pycache__/
